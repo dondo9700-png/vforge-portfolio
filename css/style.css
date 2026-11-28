@@ -1660,15 +1660,26 @@ input[type="range"] {
   align-items: start;
 }
 
+.contact-grid > *,
+.calc-grid > * {
+  min-width: 0;
+}
+
 .channel-list {
   display: grid;
   gap: 10px;
+}
+
+.channel-list > li {
+  min-width: 0;
 }
 
 .channel {
   display: flex;
   align-items: center;
   gap: 13px;
+  width: 100%;
+  min-width: 0;
   padding: 14px 18px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -1797,6 +1808,10 @@ input[type="range"] {
   margin-bottom: 14px;
 }
 
+.builder-grid > div {
+  min-width: 0;
+}
+
 .builder label {
   display: block;
   font-size: 0.78rem;
@@ -1809,6 +1824,7 @@ input[type="range"] {
 .builder select,
 .builder textarea {
   width: 100%;
+  min-width: 0;
   font: inherit;
   font-size: 0.9rem;
   color: var(--ink);
