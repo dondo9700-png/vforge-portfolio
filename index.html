@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VFORGE | 문서·PPT·엑셀·홈페이지·자동화, 전문가 시세의 30%</title>
+  <meta name="description" content="1인 제작 스튜디오 VFORGE. 문서 교정·보고서, PPT 제작, 엑셀 자동화, 홈페이지·랜딩페이지, PC 자동화 프로그램을 전문가 시세의 30%로. 상담부터 납품까지 100% 온라인, 수정 2회 포함." />
+  <meta name="author" content="VFORGE" />
+  <meta name="theme-color" content="#f7f3e8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d1714" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/avatar.png" />
+
+  <!-- ▼ 배포 후 SITE_URL(현재 예시 도메인)을 실제 주소로 바꿔 주세요. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VFORGE" />
+  <meta property="og:title" content="VFORGE | 문서·PPT·엑셀·홈페이지·자동화, 전문가 시세의 30%" />
+  <meta property="og:description" content="1인 제작 스튜디오 VFORGE. 문서·PPT·엑셀·홈페이지·자동화를 전문가 시세의 30%로. 예상 견적 계산기로 금액과 납기를 바로 확인하세요." />
+  <meta property="og:url" content="https://vforge-portfolio.netlify.app/" />
+  <meta property="og:image" content="https://vforge-portfolio.netlify.app/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="VFORGE — 전문가 시세의 30%로 끝내는 1인 제작 스튜디오" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VFORGE | 전문가 시세의 30%로 끝내는 1인 제작 스튜디오" />
+  <meta name="twitter:description" content="문서·PPT·엑셀·홈페이지·자동화. 상담부터 납품까지 100% 온라인, 수정 2회 포함." />
+  <meta name="twitter:image" content="https://vforge-portfolio.netlify.app/assets/og-image.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "VFORGE",
+    "alternateName": "VFORGE 1인 제작 스튜디오",
+    "description": "문서 교정·보고서, PPT 제작, 엑셀 자동화, 홈페이지·랜딩페이지, PC 자동화 프로그램을 전문가 시세의 30%로 제작하는 1인 스튜디오.",
+    "url": "https://vforge-portfolio.netlify.app/",
+    "logo": "https://vforge-portfolio.netlify.app/assets/favicon.svg",
+    "founder": { "@type": "Person", "name": "이장원" },
+    "areaServed": { "@type": "Country", "name": "대한민국" },
+    "sameAs": [
+      "https://www.instagram.com/vforge.lab",
+      "https://www.threads.net/@vforge.lab",
+      "https://blog.naver.com/hotyousanswer",
+      "https://litt.ly/vforge",
+      "https://ctee.kr/place/vforge"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <!-- 아이콘 심볼 -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-slide" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8.5 20h7"/><path d="M7.5 8.5h5M7.5 11.5h9"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9s1.2-6.4 3.8-9Z"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a2 2 0 0 0-2 2v8"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13.5A8.5 8.5 0 1 1 10.5 3a6.6 6.6 0 0 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 9 9 0 0 1-3.6-.7L4 21l1.5-4.2A8.3 8.3 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9h16l-1 11H5L4 9Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-threads" viewBox="0 0 24 24"><path d="M15.5 8.5C14.8 6.9 13.6 6 12 6c-2.6 0-4.5 2.2-4.5 6s1.9 6 4.6 6c3 0 4.4-2.2 4.4-4.2 0-1.7-1-3.1-3.1-3.1-1.6 0-2.6.9-2.6 2.1 0 1 .8 1.8 1.9 1.8 1.5 0 2.4-1.1 2.4-2.9"/><path d="M12 3C6.9 3 3 7.1 3 12s3.9 9 9 9c4.6 0 7.6-2.4 8.6-5.3"/></symbol>
+    <symbol id="i-blog" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+  </svg>
+
+  <!-- 헤더 -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="VFORGE 홈으로">
+        <img src="assets/avatar.png" alt="" width="40" height="40" />
+        <span class="brand-text">
+          <strong>VFORGE</strong>
+          <span>1인 제작 스튜디오</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="primaryNav" aria-label="주요 메뉴">
+        <a href="#services">서비스·단가</a>
+        <a href="#calculator">견적 계산기</a>
+        <a href="#work">포트폴리오</a>
+        <a href="#process">진행 과정</a>
+        <a href="#contact">문의</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크 모드">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn-accent btn-sm header-cta" href="https://pf.kakao.com/_xnCrxeX/chat" target="_blank" rel="noopener">
+          카톡 문의
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="메뉴 열기">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 히어로 -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-eyebrow">
+              <img src="assets/avatar.png" alt="" width="26" height="26" />
+              <span class="dot" aria-hidden="true"></span>
+              지금 새 작업 문의 받는 중
+            </p>
+            <h1>문서·PPT·엑셀·홈페이지·자동화,<br />전문가 시세의 <span class="nowrap"><em>30%</em>로</span> 끝냅니다.</h1>
+            <p class="hero-lead">
+              1인 제작 스튜디오 <strong>VFORGE</strong>입니다. 플랫폼 수수료도, 사무실도, 외주도 없이
+              제가 직접 만듭니다. 상담부터 납품까지 100% 온라인, <strong>수정 2회 포함</strong>.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#calculator">
+                예상 견적 계산하기
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="https://pf.kakao.com/_xnCrxeX/chat" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+                카카오톡 상담
+              </a>
+            </div>
+            <ul class="trust">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>문서·PPT 1일부터</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>수정 2회 포함</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>직접 작업, 외주 없음</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="quote-preview">
+              <div class="qp-head">
+                <img src="assets/avatar.png" alt="" width="38" height="38" />
+                <div>
+                  <strong>VFORGE 견적 예시</strong>
+                  <span>자료 확인 후 금액 확정</span>
+                </div>
+                <span class="qp-live">상담 중</span>
+              </div>
+              <ul class="qp-list">
+                <li><span class="qp-name">발표용 PPT 8~10장</span><span class="qp-price">18,000원</span></li>
+                <li><span class="qp-name">문서 교정 20장</span><span class="qp-price">20,000원</span></li>
+                <li><span class="qp-name">랜딩페이지 일반형</span><span class="qp-price">99,000원</span></li>
+              </ul>
+              <div class="qp-total">
+                <span>세 작업 합계</span>
+                <strong>137,000원</strong>
+              </div>
+              <p class="qp-note">수정 2회 포함 · 원본 파일 전달 · 100% 온라인</p>
+            </div>
+            <span class="float-chip chip-a">전문가 시세의 30%</span>
+            <span class="float-chip chip-b">평균 납기 1~2일</span>
+          </div>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metrics-grid">
+            <div class="metric"><strong>30%</strong><span>전문가 시세 대비</span></div>
+            <div class="metric"><strong>1일~</strong><span>문서·PPT 최소 납기</span></div>
+            <div class="metric"><strong>2회</strong><span>기본 수정 포함</span></div>
+            <div class="metric"><strong>0원</strong><span>상담·견적 비용</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 서비스 & 단가 -->
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Service &amp; Price</p>
+          <h2>여섯 가지 일을, 한 사람이 끝까지</h2>
+          <p>필요한 것만 골라 맡기셔도 되고, 한 번에 맡기셔도 됩니다. 아래 금액은 모두 <strong>시작가</strong>이며, 분량과 난이도를 확인한 뒤 확정해 드립니다.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card reveal" data-service="doc">
+            <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg></div>
+            <h3>문서 교정 · 보고서</h3>
+            <p class="service-desc">맞춤법·띄어쓰기부터 문장 길이, 표·목차 서식까지. 내용은 그대로 두고 읽기만 편하게 정리합니다.</p>
+            <p class="service-price"><strong>1,000원~</strong><span>/ 장</span></p>
+            <ul class="service-list">
+              <li>한글 · 워드 · PDF 원본 그대로</li>
+              <li>보고서 · 회의록 · 사업계획서</li>
+              <li>수정 2회 포함</li>
+            </ul>
+            <div class="service-foot">
+              <button class="calc-link" type="button" data-calc="doc">계산기에 담기 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </article>
+
+          <article class="service-card reveal" data-service="ppt">
+            <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-slide"/></svg></div>
+            <h3>PPT 제작 · 리디자인</h3>
+            <p class="service-desc">발표의 흐름을 먼저 잡고, 한 장에 메시지 하나씩. 표지·목차까지 갖춘 발표용 8~10장은 18,000원부터입니다.</p>
+            <p class="service-price"><strong>2,000원~</strong><span>/ 장 · 8~10장 18,000원~</span></p>
+            <ul class="service-list">
+              <li>표지 · 목차 · 마무리 장 포함</li>
+              <li>과제 · 발표 · 제안서</li>
+              <li>원본 PPTX 파일 전달</li>
+            </ul>
+            <div class="service-foot">
+              <button class="calc-link" type="button" data-calc="ppt">계산기에 담기 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </article>
+
+          <article class="service-card reveal" data-service="excel">
+            <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg></div>
+            <h3>엑셀 수식 · 데이터 정리</h3>
+            <p class="service-desc">흩어진 표를 하나로 합치고, 수식과 서식을 정리합니다. 보고에 바로 쓸 수 있는 표와 차트까지.</p>
+            <p class="service-price"><strong>6,000원~</strong><span>/ 파일</span></p>
+            <ul class="service-list">
+              <li>여러 시트 · 파일 통합</li>
+              <li>수식 · 서식 · 조건부 서식</li>
+              <li>보고용 표와 차트</li>
+            </ul>
+            <div class="service-foot">
+              <button class="calc-link" type="button" data-calc="excel">계산기에 담기 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </article>
+
+          <article class="service-card reveal" data-service="dash">
+            <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></div>
+            <h3>엑셀 자동화 · 대시보드</h3>
+            <p class="service-desc">주문·매출·재고를 붙여 넣으면 알아서 집계되는 시트를 만듭니다. 매번 손으로 세던 일을 없앱니다.</p>
+            <p class="service-price"><strong>15,000원~</strong><span>/ 파일</span></p>
+            <ul class="service-list">
+              <li>자동 집계 · 요약 카드</li>
+              <li>차트 · 순위 · 조건별 색상</li>
+              <li>사용 순서 안내 포함</li>
+            </ul>
+            <div class="service-foot">
+              <button class="calc-link" type="button" data-calc="dash">계산기에 담기 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </article>
+
+          <article class="service-card reveal" data-service="web">
+            <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></div>
+            <h3>홈페이지 · 랜딩페이지</h3>
+            <p class="service-desc">가게와 서비스를 한 페이지로 소개합니다. 문구 정리부터 디자인, 상담 버튼 연결까지. 모바일에서 먼저 보기 좋게.</p>
+            <p class="service-price"><strong>99,000원~</strong><span>일반형 · 3D형 290,000원~</span></p>
+            <ul class="service-list">
+              <li>모바일 우선 원페이지</li>
+              <li>카카오톡 · 전화 상담 버튼</li>
+              <li>HTTPS 주소 연결</li>
+            </ul>
+            <div class="service-foot">
+              <button class="calc-link" type="button" data-calc="web">계산기에 담기 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </article>
+
+          <article class="service-card reveal" data-service="pc">
+            <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg></div>
+            <h3>PC 자동화 프로그램</h3>
+            <p class="service-desc">게임·이미지·SNS·업무까지, 반복 작업을 줄이는 Windows 프로그램을 직접 만들어 왔습니다. 필요한 동작을 알려 주시면 맞춤으로 만듭니다.</p>
+            <p class="service-price"><strong>별도 견적</strong><span>범위 확인 후 안내</span></p>
+            <ul class="service-list">
+              <li>미겜픽매크로 · 픽스튜디오</li>
+              <li>ThreadsPilot · AI 워크룸</li>
+              <li>기기 등록 · 사용 안내 포함</li>
+            </ul>
+            <div class="service-foot">
+              <button class="calc-link" type="button" data-calc="pc">계산기에 담기 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </article>
+        </div>
+
+        <p class="service-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+          <span>표시 금액은 시작가입니다. 분량과 난이도를 확인한 뒤 확정하며, 작업 범위가 늘어나 금액이 달라질 때는 먼저 말씀드리고 진행합니다. 도메인·호스팅 비용은 별도입니다.</span>
+        </p>
+
+        <div class="value-band reveal">
+          <h3>같은 결과를 3분의 1 가격에 드릴 수 있는 이유</h3>
+          <p>인건비도, 사무실 임대료도, 플랫폼 수수료도 가격에 얹지 않습니다. 기획부터 최종 파일까지 한 사람이 직접 다루기 때문에 전달이 빠르고, 고칠 때도 바로 고칩니다.</p>
+          <ul class="value-points">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div><strong>플랫폼 수수료 0</strong>중간 유통 없이 바로 거래합니다.</div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div><strong>외주 없이 직접</strong>맡긴 사람이 끝까지 작업합니다.</div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div><strong>늦어지면 먼저 연락</strong>일정이 흔들리면 미리 알립니다.</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 견적 계산기 -->
+    <section class="section calc-section" id="calculator">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Estimate</p>
+          <h2>예상 견적 계산기</h2>
+          <p>작업 종류와 분량만 고르면 예상 금액과 납기가 바로 나옵니다. 금액은 단가표를 그대로 계산한 값이고, 최종 금액은 자료를 확인한 뒤 확정합니다.</p>
+        </div>
+
+        <div class="calc-grid">
+          <form class="calc-form reveal" id="calcForm" novalidate>
+            <div class="field">
+              <div class="field-label">작업 종류 <span>하나를 골라 주세요</span></div>
+              <div class="chip-group" id="serviceChips" role="group" aria-label="작업 종류">
+                <button class="chip" type="button" data-calc="doc" aria-pressed="true">문서 교정</button>
+                <button class="chip" type="button" data-calc="ppt" aria-pressed="false">PPT</button>
+                <button class="chip" type="button" data-calc="excel" aria-pressed="false">엑셀 정리</button>
+                <button class="chip" type="button" data-calc="dash" aria-pressed="false">엑셀 자동화</button>
+                <button class="chip" type="button" data-calc="web" aria-pressed="false">홈페이지</button>
+                <button class="chip" type="button" data-calc="pc" aria-pressed="false">PC 자동화</button>
+              </div>
+            </div>
+
+            <div class="field" id="qtyField">
+              <div class="field-label"><span id="qtyLabel">분량</span> <span id="qtyUnit">장</span></div>
+              <div class="qty-row">
+                <input type="range" id="qtyRange" min="1" max="60" step="1" value="10" aria-label="분량" />
+                <div class="qty-number">
+                  <input type="number" id="qtyNumber" min="1" max="200" step="1" value="10" inputmode="numeric" aria-labelledby="qtyLabel" />
+                  <span>장</span>
+                </div>
+              </div>
+              <p class="hint" id="qtyHint"></p>
+            </div>
+
+            <div class="field" id="optionField">
+              <div class="field-label">옵션 <span id="optionNote"></span></div>
+              <div class="chip-group" id="optionChips" role="group" aria-label="옵션"></div>
+            </div>
+
+            <p class="hint" style="margin-top:22px">계산 금액에는 수정 2회와 원본 파일 전달이 포함되어 있습니다.</p>
+          </form>
+
+          <aside class="calc-result reveal" aria-labelledby="resultTitle">
+            <div class="result-head">
+              <span id="resultTitle">예상 견적</span>
+              <span>VFORGE · 수정 2회 포함</span>
+            </div>
+            <div class="result-amount" aria-live="polite" aria-atomic="true">
+              <strong id="resultPrice">10,000원</strong>
+              <span>부터</span>
+            </div>
+            <p class="result-break" id="resultBreak">10장 × 1,000원</p>
+
+            <dl class="result-rows">
+              <div><span>작업</span><strong id="resultService">문서 편집·교정</strong></div>
+              <div><span>예상 납기</span><strong id="resultDays">약 1일</strong></div>
+              <div><span>포함 사항</span><strong id="resultIncludes">수정 2회 · 원본 파일</strong></div>
+            </dl>
+
+            <div class="result-actions">
+              <button class="btn btn-accent" type="button" id="calcKakao">
+                <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+                이 견적으로 카톡 문의
+              </button>
+              <button class="btn btn-ghost" type="button" id="calcCopy">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                견적 문구 복사
+              </button>
+            </div>
+            <p class="result-note">표시 금액은 단가표 기준 예상 금액입니다. 자료의 난이도와 범위에 따라 달라질 수 있으며, 조정이 필요하면 시작 전에 먼저 알려 드립니다.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 포트폴리오 -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Portfolio</p>
+          <h2>직접 만든 결과물</h2>
+          <p>실제로 작업했거나, 같은 방식으로 만든 샘플입니다. 이미지를 누르면 크게 볼 수 있어요.</p>
+        </div>
+
+        <div class="filters reveal" role="group" aria-label="포트폴리오 분류">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">전체</button>
+          <button class="filter" type="button" data-filter="doc" aria-pressed="false">PPT · 문서</button>
+          <button class="filter" type="button" data-filter="web" aria-pressed="false">웹 · 랜딩</button>
+          <button class="filter" type="button" data-filter="tool" aria-pressed="false">자동화 · 도구</button>
+        </div>
+
+        <div class="work-grid" id="workGrid">
+          <article class="work-card" data-cat="doc">
+            <button class="work-media" type="button" data-img="assets/portfolio-doc-report.jpg" data-title="보고서 한 장의 차이" data-caption="같은 내용, 같은 분량. 오탈자와 문장만 손봐도 읽는 속도가 달라집니다. 표·목차 서식까지 정리했습니다.">
+              <span class="work-cat">PPT · 문서</span>
+              <img src="assets/portfolio-doc-report.jpg" alt="교정 전후 보고서를 나란히 보여 주는 샘플 카드" loading="lazy" width="1080" height="1350" />
+            </button>
+            <div class="work-body">
+              <h3>교정 전후가 보이는 보고서 샘플</h3>
+              <p>오탈자 · 긴 문장 · 제각각인 표 서식을 하나의 규칙으로 정리했습니다.</p>
+              <div class="work-meta"><span class="tag">교정·교열</span><span class="tag">표·목차</span></div>
+            </div>
+          </article>
+
+          <article class="work-card" data-cat="doc">
+            <button class="work-media" type="button" data-img="assets/portfolio-doc-before-after.jpg" data-title="같은 원고, Before / After" data-caption="왼쪽은 손대지 않은 원고, 오른쪽은 같은 내용을 정리한 결과입니다. 맞춤법·띄어쓰기·문장 길이·표 서식 네 가지만 다듬었습니다.">
+              <span class="work-cat">PPT · 문서</span>
+              <img src="assets/portfolio-doc-before-after.jpg" alt="보고서 원본과 정리본을 좌우로 비교한 이미지" loading="lazy" width="1080" height="1350" />
+            </button>
+            <div class="work-body">
+              <h3>Before / After 비교</h3>
+              <p>맞춤법, 문장 길이, 표·목차 서식 — 무엇을 고쳤는지 한눈에 보이게.</p>
+              <div class="work-meta"><span class="tag">원본 유지</span><span class="tag">수정 2회</span></div>
+            </div>
+          </article>
+
+          <article class="work-card" data-cat="doc">
+            <button class="work-media" type="button" data-img="assets/portfolio-ppt.jpg" data-title="발표용 PPT 8장 리디자인" data-caption="응급처치·심폐소생술 발표 자료 8장. 표지·목차·마무리 장까지 포함해 8장, 1일 납품했습니다.">
+              <span class="work-cat">PPT · 문서</span>
+              <img src="assets/portfolio-ppt.jpg" alt="응급처치와 심폐소생술 발표용 PPT 8장 전체 미리보기" loading="lazy" width="1200" height="1377" />
+            </button>
+            <div class="work-body">
+              <h3>발표용 PPT 8장 리디자인</h3>
+              <p>따뜻한 톤으로 다시 짠 간호학과 발표 자료. 표지·목차 포함 8장.</p>
+              <div class="work-meta"><span class="tag">8장</span><span class="tag">표지·목차</span><span class="tag">1일</span></div>
+            </div>
+          </article>
+
+          <article class="work-card" data-cat="tool">
+            <button class="work-media" type="button" data-img="assets/portfolio-excel.jpg" data-title="매출 관리 엑셀 대시보드" data-caption="주문 내역을 붙여 넣으면 총매출·순이익·건수·평균 객단가가 자동으로 집계됩니다. 상품별 매출 순위와 재고 부족 알림까지 한 화면에.">
+              <span class="work-cat">자동화 · 도구</span>
+              <img src="assets/portfolio-excel.jpg" alt="매출 관리 엑셀 대시보드 화면" loading="lazy" width="1400" height="875" />
+            </button>
+            <div class="work-body">
+              <h3>매출 관리 엑셀 대시보드</h3>
+              <p>붙여 넣으면 자동 집계. 수익률·순위·재고 알림까지 한 화면에.</p>
+              <div class="work-meta"><span class="tag">자동 집계</span><span class="tag">차트</span></div>
+            </div>
+          </article>
+
+          <article class="work-card" data-cat="web">
+            <button class="work-media" type="button" data-img="assets/portfolio-landing.jpg" data-title="청소업체 랜딩페이지 시안" data-caption="현장 사진과 신뢰 지표를 앞세운 업체 소개용 원페이지. PC와 모바일에서 같은 순서로 읽히도록 구성했습니다.">
+              <span class="work-cat">웹 · 랜딩</span>
+              <img src="assets/portfolio-landing.jpg" alt="청소업체 랜딩페이지 첫 화면 시안" loading="lazy" width="1400" height="1050" />
+            </button>
+            <div class="work-body">
+              <h3>업체 소개 랜딩페이지 시안</h3>
+              <p>상담 버튼과 신뢰 지표를 앞세운 모바일 우선 원페이지.</p>
+              <div class="work-meta"><span class="tag">원페이지</span><span class="tag">상담 버튼</span></div>
+            </div>
+          </article>
+
+          <article class="work-card" data-cat="web">
+            <button class="work-media" type="button" data-img="assets/portfolio-office3d.jpg" data-title="VFORGE 3D 오피스" data-caption="브라우저에서 돌아가는 3D 사무실. 캐릭터가 걸어 다니며 작업 공간을 둘러봅니다. 3D 인터랙션형 홈페이지의 견본입니다.">
+              <span class="work-cat">웹 · 랜딩</span>
+              <img src="assets/portfolio-office3d.jpg" alt="VFORGE 3D 오피스 화면" loading="lazy" width="1400" height="724" />
+            </button>
+            <div class="work-body">
+              <h3>VFORGE 3D 오피스</h3>
+              <p>브라우저에서 움직이는 3D 공간. 3D 인터랙션형 사이트 견본.</p>
+              <div class="work-meta"><span class="tag">3D</span><span class="tag">인터랙션</span></div>
+              <a class="work-link" href="https://dondo9700-png.github.io/vforge-3d-office/" target="_blank" rel="noopener">사이트 열기 <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
+          </article>
+
+          <article class="work-card" data-cat="web">
+            <button class="work-media" type="button" data-img="assets/portfolio-vforge-site.jpg" data-title="VFORGE 자사 홈페이지" data-caption="서비스 소개부터 단가, 진행 과정, FAQ까지 담은 홈페이지. 문의 버튼과 카카오톡 연결이 붙어 있습니다.">
+              <span class="work-cat">웹 · 랜딩</span>
+              <img src="assets/portfolio-vforge-site.jpg" alt="VFORGE 홈페이지 첫 화면" loading="lazy" width="1400" height="900" />
+            </button>
+            <div class="work-body">
+              <h3>VFORGE 자사 홈페이지</h3>
+              <p>소개·단가·과정·FAQ를 한 페이지에 담은 홈페이지.</p>
+              <div class="work-meta"><span class="tag">원페이지</span><span class="tag">FAQ</span></div>
+              <a class="work-link" href="https://vforge-kr.netlify.app" target="_blank" rel="noopener">사이트 열기 <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
+          </article>
+
+          <article class="work-card" data-cat="tool">
+            <button class="work-media" type="button" data-img="assets/portfolio-workroom.jpg" data-title="AI 업무 워크룸" data-caption="Windows에서 도는 AI 작업 도구 모음. 쓰던 AI 구독으로 바로 쓰고, 만든 결과는 저장·다운로드됩니다.">
+              <span class="work-cat">자동화 · 도구</span>
+              <img src="assets/portfolio-workroom.jpg" alt="VFORGE AI 업무 워크룸 소개 이미지" loading="lazy" width="1000" height="1000" />
+            </button>
+            <div class="work-body">
+              <h3>AI 업무 워크룸</h3>
+              <p>도구 24종과 AI 회의실이 들어간 Windows 프로그램.</p>
+              <div class="work-meta"><span class="tag">Windows</span><span class="tag">도구 24종</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxTitle">
+      <img id="lightboxImg" src="assets/portfolio-doc-report.jpg" alt="" />
+      <div class="lightbox-bar">
+        <p><strong id="lightboxTitle">작업 이미지</strong><span id="lightboxCaption"></span></p>
+        <button class="lightbox-close" type="button" id="lightboxClose" aria-label="이미지 닫기">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </dialog>
+
+    <!-- 진행 과정 -->
+    <section class="section process-section" id="process">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Process</p>
+          <h2>상담에서 납품까지 네 단계</h2>
+          <p>금액과 납기, 수정 횟수를 시작 전에 정합니다. 다 만들고 나서 방향이 뒤집히는 일을 줄이는 방식이에요.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="step reveal"><span class="step-num">01</span><h3>문의</h3><p>필요한 작업, 분량, 마감일, 참고 자료를 카카오톡이나 아래 채널로 보내 주세요.</p></div>
+          <div class="step reveal"><span class="step-num">02</span><h3>시안 확인</h3><p>금액과 납기를 먼저 안내하고, 첫 시안에서 방향을 함께 확인합니다.</p></div>
+          <div class="step reveal"><span class="step-num">03</span><h3>수정</h3><p>기본 2회 수정. 고칠 부분을 모아서 알려 주시면 한 번에 반영합니다.</p></div>
+          <div class="step reveal"><span class="step-num">04</span><h3>최종 납품</h3><p>바로 쓸 수 있는 원본 파일과 PDF로 전달하고, 사용 방법을 안내합니다.</p></div>
+        </div>
+
+        <ul class="process-note">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>시작 전 금액·납기·수정 횟수 확정</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>범위가 늘면 먼저 확인</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>모든 과정 온라인 진행</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 문의 -->
+    <section class="section contact-section" id="contact">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Contact</p>
+          <h2>어디로 보내면 될까요</h2>
+          <p>카카오톡 채널이 가장 빠릅니다. 아래 문구 생성기로 정리한 내용을 그대로 붙여 넣으시면 상담이 짧아져요.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="reveal">
+            <div class="kakao-primary">
+              <strong>카카오톡 채널 VFORGE</strong>
+              <p>보통 하루 안에 답장합니다. 자료는 채팅으로 바로 보내 주세요.</p>
+              <a class="btn" href="https://pf.kakao.com/_xnCrxeX/chat" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+                카카오톡으로 문의하기
+              </a>
+            </div>
+
+            <ul class="channel-list">
+              <li><a class="channel" href="https://litt.ly/vforge" target="_blank" rel="noopener">
+                <span class="channel-icon"><svg class="icon" aria-hidden="true"><use href="#i-store"/></svg></span>
+                <span class="channel-text"><strong>리틀리</strong><span>litt.ly/vforge · 가격표와 바로 주문</span></span>
+                <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-external"/></svg>
+              </a></li>
+              <li><a class="channel" href="https://ctee.kr/place/vforge" target="_blank" rel="noopener">
+                <span class="channel-icon"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></span>
+                <span class="channel-text"><strong>크티</strong><span>ctee.kr/place/vforge · 엑셀·PPT·문서 교정</span></span>
+                <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-external"/></svg>
+              </a></li>
+              <li><a class="channel" href="https://www.instagram.com/vforge.lab" target="_blank" rel="noopener">
+                <span class="channel-icon"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></span>
+                <span class="channel-text"><strong>인스타그램</strong><span>@vforge.lab · 작업 샘플</span></span>
+                <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-external"/></svg>
+              </a></li>
+              <li><a class="channel" href="https://www.threads.net/@vforge.lab" target="_blank" rel="noopener">
+                <span class="channel-icon"><svg class="icon" aria-hidden="true"><use href="#i-threads"/></svg></span>
+                <span class="channel-text"><strong>스레드</strong><span>@vforge.lab · 작업 소식</span></span>
+                <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-external"/></svg>
+              </a></li>
+              <li><a class="channel" href="https://blog.naver.com/hotyousanswer" target="_blank" rel="noopener">
+                <span class="channel-icon"><svg class="icon" aria-hidden="true"><use href="#i-blog"/></svg></span>
+                <span class="channel-text"><strong>네이버 블로그</strong><span>VFORGE Lab · 단가와 작업 후기</span></span>
+                <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-external"/></svg>
+              </a></li>
+            </ul>
+          </div>
+
+          <form class="builder reveal" id="builderForm">
+            <div class="builder-head">
+              <svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>
+              <h3>문의 문구 만들기</h3>
+            </div>
+            <p class="builder-sub">비어 있는 칸만 채우면 보낼 문장이 완성됩니다. 복사해서 카카오톡에 붙여 넣으세요.</p>
+
+            <div class="builder-grid">
+              <div>
+                <label for="bService">작업 종류</label>
+                <select id="bService">
+                  <option value="doc">문서 편집·교정</option>
+                  <option value="ppt">PPT 제작·리디자인</option>
+                  <option value="excel">엑셀 수식·데이터 정리</option>
+                  <option value="dash">엑셀 자동화·대시보드</option>
+                  <option value="web">홈페이지·랜딩페이지</option>
+                  <option value="pc">PC 자동화 프로그램</option>
+                </select>
+              </div>
+              <div>
+                <label for="bDeadline">희망 마감일</label>
+                <input type="date" id="bDeadline" />
+              </div>
+              <div>
+                <label for="bMaterial">참고 자료</label>
+                <select id="bMaterial">
+                  <option value="자료 있음">자료 있음</option>
+                  <option value="자료 일부 있음">자료 일부 있음</option>
+                  <option value="자료 없음">자료 없음</option>
+                </select>
+              </div>
+              <div>
+                <label for="bContact">답장 받을 곳</label>
+                <input type="text" id="bContact" placeholder="카카오톡 ID 또는 연락처" autocomplete="off" />
+              </div>
+              <div class="builder-full">
+                <label for="bRequest">요청 사항</label>
+                <textarea id="bRequest" rows="2" placeholder="예: 20장 보고서 교정, 표 서식 통일, 금요일까지"></textarea>
+              </div>
+              <div class="builder-full builder-out">
+                <label for="bOutput">보낼 문구</label>
+                <textarea id="bOutput" readonly aria-live="polite"></textarea>
+              </div>
+            </div>
+
+            <div class="builder-actions">
+              <button class="btn btn-primary btn-sm" type="button" id="builderCopy">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                문구 복사
+              </button>
+              <a class="btn btn-ghost btn-sm" id="builderKakao" href="https://pf.kakao.com/_xnCrxeX/chat" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+                카카오톡 열기
+              </a>
+              <span class="copy-state" id="copyState" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section" id="faq">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">FAQ</p>
+          <h2>맡기기 전에 궁금한 것들</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary><span class="faq-q">Q1</span>작업 기간은 얼마나 걸리나요?</summary>
+            <p class="faq-a">문서 교정과 PPT는 보통 1~3일, 엑셀 자동화는 1~2일, 홈페이지는 일반형 3일 · 3D형 5~7일 · 프리미엄형 7~10일 정도입니다. 분량이 많거나 자료 정리가 필요하면 늘어날 수 있고, 그때는 시작 전에 정확한 날짜를 알려 드립니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q">Q2</span>왜 전문가 시세의 30%인가요?</summary>
+            <p class="faq-a">중간 플랫폼 수수료, 사무실, 인건비를 가격에 얹지 않기 때문입니다. 한 사람이 직접 만들고 직접 전달하니 같은 결과를 훨씬 낮은 금액으로 드릴 수 있습니다. 대신 작업 시간이 겹치면 일정을 조정해 안내드릴 수 있어요.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q">Q3</span>수정은 몇 번까지 되나요?</summary>
+            <p class="faq-a">기본 2회입니다. 첫 시안에서 방향을 확인하고, 두 번째에서 세부를 다듬는 흐름이에요. 납품 후 발견된 오탈자 같은 단순 수정은 편하게 말씀해 주세요. 기획 자체가 바뀌는 큰 변경은 범위를 확인한 뒤 안내드립니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q">Q4</span>홈페이지 종류는 어떻게 다른가요?</summary>
+            <p class="faq-a">일반형(99,000원~)은 사진과 글 중심의 모바일 원페이지입니다. 3D 인터랙션형(290,000원~)은 움직이는 3D·입자 효과와 브랜드 맞춤 디자인이 들어갑니다. 프리미엄 보안형(490,000원~)은 회원가입·로그인, 관리자 화면처럼 기능이 필요한 경우에 맞습니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q">Q5</span>자료가 부족해도 맡길 수 있나요?</summary>
+            <p class="faq-a">네. 내용의 순서를 먼저 잡고 필요한 자료를 함께 정리합니다. 통계나 사례 같은 근거가 필요하면 찾아서 출처와 함께 넣어 드리며, 조사 범위에 따라 기간과 비용이 달라질 수 있어 상담 때 먼저 안내드립니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q">Q6</span>어떤 파일로 받나요?</summary>
+            <p class="faq-a">한글·워드·엑셀·파워포인트 원본과 PDF로 드립니다. 필요한 형식이 따로 있으면 상담 때 알려 주세요.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q">Q7</span>계산기 금액 그대로 결제하면 되나요?</summary>
+            <p class="faq-a">계산기는 단가표를 그대로 계산한 예상 금액입니다. 자료를 확인한 뒤 최종 금액을 확정하고, 그 금액으로 진행합니다. 범위가 늘어나 금액이 달라질 때는 동의 없이 진행하지 않습니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q">Q8</span>보낸 자료는 어떻게 처리하나요?</summary>
+            <p class="faq-a">맡기신 작업에만 사용하고 다른 용도로 쓰지 않습니다. 작업이 끝난 뒤 원본 삭제를 요청하시면 바로 파기합니다.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/avatar.png" alt="" width="46" height="46" />
+          <div>
+            <strong>VFORGE</strong>
+            <span>문서·엑셀·PPT·홈페이지·자동화를 만드는 1인 제작 스튜디오</span>
+          </div>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>바로가기</h4>
+            <ul>
+              <li><a href="#services">서비스·단가</a></li>
+              <li><a href="#calculator">견적 계산기</a></li>
+              <li><a href="#work">포트폴리오</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>채널</h4>
+            <ul>
+              <li><a href="https://pf.kakao.com/_xnCrxeX/chat" target="_blank" rel="noopener">카카오톡 채널</a></li>
+              <li><a href="https://litt.ly/vforge" target="_blank" rel="noopener">리틀리</a></li>
+              <li><a href="https://ctee.kr/place/vforge" target="_blank" rel="noopener">크티</a></li>
+              <li><a href="https://kmong.com/@VFORGE" target="_blank" rel="noopener">크몽</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>더 보기</h4>
+            <ul>
+              <li><a href="https://www.instagram.com/vforge.lab" target="_blank" rel="noopener">인스타그램</a></li>
+              <li><a href="https://www.threads.net/@vforge.lab" target="_blank" rel="noopener">스레드</a></li>
+              <li><a href="https://blog.naver.com/hotyousanswer" target="_blank" rel="noopener">네이버 블로그</a></li>
+              <li><a href="https://vforge-kr.netlify.app" target="_blank" rel="noopener">VFORGE 홈페이지</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 VFORGE · 이장원 · 1인 제작 스튜디오</p>
+        <p>보내 주신 자료는 작업 목적으로만 사용하고, 요청 시 파기합니다.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
