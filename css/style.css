@@ -3326,3 +3326,20 @@ input[type="range"] {
 [data-theme="dark"] .value-band {
   background: #17453a;
 }
+
+/* ---------- 15-11. Netlify 배지(우하단 197×64 고정) 자리 확보 ----------
+   Netlify 무료 플랜은 'Powered by Netlify' 배지가 잠겨 있어 끌 수 없습니다.
+   배지가 DOM에 들어오면(:has) 하단 바와 푸터가 배지를 가리지 않게 자리를 비웁니다. */
+body:has(iframe#nl-badge-frame) .site-footer {
+  padding-bottom: 104px;
+}
+
+@media (max-width: 1300px) {
+  body:has(iframe#nl-badge-frame) .cta-bar {
+    padding-bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+
+  body:has(iframe#nl-badge-frame) .site-footer {
+    padding-bottom: 176px;
+  }
+}
