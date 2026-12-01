@@ -1967,6 +1967,14 @@ input[type="range"] {
 }
 
 /* ---------- 12-1. VFORGE 한눈에 (GEO 요약 블록) ---------- */
+.geo-section .section-head {
+  max-width: 860px;
+}
+
+.geo-section .section-head p {
+  max-width: 82ch;
+}
+
 .geo-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
