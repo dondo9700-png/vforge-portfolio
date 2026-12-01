@@ -1966,6 +1966,90 @@ input[type="range"] {
   }
 }
 
+/* ---------- 12-1. VFORGE 한눈에 (GEO 요약 블록) ---------- */
+.geo-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.geo-facts dl {
+  margin: 0;
+  padding: 6px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.geo-facts dl > div {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 14px;
+  padding: 12px 0;
+}
+
+.geo-facts dl > div + div {
+  border-top: 1px dashed var(--line);
+}
+
+.geo-facts dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--brand-mid);
+}
+
+.geo-facts dd {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.geo-note {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 18px;
+  padding: 16px 18px;
+  background: var(--mint);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.geo-note .icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--brand);
+}
+
+.geo-note a {
+  color: var(--brand);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.geo-note span {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-faint);
+}
+
+@media (max-width: 760px) {
+  .geo-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .geo-facts dl > div {
+    grid-template-columns: 84px 1fr;
+    gap: 10px;
+  }
+}
+
 /* ---------- 13. 푸터 ---------- */
 .site-footer {
   padding-block: 48px 36px;
