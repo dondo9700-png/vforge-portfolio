@@ -89,7 +89,7 @@
   });
 
   window.addEventListener("resize", function () {
-    if (window.innerWidth > 940 && header && header.getAttribute("data-nav-open") === "true") {
+    if (window.innerWidth > 1024 && header && header.getAttribute("data-nav-open") === "true") {
       closeNav();
     }
   });
@@ -355,6 +355,7 @@
   }
 
   function renderQuantity(serviceKey) {
+    if (!qtyField) return;
     var s = SERVICES[serviceKey];
     var qtyFieldVisible = s.kind === "qty";
     qtyField.hidden = !qtyFieldVisible;
@@ -384,6 +385,7 @@
   }
 
   function renderOptions(serviceKey) {
+    if (!optionField) return;
     var s = SERVICES[serviceKey];
     var hasOptions = !!(s.options && s.options.length);
     optionField.hidden = !hasOptions;
@@ -408,6 +410,7 @@
   }
 
   function renderResult() {
+    if (!resultPrice) return;
     var quote = currentQuote();
     resultPrice.textContent = quote.priceText;
     resultBreak.textContent = quote.breakdown;
@@ -638,6 +641,7 @@
   /* ---------- 포트폴리오 필터 ---------- */
   var filterButtons = Array.prototype.slice.call(document.querySelectorAll(".filter"));
   var workCards = Array.prototype.slice.call(document.querySelectorAll(".work-card"));
+  var workBlocks = Array.prototype.slice.call(document.querySelectorAll(".work-block"));
 
   filterButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -648,6 +652,11 @@
       workCards.forEach(function (card) {
         var show = filter === "all" || card.getAttribute("data-cat") === filter;
         card.hidden = !show;
+      });
+      workBlocks.forEach(function (block) {
+        var kind = block.getAttribute("data-block");
+        var showBlock = filter === "all" || (kind === "web" ? filter === "web" : filter !== "web");
+        block.hidden = !showBlock;
       });
     });
   });
@@ -681,6 +690,29 @@
     });
   }
 
+  /* ---------- 상시 CTA (문의 섹션에서 숨김) ---------- */
+  var ctaRail = document.getElementById("ctaRail");
+  var ctaBar = document.getElementById("ctaBar");
+  var contactSection = document.getElementById("contact");
+
+  function setCtaHidden(hidden) {
+    [ctaRail, ctaBar].forEach(function (el) {
+      if (el) el.classList.toggle("is-hidden", hidden);
+    });
+  }
+
+  if (contactSection && "IntersectionObserver" in window) {
+    var ctaObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          setCtaHidden(entry.isIntersecting && entry.intersectionRatio > 0.12);
+        });
+      },
+      { threshold: [0, 0.12, 0.4] }
+    );
+    ctaObserver.observe(contactSection);
+  }
+
   /* ---------- 초기 렌더 ---------- */
-  setService("doc");
+  if (qtyField && resultPrice) setService("doc");
 })();
