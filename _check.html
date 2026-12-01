@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>layout check</title>
+<style>
+  body { margin: 0; background: #222; font: 13px monospace; color: #eee; }
+  .box { margin: 10px; }
+  iframe { display: block; border: 0; background: #fff; }
+  pre { white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<pre id="out">loading…</pre>
+<div class="box"><iframe id="f390" src="/" width="390" style="width:390px"></iframe></div>
+<div class="box"><iframe id="f768" src="/" width="768" style="width:768px"></iframe></div>
+<div class="box"><iframe id="f1440" src="/" width="1440" style="width:1440px"></iframe></div>
+<script>
+const frames = [
+  ["f390", 390],
+  ["f768", 768],
+  ["f1440", 1440],
+];
+const results = {};
+function measure(id) {
+  const f = document.getElementById(id);
+  const d = f.contentDocument;
+  const de = d.documentElement;
+  const wide = [];
+  d.querySelectorAll("body *").forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && (r.right > de.clientWidth + 1 || r.left < -1)) {
+      const st = f.contentWindow.getComputedStyle(el);
+      if (st.position === "fixed" || st.overflow === "hidden") return;
+      wide.push({
+        sel: el.tagName.toLowerCase() + (typeof el.className === "string" && el.className ? "." + el.className.trim().split(/\s+/).join(".") : ""),
+        left: Math.round(r.left),
+        right: Math.round(r.right),
+      });
+    }
+  });
+  const nav = d.querySelector(".nav");
+  const navDisplay = nav ? f.contentWindow.getComputedStyle(nav).display : null;
+  const rail = d.querySelector(".cta-rail");
+  const railDisplay = rail ? f.contentWindow.getComputedStyle(rail).display : null;
+  const bar = d.querySelector(".cta-bar");
+  const barDisplay = bar ? f.contentWindow.getComputedStyle(bar).display : null;
+  const h1 = d.querySelector(".hero h1");
+  return {
+    status: "ok",
+    scrollWidth: de.scrollWidth,
+    clientWidth: de.clientWidth,
+    hScroll: de.scrollWidth - de.clientWidth,
+    docHeight: de.scrollHeight,
+    navDisplay,
+    railDisplay,
+    barDisplay,
+    h1Rect: h1 ? { w: Math.round(h1.getBoundingClientRect().width), h: Math.round(h1.getBoundingClientRect().height) } : null,
+    overflowing: wide.slice(0, 10),
+  };
+}
+window.addEventListener("load", () => {
+  let pending = frames.length;
+  frames.forEach(([id, w]) => {
+    const f = document.getElementById(id);
+    const done = () => {
+      try {
+        const d = f.contentDocument;
+        // full-height iframe so the whole page is visible at once
+        f.style.height = "0px";
+        f.style.height = d.documentElement.scrollHeight + "px";
+        results[w] = measure(id);
+      } catch (e) {
+        results[w] = { error: String(e) };
+      }
+      pending -= 1;
+      if (pending === 0) {
+        document.getElementById("out").textContent = JSON.stringify(results, null, 2);
+        window.__checkDone = true;
+      }
+    };
+    if (f.contentDocument && f.contentDocument.readyState === "complete") {
+      setTimeout(done, 400);
+    } else {
+      f.addEventListener("load", () => setTimeout(done, 400));
+    }
+  });
+});
+</script>
+</body>
+</html>
