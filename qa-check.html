@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VFORGE 레이아웃 점검 (임시)</title>
+<style>
+  body{font-family:monospace;margin:0;background:#111;color:#eee}
+  .row{display:flex;gap:8px;padding:8px}
+  iframe{border:1px solid #444;background:#fff;flex:none}
+  pre{white-space:pre-wrap;padding:12px;font-size:13px;line-height:1.5}
+  h2{font-size:14px;margin:6px 8px}
+</style>
+</head>
+<body>
+<pre id="out">측정 준비 중…</pre>
+<div class="row">
+  <iframe id="f390" src="./?qa=390" width="390" height="844" title="390"></iframe>
+  <iframe id="f768" src="./?qa=768" width="768" height="900" title="768"></iframe>
+  <iframe id="f1440" src="./?qa=1440" width="1440" height="900" title="1440"></iframe>
+</div>
+<script>
+var lines = [];
+function measure(id, label) {
+  var f = document.getElementById(id);
+  try {
+    var d = f.contentDocument;
+    var de = d.documentElement;
+    var vw = de.clientWidth;
+    var sw = de.scrollWidth;
+    lines.push("[" + label + "] viewport=" + vw + " scrollWidth=" + sw + " 자바스크립트=" + (d.getElementById("quoteForm") ? "O" : "X"));
+    if (sw > vw + 1) {
+      var wide = [];
+      d.querySelectorAll("body *").forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.right > vw + 1 && r.width > 8) {
+          wide.push((el.tagName.toLowerCase()) + (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : "") + " w=" + Math.round(r.width) + " right=" + Math.round(r.right));
+        }
+      });
+      lines.push("  넘침 후보: " + wide.slice(0, 12).join(" | "));
+    }
+  } catch (e) {
+    lines.push("[" + label + "] 측정 실패: " + e.message);
+  }
+}
+var done = 0;
+["f390", "f768", "f1440"].forEach(function (id, i) {
+  var f = document.getElementById(id);
+  f.addEventListener("load", function () {
+    setTimeout(function () {
+      measure(id, ["390", "768", "1440"][i]);
+      done++;
+      if (done === 3) document.getElementById("out").textContent = lines.join("\n");
+    }, 1200);
+  });
+});
+setTimeout(function () {
+  if (done < 3) document.getElementById("out").textContent = lines.join("\n") + "\n(일부 프레임 로드 지연)";
+}, 9000);
+</script>
+</body>
+</html>
