@@ -863,10 +863,10 @@
           }
           showQuoteDone();
         })
-        .catch(function (err) {
+        .catch(function () {
           setQuoteState("", true);
           if (quoteState) {
-            quoteState.textContent = "DEBUG[" + (err && err.message ? String(err.message).slice(0, 200) : "network") + "] ";
+            quoteState.textContent = "자동 전송이 막혔어요. ";
             var link = document.createElement("a");
             link.href = mailtoFallback();
             link.textContent = "이 내용 그대로 이메일로 보내기";
