@@ -3677,3 +3677,12 @@ body:has(iframe#nl-badge-frame) .site-footer {
     font-size: 0.85rem;
   }
 }
+
+[data-theme="dark"] .quote-badge {
+  background: var(--mint-strong);
+  color: var(--on-brand);
+}
+
+[data-theme="dark"] .quote-done {
+  border-color: var(--mint-strong);
+}
