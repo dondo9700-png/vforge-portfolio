@@ -56,10 +56,15 @@ Branch `main` / `(root)`로 설정되어 있습니다. `.nojekyll` 파일 때문
 
 `index.html`의 `#quote` 섹션이 실제로 동작하는 상담 접수 폼입니다.
 
-- 전송: `js/main.js`가 `https://formsubmit.co/ajax/dondo9700@gmail.com`으로 POST하고, 성공하면 감사 화면을 보여 줍니다.
-- 수신함: `dondo9700@gmail.com`. 첫 제출 때 FormSubmit이 보낸 확인 메일의 링크를 한 번 눌러야 배달이 켜집니다.
+- 저장 위치: 장원님 Supabase(`ymnwgrhuhdujvsqjsopt`, pixel-fanpage 프로젝트)의 **`portfolio_leads`** 테이블
+  (`https://ymnwgrhuhdujvsqjsopt.supabase.co/rest/v1/portfolio_leads`).
+- 공개 키는 publishable(anon) 키이고, 이 테이블은 RLS로 **insert만** 허용합니다.
+  select 권한은 anon에 주지 않았으므로 신청 내용은 Supabase 대시보드(Table Editor)에서만 보입니다.
+- 보기: Supabase → Table Editor → `portfolio_leads` (최근 순).
+- 도배 방지: 숨김 칸(honeypot), 제출 최소 시간 2.5초, DB 칸 길이 제한(check).
 - 전송이 막히면 화면에 같은 내용을 담은 `mailto:` 링크가 나타납니다.
-- 폼을 바꿀 때는 `index.html`의 `name` 속성과 `js/main.js`의 `quotePayload()`를 함께 고치세요.
+- 폼을 바꿀 때는 `index.html`의 `id`/칸 이름과 `js/main.js`의 `quoteFields()`를 함께 고치세요.
+  (컬럼을 늘리면 Supabase 테이블에도 같은 이름의 컬럼이 있어야 합니다.)
 
 ## 배포 후 꼭 바꿀 것
 

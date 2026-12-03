@@ -735,8 +735,12 @@
   var qName = document.getElementById("qName");
   var qMessage = document.getElementById("qMessage");
   var qConsent = document.getElementById("qConsent");
-  var QUOTE_ENDPOINT = "https://formsubmit.co/ajax/dondo9700@gmail.com";
+  /* 저장 위치: 장원님 Supabase(pixel-fanpage 프로젝트)의 portfolio_leads 테이블.
+     anon(publishable) 키는 공개돼도 되는 키이고, 이 테이블은 'insert만' 허용됩니다. */
+  var QUOTE_ENDPOINT = "https://ymnwgrhuhdujvsqjsopt.supabase.co/rest/v1/portfolio_leads";
+  var QUOTE_KEY = "sb_publishable_wZS8V4N0KXcyOKyOryxJVQ_Khb9g_4j";
   var quoteSending = false;
+  var quoteOpenedAt = Date.now();
 
   function setQuoteState(message, isError) {
     if (!quoteState) return;
@@ -766,33 +770,29 @@
     });
   }
 
-  function quotePayload() {
+  function quoteFields() {
     return {
-      _subject: "[VFORGE] 새 무료 견적 신청",
-      _template: "table",
-      _captcha: "false",
-      "접수 경로": "홈페이지 무료 견적 폼",
-      "이름 또는 호칭": qName ? qName.value.trim() : "",
-      "필요한 서비스": qService ? qService.value : "",
-      "예산대": qBudget ? qBudget.value : "",
-      "답장받을 연락처": qContact ? qContact.value.trim() : "",
-      "희망 마감일": qDeadline ? qDeadline.value : "",
-      "요청 내용": qMessage ? qMessage.value.trim() : "",
-      "개인정보 동의": qConsent && qConsent.checked ? "동의합니다" : "미동의",
-      "접수 페이지": window.location.href
+      name: qName ? qName.value.trim().slice(0, 80) : "",
+      service: qService ? qService.value : "",
+      budget: qBudget ? qBudget.value : "",
+      contact: qContact ? qContact.value.trim().slice(0, 200) : "",
+      deadline: qDeadline ? qDeadline.value : "",
+      message: qMessage ? qMessage.value.trim().slice(0, 4000) : "",
+      source: "홈페이지 무료 견적 폼 · " + (window.location.href || "").slice(0, 120),
+      user_agent: (navigator.userAgent || "").slice(0, 300)
     };
   }
 
   function mailtoFallback() {
-    var p = quotePayload();
+    var p = quoteFields();
     var body = [
-      "필요한 서비스: " + (p["필요한 서비스"] || "-"),
-      "예산대: " + (p["예산대"] || "-"),
-      "답장받을 연락처: " + (p["답장받을 연락처"] || "-"),
-      "희망 마감일: " + (p["희망 마감일"] || "상관없음"),
-      "이름 또는 호칭: " + (p["이름 또는 호칭"] || "-"),
+      "필요한 서비스: " + (p.service || "-"),
+      "예산대: " + (p.budget || "-"),
+      "답장받을 연락처: " + (p.contact || "-"),
+      "희망 마감일: " + (p.deadline || "상관없음"),
+      "이름 또는 호칭: " + (p.name || "-"),
       "",
-      p["요청 내용"] || ""
+      p.message || ""
     ].join("\n");
     return "mailto:dondo9700@gmail.com?subject=" + encodeURIComponent("[VFORGE] 무료 견적 신청") + "&body=" + encodeURIComponent(body);
   }
@@ -833,33 +833,35 @@
         return;
       }
 
+      /* 도배 방지 1: 숨김 칸(honeypot)이 채워졌거나, 너무 빨리 눌렀으면 봇으로 보고 조용히 넘긴다 */
+      var honey = quoteForm.querySelector('[name="_honey"]');
+      if ((honey && honey.value) || Date.now() - quoteOpenedAt < 2500) {
+        showQuoteDone();
+        return;
+      }
+
       quoteSending = true;
       if (quoteSubmit) quoteSubmit.disabled = true;
       setQuoteState("보내는 중…");
 
       fetch(QUOTE_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(quotePayload())
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          apikey: QUOTE_KEY,
+          Authorization: "Bearer " + QUOTE_KEY,
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify(quoteFields())
       })
         .then(function (response) {
-          return response.json().then(
-            function (json) {
-              return { ok: response.ok, json: json };
-            },
-            function () {
-              return { ok: response.ok, json: null };
-            }
-          );
-        })
-        .then(function (result) {
-          var json = result.json || {};
-          var success = json.success === "true" || json.success === true;
-          if (result.ok && success) {
-            showQuoteDone();
-          } else {
-            throw new Error((json && json.message) || "전송 실패");
+          if (!response.ok) {
+            return response.text().then(function (text) {
+              throw new Error(text || "전송 실패 " + response.status);
+            });
           }
+          showQuoteDone();
         })
         .catch(function () {
           setQuoteState("", true);
