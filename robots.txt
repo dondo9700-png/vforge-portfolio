@@ -1,5 +1,5 @@
 # VFORGE 포트폴리오 — 모든 검색엔진·AI 검색 봇의 수집을 허용합니다.
-# 사람이 읽는 안내: https://vforge-portfolio.netlify.app/llms.txt
+# 사람이 읽는 안내: https://dondo9700-png.github.io/vforge-portfolio/llms.txt
 
 User-agent: *
 Allow: /
@@ -56,4 +56,4 @@ Allow: /
 User-agent: MistralAI-User
 Allow: /
 
-Sitemap: https://vforge-portfolio.netlify.app/sitemap.xml
+Sitemap: https://dondo9700-png.github.io/vforge-portfolio/sitemap.xml

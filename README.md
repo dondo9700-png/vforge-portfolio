@@ -30,34 +30,43 @@ python3 -m http.server 8000
 
 ## 배포 방법
 
-### 1) Netlify 드래그 앤 드롭 (가장 빠름, 1~2분)
-
-1. <https://app.netlify.com/drop> 접속
-2. 이 폴더(`vforge-portfolio`)를 통째로 끌어다 놓기
-3. 생긴 주소(예: `https://vforge-portfolio.netlify.app`)를 확인
-4. `Site settings → Change site name`에서 주소를 원하는 이름으로 변경
-
-### 2) GitHub 저장소 + GitHub Pages (기록이 남음)
+### GitHub 저장소 + GitHub Pages (현재 쓰는 방식)
 
 ```bash
-# GitHub에서 새 저장소를 만든 뒤 (README 추가하지 말고 빈 저장소로)
 cd projects/vforge-portfolio
-git remote add origin https://github.com/<계정>/vforge-portfolio.git
-git branch -M main
-git push -u origin main
+git push origin main
 ```
 
-그다음 저장소 → **Settings → Pages → Build and deployment**에서
-Source `Deploy from a branch`, Branch `main` / `(root)`를 선택하면
-`https://<계정>.github.io/vforge-portfolio/`로 공개됩니다.
+푸시하면 `main` 브랜치를 그대로 올리는 GitHub Pages 빌드가 돌고, 1분 안팎 뒤
+`https://dondo9700-png.github.io/vforge-portfolio/`에 반영됩니다.
+저장소는 Public이고 **Settings → Pages**에서 Source `Deploy from a branch`,
+Branch `main` / `(root)`로 설정되어 있습니다. `.nojekyll` 파일 때문에 Jekyll 처리를 건너뜁니다.
+
+> 2026-12-04 이전에는 Netlify(`vforge-portfolio.netlify.app`)로 배포했습니다.
+> Netlify 무료 플랜 크레딧(301/300)을 다 써서 그곳 배포는 12-17까지 멈춰 있었고,
+> 모바일 'Powered by Netlify' 배지가 하단 바를 가리는 문제도 있었습니다.
+> Pages로 옮기면서 둘 다 해결됐습니다. `vforge-kr.netlify.app`은 별개 사이트로 그대로입니다.
+
+### (보관) Netlify 드래그 앤 드롭
+
+더 이상 쓰지 않습니다. Netlify 크레딧이 회복된 뒤 필요하면
+<https://app.netlify.com/drop>에 폴더를 끌어다 놓으면 됩니다.
+
+## 무료 견적·상담 신청 폼
+
+`index.html`의 `#quote` 섹션이 실제로 동작하는 상담 접수 폼입니다.
+
+- 전송: `js/main.js`가 `https://formsubmit.co/ajax/dondo9700@gmail.com`으로 POST하고, 성공하면 감사 화면을 보여 줍니다.
+- 수신함: `dondo9700@gmail.com`. 첫 제출 때 FormSubmit이 보낸 확인 메일의 링크를 한 번 눌러야 배달이 켜집니다.
+- 전송이 막히면 화면에 같은 내용을 담은 `mailto:` 링크가 나타납니다.
+- 폼을 바꿀 때는 `index.html`의 `name` 속성과 `js/main.js`의 `quotePayload()`를 함께 고치세요.
 
 ## 배포 후 꼭 바꿀 것
 
-- [ ] **주소 3곳**: `index.html`의 `https://vforge-portfolio.netlify.app/`을 실제 주소로 교체
-      (`og:url`, `og:image`, `twitter:image`, JSON-LD의 `url`·`logo` — 파일 안 `배포 후 SITE_URL` 주석 참고)
+- [x] **주소**: `og:url`·`og:image`·`twitter:image`·JSON-LD·`sitemap.xml`·`robots.txt`·`llms.txt` 모두 `https://dondo9700-png.github.io/vforge-portfolio/`로 맞춤 (2026-12-04)
 - [ ] 카카오톡 채널 링크(`pf.kakao.com/_xnCrxeX/chat`)가 열리는지 휴대폰에서 확인
 - [ ] 리틀리·크티·인스타·스레드·블로그 링크 5개 확인
-- [ ] 실제 휴대폰에서 계산기와 문의 문구 복사가 되는지 확인
+- [ ] 실제 휴대폰에서 계산기·무료 견적 폼이 동작하는지 확인
 
 ## 단가·납기 수정 위치
 
@@ -81,7 +90,7 @@ Source `Deploy from a branch`, Branch `main` / `(root)`를 선택하면
 
 ## 개인정보·노출 원칙
 
-- 집 주소, 전화번호, 주민·사업자 정보는 넣지 않았습니다. 연락은 카카오톡 채널과 판매 채널 링크로만 받습니다.
+- 집 주소, 전화번호, 주민·사업자 정보는 넣지 않았습니다. 연락은 무료 견적 폼, 카카오톡 채널, 이메일(`dondo9700@gmail.com`)로만 받습니다.
 - 포트폴리오 이미지는 실제 작업물과 같은 방식으로 만든 샘플이고, 이미지 안의 업체명·전화번호는 샘플 값입니다.
 
 ## 품질 확인 기록

@@ -3343,3 +3343,337 @@ body:has(iframe#nl-badge-frame) .site-footer {
     padding-bottom: 176px;
   }
 }
+
+/* ---------- 16. 무료 견적·상담 신청 ---------- */
+.quote-section {
+  background: var(--bg-soft);
+  border-block: 1px solid var(--line);
+}
+
+.quote-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(22px, 3vw, 40px);
+  align-items: start;
+}
+
+.quote-grid > *,
+.quote-fields > * {
+  min-width: 0;
+}
+
+.quote-copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.quote-copy .kicker {
+  margin-bottom: 8px;
+}
+
+.quote-copy h2 {
+  margin-bottom: 12px;
+}
+
+.quote-lead {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+}
+
+.quote-points {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.quote-points li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.quote-points .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--brand-mid);
+  flex: none;
+  margin-top: 3px;
+}
+
+.quote-points strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.quote-alt {
+  padding-top: 16px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.quote-alt p {
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  margin-bottom: 8px;
+}
+
+.quote-alt-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quote-form,
+.quote-done {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.quote-form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 28px);
+  box-shadow: var(--shadow-md);
+}
+
+.quote-form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.quote-form-head h3 {
+  font-size: 1.06rem;
+}
+
+.quote-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--mint);
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.quote-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.quote-fields label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.quote-fields .req {
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.quote-fields .opt {
+  color: var(--ink-faint);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.quote-fields input,
+.quote-fields select,
+.quote-fields textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--bg-soft);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  transition: border-color 0.16s ease;
+}
+
+.quote-fields select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-faint) 50%),
+    linear-gradient(135deg, var(--ink-faint) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 32px;
+}
+
+.quote-fields input:focus,
+.quote-fields select:focus,
+.quote-fields textarea:focus {
+  outline: none;
+  border-color: var(--brand-mid);
+}
+
+.quote-fields textarea {
+  resize: vertical;
+  min-height: 96px;
+  line-height: 1.6;
+}
+
+.quote-full {
+  grid-column: 1 / -1;
+}
+
+.quote-honey {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.quote-consent {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  margin-top: 14px;
+  font-size: 0.77rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.quote-consent input {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  flex: none;
+  accent-color: var(--brand);
+}
+
+.quote-consent a {
+  color: var(--brand-mid);
+  text-decoration: underline;
+}
+
+.quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.quote-state {
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--brand-mid);
+}
+
+.quote-state.is-error {
+  color: var(--accent);
+}
+
+.quote-note {
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+  margin-top: 10px;
+}
+
+.quote-done {
+  background: var(--surface);
+  border: 1.5px solid var(--mint-strong);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 4vw, 36px);
+  box-shadow: var(--shadow-sm);
+}
+
+.quote-done > .icon {
+  width: 30px;
+  height: 30px;
+  color: var(--brand-mid);
+}
+
+.quote-done h3 {
+  font-size: 1.14rem;
+  margin: 10px 0 6px;
+}
+
+.quote-done p {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+}
+
+.service-summary {
+  margin-top: 26px;
+}
+
+@media (max-width: 940px) {
+  .quote-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-copy,
+  .quote-form,
+  .quote-done {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .quote-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-form-head {
+    flex-wrap: wrap;
+  }
+}
+
+/* 서비스 요약 표 — 모바일에서는 항목 이름을 붙여 쌓기 */
+@media (max-width: 640px) {
+  .service-summary .data-table thead {
+    display: none;
+  }
+
+  .service-summary .data-table tbody tr {
+    padding: 14px 18px;
+  }
+
+  .service-summary .data-table tbody td {
+    padding: 0;
+    margin-top: 4px;
+  }
+
+  .service-summary .data-table tbody td:first-child {
+    margin-top: 0;
+  }
+
+  .service-summary .data-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    margin-bottom: 1px;
+  }
+
+  .service-summary .data-table .t-label {
+    font-size: 0.95rem;
+  }
+
+  .service-summary .data-table tbody td + td {
+    font-size: 0.85rem;
+  }
+}

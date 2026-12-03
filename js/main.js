@@ -713,6 +713,184 @@
     ctaObserver.observe(contactSection);
   }
 
+  /* ---------- 무료 견적·상담 신청 ---------- */
+  var SERVICE_TO_QUOTE = {
+    doc: "문서 교정·보고서",
+    ppt: "PPT 제작·리디자인",
+    excel: "엑셀 수식·데이터 정리",
+    dash: "엑셀 자동화·대시보드",
+    web: "홈페이지·랜딩페이지",
+    pc: "PC 자동화 프로그램"
+  };
+
+  var quoteForm = document.getElementById("quoteForm");
+  var quoteDone = document.getElementById("quoteDone");
+  var quoteState = document.getElementById("quoteState");
+  var quoteSubmit = document.getElementById("quoteSubmit");
+  var quoteAgain = document.getElementById("quoteAgain");
+  var qService = document.getElementById("qService");
+  var qBudget = document.getElementById("qBudget");
+  var qContact = document.getElementById("qContact");
+  var qDeadline = document.getElementById("qDeadline");
+  var qName = document.getElementById("qName");
+  var qMessage = document.getElementById("qMessage");
+  var qConsent = document.getElementById("qConsent");
+  var QUOTE_ENDPOINT = "https://formsubmit.co/ajax/dondo9700@gmail.com";
+  var quoteSending = false;
+
+  function setQuoteState(message, isError) {
+    if (!quoteState) return;
+    quoteState.textContent = message || "";
+    quoteState.classList.toggle("is-error", !!isError);
+  }
+
+  /* 계산기에서 ‘이 견적으로 신청하기’ → 폼 채워 주기 */
+  var calcToQuote = document.getElementById("calcToQuote");
+  if (calcToQuote) {
+    calcToQuote.addEventListener("click", function () {
+      var quote = currentQuote();
+      var label = SERVICE_TO_QUOTE[quote.key];
+      if (qService && label) qService.value = label;
+      if (qMessage && !qMessage.value.trim()) {
+        var lines = ["계산기에서 정리한 내용입니다."];
+        lines.push("· 작업: " + SERVICES[quote.key].label + (quote.optionLabel ? " / " + quote.optionLabel : ""));
+        if (quote.qty) lines.push("· 분량: " + quote.qty + SERVICES[quote.key].unit);
+        if (quote.price === null) {
+          lines.push("· 예상 견적: 범위 확인 후 안내 부탁드립니다.");
+        } else {
+          lines.push("· 계산기 예상: " + quote.priceText + " · " + quote.days);
+        }
+        qMessage.value = lines.join("\n");
+      }
+      if (quoteState) setQuoteState("");
+    });
+  }
+
+  function quotePayload() {
+    return {
+      _subject: "[VFORGE] 새 무료 견적 신청",
+      _template: "table",
+      _captcha: "false",
+      "접수 경로": "홈페이지 무료 견적 폼",
+      "이름 또는 호칭": qName ? qName.value.trim() : "",
+      "필요한 서비스": qService ? qService.value : "",
+      "예산대": qBudget ? qBudget.value : "",
+      "답장받을 연락처": qContact ? qContact.value.trim() : "",
+      "희망 마감일": qDeadline ? qDeadline.value : "",
+      "요청 내용": qMessage ? qMessage.value.trim() : "",
+      "개인정보 동의": qConsent && qConsent.checked ? "동의합니다" : "미동의",
+      "접수 페이지": window.location.href
+    };
+  }
+
+  function mailtoFallback() {
+    var p = quotePayload();
+    var body = [
+      "필요한 서비스: " + (p["필요한 서비스"] || "-"),
+      "예산대: " + (p["예산대"] || "-"),
+      "답장받을 연락처: " + (p["답장받을 연락처"] || "-"),
+      "희망 마감일: " + (p["희망 마감일"] || "상관없음"),
+      "이름 또는 호칭: " + (p["이름 또는 호칭"] || "-"),
+      "",
+      p["요청 내용"] || ""
+    ].join("\n");
+    return "mailto:dondo9700@gmail.com?subject=" + encodeURIComponent("[VFORGE] 무료 견적 신청") + "&body=" + encodeURIComponent(body);
+  }
+
+  function showQuoteDone() {
+    if (quoteForm) quoteForm.hidden = true;
+    if (quoteDone) {
+      quoteDone.hidden = false;
+      quoteDone.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "center" });
+    }
+    setQuoteState("");
+  }
+
+  if (quoteForm) {
+    quoteForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (quoteSending) return;
+
+      var missing = [];
+      if (!qService || !qService.value) missing.push("서비스");
+      if (!qBudget || !qBudget.value) missing.push("예산대");
+      if (!qContact || !qContact.value.trim()) missing.push("연락처");
+      if (!qMessage || !qMessage.value.trim()) missing.push("요청 내용");
+      if (!qConsent || !qConsent.checked) missing.push("동의");
+
+      if (missing.length) {
+        setQuoteState("필수 칸을 채워 주세요: " + missing.join(", "), true);
+        var first = !qService.value
+          ? qService
+          : !qBudget.value
+          ? qBudget
+          : !qContact.value.trim()
+          ? qContact
+          : !qMessage.value.trim()
+          ? qMessage
+          : qConsent;
+        if (first && first.focus) first.focus();
+        return;
+      }
+
+      quoteSending = true;
+      if (quoteSubmit) quoteSubmit.disabled = true;
+      setQuoteState("보내는 중…");
+
+      fetch(QUOTE_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(quotePayload())
+      })
+        .then(function (response) {
+          return response.json().then(
+            function (json) {
+              return { ok: response.ok, json: json };
+            },
+            function () {
+              return { ok: response.ok, json: null };
+            }
+          );
+        })
+        .then(function (result) {
+          var json = result.json || {};
+          var success = json.success === "true" || json.success === true;
+          if (result.ok && success) {
+            showQuoteDone();
+          } else {
+            throw new Error((json && json.message) || "전송 실패");
+          }
+        })
+        .catch(function () {
+          setQuoteState("", true);
+          if (quoteState) {
+            quoteState.textContent = "자동 전송이 막혔어요. ";
+            var link = document.createElement("a");
+            link.href = mailtoFallback();
+            link.textContent = "이 내용 그대로 이메일로 보내기";
+            quoteState.appendChild(link);
+            quoteState.appendChild(document.createTextNode(" 또는 다시 한 번 눌러 주세요."));
+            quoteState.classList.add("is-error");
+          }
+        })
+        .then(function () {
+          quoteSending = false;
+          if (quoteSubmit) quoteSubmit.disabled = false;
+        });
+    });
+  }
+
+  if (quoteAgain) {
+    quoteAgain.addEventListener("click", function () {
+      if (quoteDone) quoteDone.hidden = true;
+      if (quoteForm) {
+        quoteForm.hidden = false;
+        quoteForm.reset();
+      }
+      setQuoteState("");
+    });
+  }
+
   /* ---------- 초기 렌더 ---------- */
   if (qtyField && resultPrice) setService("doc");
 })();

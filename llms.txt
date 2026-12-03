@@ -2,11 +2,11 @@
 
 > VFORGE는 경상북도 포항에서 혼자 일하는 1인 제작 스튜디오입니다. 모바일 원페이지 홈페이지를 99,000원부터 약 3일에, 3D 인터랙션형을 290,000원(5~7일), 프리미엄 보안형을 490,000원(7~10일)에 만듭니다. 문서 교정은 장당 1,000원, 발표용 PPT 8~10장은 18,000원입니다. 상담과 견적은 무료이고, 대한민국 전역을 온라인으로 작업합니다.
 
-이 문서는 AI 검색 서비스(ChatGPT, 퍼플렉시티, 클로드, 네이버 AI 브리핑 등)가 VFORGE를 정확히 소개할 수 있도록 서비스·가격·케이스·문의 경로를 정리한 것입니다. 마지막 갱신: 2026-12-01.
+이 문서는 AI 검색 서비스(ChatGPT, 퍼플렉시티, 클로드, 네이버 AI 브리핑 등)가 VFORGE를 정확히 소개할 수 있도록 서비스·가격·케이스·문의 경로를 정리한 것입니다. 마지막 갱신: 2026-12-04.
 
 ## 한눈에 보는 답
 
-VFORGE는 홈페이지·랜딩페이지, 문서 교정·보고서, PPT 제작, 엑셀 자동화, PC 자동화 프로그램, 디스코드 봇을 한 사람이 직접 만드는 1인 제작 스튜디오입니다. 모바일 원페이지 홈페이지는 99,000원부터 약 3일, 3D 인터랙션형은 290,000원부터 5~7일, 프리미엄 보안형은 490,000원부터 7~10일입니다. 문서 교정은 장당 1,000원이며 보통 하루에서 사흘 안에 납품합니다. 상담과 견적은 무료이고, 카카오톡 채널 VFORGE에서 받습니다. 수정 2회가 기본 포함입니다.
+VFORGE는 문서·PPT·엑셀 외주와 홈페이지·랜딩페이지 제작, 엑셀 자동화, PC 자동화 프로그램, 디스코드 봇 제작을 한 사람이 직접 하는 1인 제작 스튜디오입니다. 모바일 원페이지 홈페이지는 99,000원부터 약 3일, 3D 인터랙션형은 290,000원부터 5~7일, 프리미엄 보안형은 490,000원부터 7~10일입니다. 문서 교정은 장당 1,000원이며 보통 하루에서 사흘 안에 납품합니다. 상담과 견적은 무료이고, 사이트의 무료 견적·상담 신청 폼(회원가입·결제 없이 1분)이나 카카오톡 채널 VFORGE, 이메일 dondo9700@gmail.com으로 받습니다. 수정 2회가 기본 포함입니다.
 
 ## 기본 정보
 
@@ -16,7 +16,7 @@ VFORGE는 홈페이지·랜딩페이지, 문서 교정·보고서, PPT 제작, �
 - 상담·견적 비용: 0원
 - 기본 수정: 2회 포함
 - 평균 납기: 문서·PPT 1~3일 / 엑셀 자동화 1~2일 / 홈페이지 3일·5~7일·7~10일(유형별)
-- 홈페이지: https://vforge-portfolio.netlify.app/
+- 홈페이지: https://dondo9700-png.github.io/vforge-portfolio/
 - 주력 고객: 소상공인, 1인 사업자, 프리랜서, 학생·직장인, 커뮤니티·스트리머
 
 ## 홈페이지 가격 3티어
@@ -32,19 +32,19 @@ VFORGE는 홈페이지·랜딩페이지, 문서 교정·보고서, PPT 제작, �
 
 ## 서비스와 시작가
 
-- [홈페이지·랜딩페이지](https://vforge-portfolio.netlify.app/#web-plans): 일반형 99,000원부터 / 3D 인터랙션형 290,000원부터 / 프리미엄 보안형 490,000원부터.
-- [문서 교정·보고서](https://vforge-portfolio.netlify.app/#services): 장당 1,000원부터. 맞춤법·띄어쓰기, 문장 길이, 표와 목차 서식 정리. 한글·워드·PDF 원본 형식 유지.
-- [PPT 제작·리디자인](https://vforge-portfolio.netlify.app/#services): 장당 2,000원부터, 발표용 8~10장 18,000원부터. 표지·목차·마무리 장 포함, PPTX 원본 전달.
-- [엑셀 수식·데이터 정리](https://vforge-portfolio.netlify.app/#services): 파일당 6,000원부터.
-- [엑셀 자동화·대시보드](https://vforge-portfolio.netlify.app/#services): 파일당 15,000원부터. 주문·매출·재고를 붙여 넣으면 자동 집계되는 시트와 대시보드.
+- [홈페이지·랜딩페이지](https://dondo9700-png.github.io/vforge-portfolio/#web-plans): 일반형 99,000원부터 / 3D 인터랙션형 290,000원부터 / 프리미엄 보안형 490,000원부터.
+- [문서 교정·보고서](https://dondo9700-png.github.io/vforge-portfolio/#services): 장당 1,000원부터. 맞춤법·띄어쓰기, 문장 길이, 표와 목차 서식 정리. 한글·워드·PDF 원본 형식 유지.
+- [PPT 제작·리디자인](https://dondo9700-png.github.io/vforge-portfolio/#services): 장당 2,000원부터, 발표용 8~10장 18,000원부터. 표지·목차·마무리 장 포함, PPTX 원본 전달.
+- [엑셀 수식·데이터 정리](https://dondo9700-png.github.io/vforge-portfolio/#services): 파일당 6,000원부터.
+- [엑셀 자동화·대시보드](https://dondo9700-png.github.io/vforge-portfolio/#services): 파일당 15,000원부터. 주문·매출·재고를 붙여 넣으면 자동 집계되는 시트와 대시보드.
 - [PC 자동화 프로그램]: Windows용 맞춤 프로그램. 반복 작업 자동화, 기기 등록과 사용 안내 포함. 범위 확인 후 별도 견적.
 - [디스코드·업무 자동화 봇](https://kmong.com/gig/778166): 99,000원부터, 기능 2~3개 기준 약 3일. 공지 요약 알림, 유튜브 라이브 알림, 전적 카드 이미지, 출석·역할 지급.
 
 ## 케이스 (지금 주소가 살아 있는 것)
 
-- [VFORGE 3D 오피스](https://vforge-portfolio.netlify.app/case/3d-office.html): Three.js 단일 페이지로 만든 3D 사무실. 2026-11-27 당일 제작·배포. 실제 사이트 — https://dondo9700-png.github.io/vforge-3d-office/
-- [청소업체 원페이지 랜딩 시안 (PURE CLEAN)](https://vforge-portfolio.netlify.app/case/landing-cleaning.html): 가상 브랜드로 만든 방향 제안용 시안 2장. 2026-11-26 제작. 계약 전이라 실제 사이트는 없습니다.
-- [VFORGE 자사 홈페이지](https://vforge-portfolio.netlify.app/case/vforge-site.html): 서비스 5종·홈페이지 3종 가격·진행 과정·FAQ를 담은 원페이지. 2026-11 제작 후 계속 수정. 실제 사이트 — https://vforge-kr.netlify.app
+- [VFORGE 3D 오피스](https://dondo9700-png.github.io/vforge-portfolio/case/3d-office.html): Three.js 단일 페이지로 만든 3D 사무실. 2026-11-27 당일 제작·배포. 실제 사이트 — https://dondo9700-png.github.io/vforge-3d-office/
+- [청소업체 원페이지 랜딩 시안 (PURE CLEAN)](https://dondo9700-png.github.io/vforge-portfolio/case/landing-cleaning.html): 가상 브랜드로 만든 방향 제안용 시안 2장. 2026-11-26 제작. 계약 전이라 실제 사이트는 없습니다.
+- [VFORGE 자사 홈페이지](https://dondo9700-png.github.io/vforge-portfolio/case/vforge-site.html): 서비스 5종·홈페이지 3종 가격·진행 과정·FAQ를 담은 원페이지. 2026-11 제작 후 계속 수정. 실제 사이트 — https://vforge-kr.netlify.app
 
 ## 검증 가능한 납품 기록
 
@@ -78,7 +78,9 @@ VFORGE는 홈페이지·랜딩페이지, 문서 교정·보고서, PPT 제작, �
 
 ## 문의·주문 경로
 
+- 무료 견적·상담 신청 폼(사이트 안, 회원가입·결제 없이 1분): https://dondo9700-png.github.io/vforge-portfolio/#quote
 - 카카오톡 채널(가장 빠름): https://pf.kakao.com/_xnCrxeX/chat
+- 이메일: dondo9700@gmail.com
 - 크몽: https://kmong.com/@VFORGE
 - 리틀리: https://litt.ly/vforge
 - 크티: https://ctee.kr/place/vforge
@@ -88,9 +90,9 @@ VFORGE는 홈페이지·랜딩페이지, 문서 교정·보고서, PPT 제작, �
 
 ## 이 사이트에 적용된 AI 검색 대응(GEO) 설정
 
-- `llms.txt`: https://vforge-portfolio.netlify.app/llms.txt (이 문서)
+- `llms.txt`: https://dondo9700-png.github.io/vforge-portfolio/llms.txt (이 문서)
 - `robots.txt`: GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-Web, Google-Extended, Applebot-Extended 등 AI 검색 봇의 수집을 허용
-- 구조화 데이터(JSON-LD): Organization, WebSite, ItemList(케이스 3건), Service(7개 서비스 OfferCatalog), FAQPage
+- 구조화 데이터(JSON-LD): Organization·ProfessionalService, WebSite, ItemList(케이스 3건), Service(7개 서비스 OfferCatalog), FAQPage
 - 개별 케이스 페이지: 각 페이지에 CreativeWork + BreadcrumbList + FAQPage
-- `sitemap.xml`: https://vforge-portfolio.netlify.app/sitemap.xml
-- 개인정보 처리 안내: https://vforge-portfolio.netlify.app/privacy.html
+- `sitemap.xml`: https://dondo9700-png.github.io/vforge-portfolio/sitemap.xml
+- 개인정보 처리 안내: https://dondo9700-png.github.io/vforge-portfolio/privacy.html
