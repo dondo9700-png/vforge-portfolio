@@ -2033,6 +2033,11 @@ input[type="range"] {
   color: var(--brand);
 }
 
+.geo-note p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .geo-note a {
   color: var(--brand);
   font-family: var(--font-mono);
