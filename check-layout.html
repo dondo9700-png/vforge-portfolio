@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VFORGE layout check (temporary)</title>
+<style>
+  body { margin: 0; padding: 10px; background: #222; color: #eee; font: 12px system-ui, sans-serif; }
+  .row { display: flex; gap: 12px; align-items: flex-start; }
+  .pane { background: #111; padding: 6px; border-radius: 6px; }
+  .pane h1 { font-size: 12px; margin: 0 0 6px; font-weight: 600; }
+  iframe { border: 1px solid #555; background: #fff; display: block; }
+  #report { white-space: pre-wrap; max-height: 300px; overflow: auto; margin-top: 10px; font-family: ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="pane">
+    <h1>desktop 1440 × 900</h1>
+    <iframe id="desk" width="1440" height="900" title="desktop"></iframe>
+  </div>
+  <div class="pane">
+    <h1>mobile 390 × 844</h1>
+    <iframe id="mob" width="390" height="844" title="mobile"></iframe>
+  </div>
+</div>
+<pre id="report">running…</pre>
+<script>
+(async function () {
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const html = await (await fetch("index.html", { cache: "no-store" })).text();
+  const probe = `<script>window.__errs=[];window.addEventListener("error",function(e){window.__errs.push((e.message||"error")+" @"+(e.filename||"")+":"+(e.lineno||0));});window.addEventListener("unhandledrejection",function(e){window.__errs.push("rejection: "+e.reason);});<\/script>`;
+  const doc = html.replace("<head>", "<head>" + probe);
+  const desk = document.getElementById("desk");
+  const mob = document.getElementById("mob");
+  desk.srcdoc = doc;
+  mob.srcdoc = doc;
+
+  function measure(win) {
+    const d = win.document;
+    const vw = d.documentElement.clientWidth;
+    const bad = [];
+    d.querySelectorAll("body *").forEach(function (el) {
+      const r = el.getBoundingClientRect();
+      if (r.width > 2 && (r.right > vw + 1 || r.left < -1)) {
+        bad.push(el.tagName.toLowerCase() + "." + String(el.className || "").split(" ")[0] + " right=" + Math.round(r.right));
+      }
+    });
+    return {
+      scrollW: d.documentElement.scrollWidth,
+      clientW: vw,
+      bodyW: d.body.scrollWidth,
+      horizontalOverflow: d.documentElement.scrollWidth > vw,
+      navDisplay: win.getComputedStyle(d.getElementById("primaryNav")).display,
+      sections: [...d.querySelectorAll("section[id]")].map((s) => s.id),
+      imagesBroken: [...d.images].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute("src")),
+      audioReadyState: [...d.querySelectorAll("audio")].map((a) => ({ src: a.getAttribute("src"), ready: a.readyState, dur: a.duration })),
+      errors: win.__errs || [],
+      overflowingElements: bad.slice(0, 10)
+    };
+  }
+
+  const waitLoad = (frame) => new Promise((res) => frame.addEventListener("load", res, { once: true }));
+  await Promise.all([waitLoad(desk), waitLoad(mob)]);
+  await sleep(2500);
+
+  const report = { desk: measure(desk.contentWindow), mob: measure(mob.contentWindow) };
+
+  // ---- desktop interactions ----
+  try {
+    const w = desk.contentWindow, d = w.document;
+    d.getElementById("sound").scrollIntoView();
+    d.querySelector("[data-audio] [data-play]").click();
+    await sleep(1800);
+    report.desk.play = {
+      currentTime: +d.querySelectorAll("audio")[0].currentTime.toFixed(2),
+      paused: d.querySelectorAll("audio")[0].paused,
+      fill: d.querySelector("[data-fill]").style.width,
+      timeText: d.querySelector("[data-time]").textContent,
+      playingClass: d.querySelector("[data-audio]").classList.contains("is-playing"),
+      label: d.querySelector("[data-audio] [data-play]").getAttribute("aria-label")
+    };
+    d.querySelectorAll("[data-audio] [data-play]")[1].click();
+    await sleep(1200);
+    report.desk.crossPause = {
+      firstPaused: d.querySelectorAll("audio")[0].paused,
+      secondTime: +d.querySelectorAll("audio")[1].currentTime.toFixed(2)
+    };
+    const bar = d.querySelectorAll("[data-seek]")[1];
+    const rect = bar.getBoundingClientRect();
+    bar.dispatchEvent(new w.MouseEvent("click", { bubbles: true, clientX: rect.left + rect.width * 0.5, clientY: rect.top + rect.height / 2 }));
+    await sleep(300);
+    report.desk.seek = { currentTime: +d.querySelectorAll("audio")[1].currentTime.toFixed(1), duration: +d.querySelectorAll("audio")[1].duration.toFixed(1) };
+    d.querySelectorAll("[data-audio] [data-play]")[1].click();
+
+    d.querySelector('[data-calc="sound"].chip').click();
+    await sleep(200);
+    report.desk.calcSound = {
+      price: d.getElementById("resultPrice").textContent,
+      service: d.getElementById("resultService").textContent,
+      includes: d.getElementById("resultIncludes").textContent,
+      optionLabels: [...d.querySelectorAll("#optionChips .chip")].map((b) => b.textContent),
+      pressedChip: d.querySelector('[data-calc="sound"].chip').getAttribute("aria-pressed")
+    };
+    d.querySelectorAll("#optionChips .chip")[2].click();
+    await sleep(150);
+    report.desk.calcPremium = d.getElementById("resultPrice").textContent;
+
+    d.getElementById("themeToggle").click();
+    await sleep(200);
+    report.desk.darkTheme = d.documentElement.getAttribute("data-theme");
+    d.getElementById("themeToggle").click();
+    await sleep(150);
+    report.desk.lightTheme = d.documentElement.getAttribute("data-theme");
+
+    report.desk.badAnchors = [...d.querySelectorAll('a[href^="#"]')]
+      .map((a) => a.getAttribute("href"))
+      .filter((h) => h.length > 1 && !d.querySelector(h));
+    report.desk.iframeScrollW = w.innerWidth + "/" + d.documentElement.scrollWidth;
+  } catch (err) {
+    report.desk.errorDuringTest = String(err);
+  }
+
+  // ---- mobile interactions ----
+  try {
+    const w = mob.contentWindow, d = w.document;
+    document.getElementById("mob").contentWindow.scrollTo(0, 0);
+    d.getElementById("navToggle").click();
+    await sleep(300);
+    report.mob.navOpen = {
+      expanded: d.getElementById("navToggle").getAttribute("aria-expanded"),
+      display: w.getComputedStyle(d.getElementById("primaryNav")).display,
+      rect: (() => { const r = d.getElementById("primaryNav").getBoundingClientRect(); return { left: Math.round(r.left), right: Math.round(r.right), w: Math.round(r.width) }; })()
+    };
+    d.getElementById("navToggle").click();
+    await sleep(200);
+    d.getElementById("sound").scrollIntoView();
+    const players = [...d.querySelectorAll("[data-audio] [data-play]")];
+    players[0].click();
+    await sleep(1500);
+    const a0 = d.querySelectorAll("audio")[0];
+    report.mob.play = { currentTime: +a0.currentTime.toFixed(2), paused: a0.paused, fill: d.querySelector("[data-fill]").style.width };
+    players[0].click();
+    d.querySelector('[data-calc="sound"].chip').click();
+    await sleep(150);
+    report.mob.calcSound = d.getElementById("resultPrice").textContent;
+    report.mob.bookCard = (() => { const c = d.querySelector(".book-card").getBoundingClientRect(); return { w: Math.round(c.width), left: Math.round(c.left) }; })();
+    report.mob.trackCard = (() => { const c = d.querySelector(".track-card, .track").getBoundingClientRect(); return { w: Math.round(c.width), left: Math.round(c.left) }; })();
+    report.mob.calcResultRight = Math.round(d.querySelector(".calc-result").getBoundingClientRect().right);
+  } catch (err) {
+    report.mob.errorDuringTest = String(err);
+  }
+
+  window.__report = report;
+  document.getElementById("report").textContent = JSON.stringify(report, null, 2);
+})();
+</script>
+</body>
+</html>
