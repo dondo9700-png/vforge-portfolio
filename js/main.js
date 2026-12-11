@@ -275,6 +275,16 @@
     pc: {
       label: "PC 자동화 프로그램",
       kind: "custom"
+    },
+    sound: {
+      label: "음원·로고송·BGM",
+      kind: "option",
+      defaultOption: "standard",
+      options: [
+        { id: "standard", label: "로고송·인트로 39,000원", price: 39000, days: "2~3일", note: "15~30초 징글" },
+        { id: "deluxe", label: "매장 BGM 59,000원", price: 59000, days: "3일", note: "2~3분 배경음악" },
+        { id: "premium", label: "풀세트 3곡 119,000원", price: 119000, days: "4~5일", note: "로고송+인트로+BGM" }
+      ]
     }
   };
 
@@ -416,7 +426,12 @@
     resultBreak.textContent = quote.breakdown;
     resultService.textContent = SERVICES[quote.key].label;
     resultDays.textContent = quote.days;
-    resultIncludes.textContent = quote.key === "pc" ? "사용 안내 · 기기 등록" : "수정 2회 · 원본 파일";
+    resultIncludes.textContent =
+      quote.key === "pc"
+        ? "사용 안내 · 기기 등록"
+        : quote.key === "sound"
+        ? "수정 1회 · mp3/wav"
+        : "수정 2회 · 원본 파일";
     if (priceSuffix) priceSuffix.style.display = quote.price === null ? "none" : "";
   }
 
@@ -720,6 +735,7 @@
     excel: "엑셀 수식·데이터 정리",
     dash: "엑셀 자동화·대시보드",
     web: "홈페이지·랜딩페이지",
+    sound: "음원·로고송·BGM",
     pc: "PC 자동화 프로그램"
   };
 
@@ -892,6 +908,134 @@
       setQuoteState("");
     });
   }
+
+  /* ---------- 음원 플레이어 ---------- */
+  var audioPlayers = Array.prototype.slice.call(document.querySelectorAll("[data-audio]"));
+  var audioRefs = [];
+
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    var m = Math.floor(sec / 60);
+    var s = Math.floor(sec % 60);
+    return m + ":" + (s < 10 ? "0" + s : s);
+  }
+
+  audioPlayers.forEach(function (player) {
+    var audio = player.querySelector("audio");
+    var btn = player.querySelector("[data-play]");
+    var bar = player.querySelector("[data-seek]");
+    var fill = player.querySelector("[data-fill]");
+    var timeEl = player.querySelector("[data-time]");
+    var durEl = player.querySelector("[data-dur]");
+    if (!audio || !btn || !bar) return;
+
+    var fallbackDur = parseFloat(bar.getAttribute("aria-valuemax")) || 0;
+    var baseLabel = (btn.getAttribute("aria-label") || "음원 재생").replace(/\s*(재생|일시정지)$/, "");
+    audioRefs.push(audio);
+
+    function duration() {
+      return isFinite(audio.duration) && audio.duration > 0 ? audio.duration : fallbackDur;
+    }
+
+    function paint() {
+      var dur = duration();
+      var cur = audio.currentTime || 0;
+      var pct = dur ? Math.min(100, (cur / dur) * 100) : 0;
+      if (fill) fill.style.width = pct + "%";
+      if (timeEl) timeEl.textContent = fmtTime(cur);
+      if (durEl) durEl.textContent = fmtTime(dur);
+      bar.setAttribute("aria-valuenow", String(Math.round(cur)));
+      bar.setAttribute("aria-valuemax", String(Math.round(dur)));
+      bar.setAttribute("aria-valuetext", fmtTime(cur) + " / " + fmtTime(dur));
+    }
+
+    function pauseOthers() {
+      audioRefs.forEach(function (other) {
+        if (other !== audio && !other.paused) other.pause();
+      });
+    }
+
+    function toggle() {
+      if (audio.paused) {
+        pauseOthers();
+        var started = audio.play();
+        if (started && typeof started.catch === "function") {
+          started.catch(function () {
+            player.classList.add("has-error");
+            player.classList.remove("is-playing");
+          });
+        }
+      } else {
+        audio.pause();
+      }
+    }
+
+    function seekTo(clientX) {
+      var rect = bar.getBoundingClientRect();
+      var ratio = rect.width ? (clientX - rect.left) / rect.width : 0;
+      ratio = Math.min(1, Math.max(0, ratio));
+      var dur = duration();
+      if (!dur) return;
+      audio.currentTime = ratio * dur;
+      paint();
+    }
+
+    btn.addEventListener("click", toggle);
+
+    bar.addEventListener("click", function (event) {
+      seekTo(event.clientX);
+    });
+
+    bar.addEventListener("keydown", function (event) {
+      var dur = duration();
+      if (!dur) return;
+      var cur = audio.currentTime || 0;
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        audio.currentTime = Math.min(dur, Math.max(0, cur + (event.key === "ArrowRight" ? 5 : -5)));
+        paint();
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        audio.currentTime = 0;
+        paint();
+      } else if (event.key === "End") {
+        event.preventDefault();
+        audio.currentTime = dur;
+        paint();
+      }
+    });
+
+    audio.addEventListener("play", function () {
+      player.classList.add("is-playing");
+      player.classList.remove("has-error");
+      btn.setAttribute("aria-label", baseLabel + " 일시정지");
+      paint();
+    });
+
+    audio.addEventListener("pause", function () {
+      player.classList.remove("is-playing");
+      btn.setAttribute("aria-label", baseLabel + " 재생");
+    });
+
+    audio.addEventListener("ended", function () {
+      player.classList.remove("is-playing");
+      try {
+        audio.currentTime = 0;
+      } catch (e) {
+        /* 위치를 되돌리지 못하는 환경은 그대로 둠 */
+      }
+      paint();
+    });
+
+    audio.addEventListener("timeupdate", paint);
+    audio.addEventListener("loadedmetadata", paint);
+    audio.addEventListener("error", function () {
+      player.classList.add("has-error");
+      player.classList.remove("is-playing");
+    });
+
+    paint();
+  });
 
   /* ---------- 초기 렌더 ---------- */
   if (qtyField && resultPrice) setService("doc");
