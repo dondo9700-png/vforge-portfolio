@@ -33,7 +33,7 @@
   }
 
   function headers(extra) {
-    var h = { apikey: ANON };
+    var h = { apikey: ANON, 'Content-Type': 'application/json' };
     if (session && session.access_token) h.Authorization = 'Bearer ' + session.access_token;
     else h.Authorization = 'Bearer ' + ANON;
     if (extra) for (var k in extra) if (extra.hasOwnProperty(k)) h[k] = extra[k];

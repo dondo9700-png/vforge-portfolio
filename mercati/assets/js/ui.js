@@ -381,6 +381,8 @@
     $('market-status').className = 'market-status ' + ms.cls;
     $('market-status-txt').textContent = ms.txt;
     $('sound-btn').classList.toggle('on', soundOn);
+    var badge = qs('.nav-item[data-tab="daily"] .nav-badge');
+    if (badge) badge.textContent = (432 + G.state.clock.day) + '호';
 
     var A = app();
     var btn = $('acct-btn');
@@ -595,12 +597,18 @@
       split[2].textContent = C.fmtCompact(t.properties);
       split[3].textContent = C.fmtCompact(t.deposits);
     }
+    var sub = qs('.page-head .page-sub');
+    if (sub) sub.textContent = curClockText() + ' · 하루 24번, 3개의 슬롯. 오늘 무엇을 움직일까요.';
     var sg = qs('.statgrid');
     if (sg) sg.innerHTML = statsHtml();
     var holdPanel = qsa('.panel .panel-body.tight')[0];
     if (holdPanel && ui.tab === 'lobby') holdPanel.innerHTML = holdingsRows();
     var slotRow = qs('.slot-row');
     if (slotRow) slotRow.innerHTML = slotsHtml();
+    var holdMeta = qsa('.panel-hd .panel-meta');
+    if (holdMeta.length) holdMeta[0].textContent = Object.keys(G.state.holdings).length + '종목';
+    var ledger = qsa('.panel-body.tight')[1];
+    if (ledger && ledger.children.length) ledger.innerHTML = ledgerHtml(6);
     drawNetChart();
   }
 
@@ -1687,7 +1695,10 @@
         break;
       }
       case 'onboard-daily': {
-        ui.onboardStep = 4; renderOnboard();
+        ui.onboardStep = 4;
+        ui.tab = 'daily';
+        renderTab();
+        renderOnboard();
         break;
       }
       case 'onboard-done': {
@@ -1969,7 +1980,7 @@
       if (ui.tab === 'daily') { /* 지면은 다음 렌더에 반영 */ }
       if (ui.tab === 'lobby' || ui.tab === 'board') renderSide();
     });
-    G.on('trade', function () { if (root.App) root.App.requestSave(); });
+    G.on('trade', function () { if (ui.tab === 'lobby' || ui.tab === 'daily') renderTab(); if (root.App) root.App.requestSave(); });
     G.on('toast', function (t) { showToast(t.text, t.kind); });
     G.on('day', function (day) {
       showToast('D+' + day + ' 시작 · AP 24 회복', 'info');
