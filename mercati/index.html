@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MERCATI — 자본의 도시 | 경제·투자 웹게임</title>
+<meta name="description" content="1,000만 원으로 시작하는 멀티유저 경제·투자 웹게임. 실시간 공시, 애널리스트 4티어, AI 비서 자동매매, 부동산, 그리고 매일 발행되는 메르카티 데일리.">
+<meta name="theme-color" content="#0A0C10">
+<meta property="og:title" content="MERCATI — 자본의 도시">
+<meta property="og:description" content="하루 24번의 행동으로 도시의 자본을 움직이는 경제 게임. 메르카티 데일리와 AI 비서가 함께합니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0C10'/%3E%3Cpath d='M7 24V8l9 9 9-9v16' stroke='%23CBA55A' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<script>
+(function(){ window.__mercatiErrors=[]; function push(kind,msg){ try{ window.__mercatiErrors.push(kind+': '+msg); }catch(e){} }
+window.addEventListener('error', function(e){ push('error', (e.message||'') + ' @' + (e.filename||'') + ':' + (e.lineno||0)); });
+window.addEventListener('unhandledrejection', function(e){ push('promise', (e.reason && (e.reason.message||e.reason)) || 'rejection'); });
+var ce = console.error; console.error = function(){ push('console', Array.prototype.join.call(arguments,' ')); if (ce) ce.apply(console, arguments); };
+})();
+</script>
+
+<div class="boot" id="boot">
+  <div class="boot-mark">MERCATI</div>
+  <div class="boot-sub">자본의 도시 · CAPITAL CITY</div>
+  <div class="boot-log" id="boot-log"></div>
+  <div class="boot-bar"><i id="boot-bar"></i></div>
+</div>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">M</div>
+      <div class="brand-text">
+        <div class="brand-name">MERCATI</div>
+        <div class="brand-sub">자본의 도시 · CAPITAL CITY</div>
+      </div>
+    </div>
+
+    <div class="market-clock">
+      <div class="clock-block">
+        <div class="clock-eyebrow">CITY CLOCK</div>
+        <div class="clock-time"><span id="clk-day">D+1</span><span class="sep">·</span><span id="clk-hour">09:00</span></div>
+      </div>
+      <div class="market-status" id="market-status"><i></i><span id="market-status-txt">장중</span></div>
+    </div>
+
+    <div class="top-right">
+      <button class="acct-btn" id="acct-btn" data-act="open-auth">
+        <span class="acct-dot" id="acct-dot"></span>
+        <span class="acct-name" id="acct-name">게스트 체험</span>
+        <span class="acct-sub" id="acct-sub">로그인</span>
+      </button>
+      <button class="icon-btn optional" data-act="open-ad" title="광고 보고 AP 충전">광고 +5</button>
+      <button class="icon-btn optional" data-act="toggle-sound" id="sound-btn" title="사운드">SFX</button>
+      <button class="icon-btn" data-act="open-help" title="게임 규칙">?</button>
+    </div>
+  </header>
+
+  <div class="hud" id="hud">
+    <div class="hud-cell hud-net">
+      <div class="hud-k">순자산 · NET</div>
+      <div class="hud-v"><span id="hud-net">1,000만</span></div>
+      <div class="hud-d"><span id="hud-delta" class="flat">0.00%</span><span class="hud-rank">순위 <b id="hud-rank">—</b></span></div>
+    </div>
+    <button class="hud-cell hud-big" data-act="open-ap" id="hud-ap-cell" title="AP 충전">
+      <div class="hud-k">ACTION POINT <i class="hud-plus">+</i></div>
+      <div class="hud-big-v"><span id="hud-ap">24</span><span class="hud-of">/24</span><span class="hud-bonus" id="hud-apbonus">+3</span></div>
+      <div class="hud-d" id="hud-ap-sub">자정 회복 · 광고 +5</div>
+    </button>
+    <button class="hud-cell hud-big" data-act="open-slots" id="hud-slot-cell" title="액션 슬롯">
+      <div class="hud-k">ACTION SLOT</div>
+      <div class="hud-big-v"><span id="hud-slot">0</span><span class="hud-of">/3</span></div>
+      <div class="hud-d" id="hud-slot-sub">비서 · 예측 · 임대</div>
+    </button>
+    <div class="hud-cell hud-clock">
+      <div class="hud-k">시장 상태</div>
+      <div class="hud-v" id="hud-clock">D+1 09:00</div>
+      <div class="hud-d"><span id="hud-lv">Lv.1</span> · <span id="hud-credit">신용 42</span></div>
+    </div>
+  </div>
+
+  <div class="ticker">
+    <div class="ticker-label"><span class="live-dot"></span>LIVE</div>
+    <div class="ticker-viewport"><div class="ticker-track" id="ticker-track"></div></div>
+  </div>
+
+  <div class="adbar" id="ad-top"></div>
+
+  <div class="shell">
+    <nav class="rail" id="rail"></nav>
+    <main class="main" id="main"></main>
+    <aside class="side" id="side"></aside>
+  </div>
+
+  <footer class="site-foot">
+    <div class="foot-inner">
+      <span><b>MERCATI</b> — 자본의 도시 · v1.0.0</span>
+      <span>A VFORGE STUDIO PROJECT · <span id="foot-mode">게스트 모드</span></span>
+      <span class="foot-links"><button data-act="open-help">게임 규칙</button><button data-act="open-auth">계정</button><button data-act="open-help">광고 문의</button></span>
+    </div>
+  </footer>
+</div>
+
+<div id="modal-root"></div>
+<div class="toasts" id="toasts"></div>
+<div id="onboard-root"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/net.js"></script>
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/daily.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
