@@ -2016,6 +2016,7 @@
     });
     G.on('analyst', function () { if (ui.tab === 'analyst') renderTab(); });
     G.on('delist', function () { if (ui.tab === 'market' || ui.tab === 'lobby') renderTab(); });
+    G.on('study', function () { if (ui.tab === 'estate') renderTab(); });
     renderTab();
     paintTicker();
     paintChrome();

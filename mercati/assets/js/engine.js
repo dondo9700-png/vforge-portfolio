@@ -763,6 +763,7 @@
       log({ type: 'study_done', amount: 0, note: def.name + ' 학습 완료 (' + s.done + '/' + def.studyNeed + ')' });
       pushToast('학습 완료 · ' + def.name + ' (' + s.done + '/' + def.studyNeed + ')', 'money');
       checkAchievements();
+      emit('study', { id: id, done: s.done });
     }
   }
 
