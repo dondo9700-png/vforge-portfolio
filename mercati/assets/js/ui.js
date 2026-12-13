@@ -1416,6 +1416,7 @@
     }
     renderNav();
     renderSide();
+    paintChrome();
     window.scrollTo(0, 0);
     syncStick();
   }

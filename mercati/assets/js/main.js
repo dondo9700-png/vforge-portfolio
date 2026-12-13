@@ -88,7 +88,10 @@
         document.removeEventListener('pointerdown', once);
       }, { once: true });
 
-      root.__mercati = { Game: Game, Store: Store, UI: UI, Net: Net, App: App, state: stateRef(), loop: loop };
+      root.__mercati = {
+        Game: Game, Store: Store, UI: UI, Net: Net, App: App, loop: loop,
+        get state() { return Game.state; }
+      };
       if (this.loggedIn) {
         // 서버 세이브 로드/이어하기
         this.resumeFromServer();
