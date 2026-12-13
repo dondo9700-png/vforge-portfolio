@@ -1055,11 +1055,11 @@
 
       '<div class="paper-col">' +
       '<div class="paper-k"><span>헤드라인</span><span>NEWS</span></div>' +
-      d.headlines.map(function (n, i) {
+      (d.headlines.length ? d.headlines.map(function (n, i) {
         return '<div class="paper-headline"><div class="no">' + (i + 1) + '</div><div>' +
           '<div class="ttl">' + h(n.title) + ' <span class="paper-tag' + (n.truth === '허위' ? ' hoax' : '') + '">' + (n.truth === '허위' ? '허위공시' : n.tag) + '</span></div>' +
           '<div class="bd">' + h(n.body) + '</div></div></div>';
-      }).join('') || '<div class="paper-lead-sub">아직 오늘의 공시가 없습니다.</div>' +
+      }).join('') : '<div class="paper-lead-sub">아직 오늘의 공시가 없습니다.</div>') +
       '<div class="paper-k" style="margin-top:12px"><span>지면 안내</span><span>NOTICE</span></div>' +
       '<div class="paper-lead-sub">급락 30회 누적 종목은 상장폐지되어 보유 주식이 소각됩니다. 대출은 4게임일 만기, 하루 늦으면 자동 상환됩니다. 부동산은 학습 후 매입할 수 있습니다.</div>' +
       '</div>' +

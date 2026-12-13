@@ -153,6 +153,7 @@
   function fmtPct(p, digits) {
     var d = digits === undefined ? 2 : digits;
     var v = p * 100;
+    if (Math.abs(v) < Math.pow(10, -d) / 2) v = 0;
     return (v > 0 ? '+' : '') + v.toFixed(d) + '%';
   }
 
