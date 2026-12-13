@@ -103,8 +103,8 @@
   function apCostTrade() { return level() < T.freeTradeLv ? 0 : 1; }
 
   function spendAp(n) {
-    n = n || 1;
-    if (n <= 0) return true;
+    if (n === undefined || n === null) n = 1;
+    if (n <= 0) return true;   // AP 0 행동(비서·Lv.5 이하 매매·리서치 봇)은 소모 없음
     if (apTotal() < n) return false;
     var fromBase = Math.min(state.ap.base, n);
     state.ap.base -= fromBase;
