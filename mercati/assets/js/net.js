@@ -13,6 +13,7 @@
 
   var session = null;
   var status = { online: false, lastPublish: 0, lastPoll: 0, leader: false };
+  var log = [];   // 최근 요청 기록 (검증·디버그용, 민감정보 없음)
 
   function now() { return Date.now(); }
 
@@ -49,6 +50,8 @@
       return res.text().then(function (text) {
         var data = null;
         if (text) { try { data = JSON.parse(text); } catch (e) { data = text; } }
+        log.push({ m: method, p: path.split('?')[0], s: res.status, ok: res.ok, n: Array.isArray(data) ? data.length : (data ? 1 : 0) });
+        if (log.length > 30) log.shift();
         if (!res.ok) {
           return { ok: false, status: res.status, error: data, data: data };
         }
@@ -100,6 +103,7 @@
 
   var Net = {
     status: status,
+    log: log,
     get session() { return session; },
     get user() { return session ? session.user : null; },
     get nickname() { return session ? session.nickname : null; },
