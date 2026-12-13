@@ -177,6 +177,10 @@
       Net.addPost(this.nickname || Game.state.player.name, content, ticker).then(function (res) {
         if (!res.ok) { UI.showToast(res.message || '글을 남기지 못했습니다.', 'warn'); return; }
         Game.state.stats.posts = (Game.state.stats.posts || 0) + 1;
+        if (Game.state.achievements.indexOf('board_post') === -1) {
+          Game.state.achievements.push('board_post');
+          UI.showToast('업적 · 광장 데뷔', 'achievement');
+        }
         UI.showToast('광장에 글을 남겼습니다', 'money');
         self.refreshPosts();
       });
