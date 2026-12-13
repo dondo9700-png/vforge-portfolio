@@ -1105,7 +1105,10 @@
   /* ---------------------------------------------------------------- 랭킹 */
   function ranking(extra) {
     var list = state.npc.map(function (a) { return { name: a.name, assets: a.assets, me: false, real: false }; });
+    var myName = String(state.player.name || '').toLowerCase();
     (extra || []).forEach(function (u) {
+      // 내 서버 행은 아래에서 실시간 순자산으로 한 번만 넣는다
+      if (myName && String(u.nickname || '').toLowerCase() === myName) return;
       list.push({ name: u.nickname, assets: u.net_worth, me: false, real: true });
     });
     list.push({ name: state.player.name, assets: totals().net, me: true, real: true });

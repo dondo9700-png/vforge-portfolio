@@ -248,6 +248,7 @@
         }
         // 서버에 기록이 없으면 지금 플레이 중인 기록을 올린다
         var cur = Game.state;
+        cur.player.name = self.nickname || cur.player.name;
         Store.adopt(cur);
         Store.save(cur);
         var t = Game.totals();
