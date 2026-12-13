@@ -151,6 +151,14 @@
     newStockState: newStockState,
     hasSave: function () {
       try { return !!localStorage.getItem(keyFor(mode)); } catch (e) { return false; }
+    },
+
+    /* 모드와 무관하게 게스트 세이브를 읽는다 (로그인 직후 이어받기용) */
+    guestState: function () {
+      try {
+        var raw = localStorage.getItem(keyFor('guest'));
+        return raw ? migrate(safeParse(raw)) : null;
+      } catch (e) { return null; }
     }
   };
 

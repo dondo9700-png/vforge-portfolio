@@ -36,6 +36,11 @@
         Store.setMode('guest');
       }
       var state = Store.load();
+      // 로그인 계정에 저장본이 아직 없으면 게스트로 플레이하던 기록을 이어받는다
+      if (this.loggedIn && !Store.hasSave()) {
+        var g = Store.guestState();
+        if (g && g.clock && g.clock.tick > 0) { state = Store.adopt(g); Store.save(state); }
+      }
       Game.init(state);
       if (!state.news.length) { Game.warmNews(3); Store.save(state); }
       UI.init();
