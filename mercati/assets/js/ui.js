@@ -519,6 +519,18 @@
       '<button class="btn btn-sm btn-block" style="margin-top:8px" data-act="tab" data-tab="pb">비서 관리</button>';
   }
 
+  function dailyTeaserHtml() {
+    var head = G.state.news[0];
+    var d = Daily.build(G);
+    return (head ? '<div class="note" style="color:var(--brass);letter-spacing:.1em;font-size:8.5px">' + h(head.tag) + '</div>' +
+      '<div style="font-size:13px;font-weight:700;line-height:1.45;margin-top:3px">' + h(head.title) + '</div>' +
+      '<div class="note" style="margin-top:4px">' + h(head.body) + '</div>'
+      : '<div class="note">오늘의 헤드라인을 준비 중입니다.</div>') +
+      '<div class="hr"></div><div class="kv"><span class="k">유망주</span><span class="v up">' + h(d.hot[0].def.name) + ' ' + C.fmtPct(d.hot[0].pct) + '</span></div>' +
+      '<div class="kv"><span class="k">조심주</span><span class="v down">' + h(d.cold[0].def.name) + ' ' + C.fmtPct(d.cold[0].pct) + '</span></div>' +
+      '<button class="btn btn-sm btn-block" style="margin-top:8px" data-act="tab" data-tab="daily">신문 열기</button>';
+  }
+
   function renderLobby() {
     var t = G.totals();
     var rank = G.ranking(app().ranking);
@@ -559,16 +571,10 @@
       '<div class="grid grid-2e" style="margin-top:12px">' +
       '<div class="panel"><div class="panel-hd"><div class="panel-title">최근 체결</div><div class="panel-meta">최근 6건</div></div>' +
       '<div class="panel-body tight">' + ledgerHtml(6) + '</div></div>' +
-      '<div><div class="panel"><div class="panel-hd"><div class="panel-title">오늘의 지면</div><div class="panel-meta">제 ' + (432 + G.state.clock.day) + '호</div></div>' +
-      '<div class="panel-body">' + (head ? '<div class="note" style="color:var(--brass);letter-spacing:.1em;font-size:8.5px">' + h(head.tag) + '</div>' +
-        '<div style="font-size:13px;font-weight:700;line-height:1.45;margin-top:3px">' + h(head.title) + '</div>' +
-        '<div class="note" style="margin-top:4px">' + h(head.body) + '</div>'
-        : '<div class="note">오늘의 헤드라인을 준비 중입니다.</div>') +
-      '<div class="hr"></div><div class="kv"><span class="k">유망주</span><span class="v up">' + h(Daily.build(G).hot[0].def.name) + ' ' + C.fmtPct(Daily.build(G).hot[0].pct) + '</span></div>' +
-      '<div class="kv"><span class="k">조심주</span><span class="v down">' + h(Daily.build(G).cold[0].def.name) + ' ' + C.fmtPct(Daily.build(G).cold[0].pct) + '</span></div>' +
-      '<button class="btn btn-sm btn-block" style="margin-top:8px" data-act="tab" data-tab="daily">신문 열기</button></div></div>' +
+      '<div><div class="panel"><div class="panel-hd"><div class="panel-title">오늘의 지면</div><div class="panel-meta" id="teaser-meta">제 ' + (432 + G.state.clock.day) + '호</div></div>' +
+      '<div class="panel-body" id="teaser-body">' + dailyTeaserHtml() + '</div></div>' +
       '<div class="panel"><div class="panel-hd"><div class="panel-title">오늘의 움직임</div><div class="panel-meta">상승 · 하락</div></div>' +
-      '<div class="panel-body tight">' + moversHtml() + '</div></div></div></div>';
+      '<div class="panel-body tight" id="movers-body">' + moversHtml() + '</div></div></div></div>';
   }
 
   function drawNetChart() {
@@ -623,6 +629,12 @@
     if (holdMeta.length) holdMeta[0].textContent = Object.keys(G.state.holdings).length + '종목';
     var ledger = qsa('.panel-body.tight')[1];
     if (ledger && ledger.children.length) ledger.innerHTML = ledgerHtml(6);
+    var teaser = $('teaser-body');
+    if (teaser) teaser.innerHTML = dailyTeaserHtml();
+    var tm = $('teaser-meta');
+    if (tm) tm.textContent = '제 ' + (432 + G.state.clock.day) + '호';
+    var movers = $('movers-body');
+    if (movers) movers.innerHTML = moversHtml();
     drawNetChart();
   }
 
