@@ -369,7 +369,7 @@
     $('hud-ap').textContent = G.state.ap.base;
     $('hud-apbonus').textContent = G.state.ap.bonus > 0 ? '+' + G.state.ap.bonus : '';
     $('hud-ap-cell').classList.toggle('low', ap <= 4);
-    $('hud-ap-sub').textContent = '추가 ' + G.state.ap.bonus + ' · 광고 +' + T.adAp;
+    $('hud-ap-sub').textContent = '자정 회복 · 광고 +' + T.adAp;
     $('hud-slot').textContent = G.slotUsed();
     $('hud-slot-sub').textContent = G.state.pb.hired ? '비서 1칸 사용 중' : '비서 · 예측 · 임대';
     $('hud-clock').textContent = 'D+' + G.state.clock.day + ' ' + C.fmtClock(G.state.clock.hour);
@@ -1393,7 +1393,6 @@
     main.classList.remove('page-enter');
     void main.offsetWidth;
     main.classList.add('page-enter');
-    closeOnboard();
     switch (ui.tab) {
       case 'lobby': main.innerHTML = renderLobby(); drawNetChart(); break;
       case 'market': main.innerHTML = renderMarket(); paintSparks(); drawPriceChart(); bindChart(); bindOrderInput(); break;
