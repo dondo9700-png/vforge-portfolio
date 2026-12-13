@@ -1042,7 +1042,7 @@
       '<div class="paper-grid">' +
       '<div class="paper-col">' +
       '<div class="paper-k"><span>오늘의 결산</span><span>SETTLEMENT</span></div>' +
-      '<div class="paper-num">' + C.fmtCompact(d.totals.net) + '<span style="font-size:14px;font-weight:600"> 원</span></div>' +
+      '<div class="paper-num">' + C.num(d.totals.net) + '<span style="font-size:13px;font-weight:600"> 원</span></div>' +
       '<div class="paper-delta ' + (d.settlement.delta >= 0 ? 'paper-up' : 'paper-down') + '">' + (d.settlement.delta >= 0 ? '▲ +' : '▼ -') + C.fmtCompact(Math.abs(d.settlement.delta)) + ' (' + C.fmtPct(d.settlement.pct) + ')</div>' +
       '<div class="paper-lead-sub" style="margin-top:8px">D+' + d.day + ' 시작 대비. 오늘 거래 ' + d.settlement.trades + '회, 자산가 순위 ' + d.rank.rank + '위 / ' + d.rank.total + '명.<br>' +
       '현금 ' + C.fmtCompact(d.totals.cash) + ' · 주식 ' + C.fmtCompact(d.totals.stocks) + ' · 부동산 ' + C.fmtCompact(d.totals.properties) + ' · 예금 ' + C.fmtCompact(d.totals.deposits) + '</div>' +
@@ -1063,7 +1063,7 @@
       '<div class="paper-lead" style="font-size:17px">' + h(d.forecast.def.name) + '</div>' +
       '<div class="paper-lead-sub">' + h(d.forecast.line) + '. 임대 수익률 연 ' + d.forecast.yieldPct.toFixed(1) + '%, 매입가 ' + C.fmtCompact(d.forecast.def.price) + '원. 학습 ' + d.forecast.def.studyNeed + '회 필요.</div>' +
       '<div class="paper-k" style="margin-top:12px"><span>어제의 비서</span><span>AI</span></div>' +
-      (d.pb ? '<div class="paper-lead-sub"><b>' + (d.pb.trades || 0) + '건 체결</b> · ' + ((d.pb.pnl || 0) >= 0 ? '+' : '') + C.fmtCompact(d.pb.pnl || 0) + '원<br>' + h((d.pb.notes && d.pb.notes[0]) || '특이 기록 없음') + '</div>'
+      (d.pb ? '<div class="paper-lead-sub"><b>' + (d.pb.trades || 0) + '건 체결</b> · ' + ((d.pb.pnl || 0) >= 0 ? '+' : '') + C.fmtCompact(d.pb.pnl || 0) + '원<br> ' + h((d.pb.notes && d.pb.notes[0]) || '특이 기록 없음') + '</div>'
         : '<div class="paper-lead-sub">비서가 아직 없습니다. 광장에서 고용할 수 있습니다.</div>') +
       '</div>' +
 

@@ -13,7 +13,7 @@
       var st = G.state.market.stocks[def.id];
       return { def: def, st: st, pct: pct(st), mom: st.momentum || 0 };
     });
-    arr.sort(function (a, b) { return (b.pct + b.mom * 0.01) - (a.pct + a.mom * 0.01); });
+    arr.sort(function (a, b) { return b.pct - a.pct; });
     return { hot: arr.slice(0, 3), cold: arr.slice(-3).reverse() };
   }
 
