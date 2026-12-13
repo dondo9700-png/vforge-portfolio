@@ -11,6 +11,11 @@
 </style>
 </head>
 <body>
-<iframe id="frame" src="../index.html" title="MERCATI 390px"></iframe>
+<iframe id="frame" title="MERCATI 390px"></iframe>
+<script>
+  var q = new URLSearchParams(location.search);
+  var v = q.get('v') || '';
+  document.getElementById('frame').src = '../index.html' + (v ? '?v=' + v : '');
+</script>
 </body>
 </html>
