@@ -175,6 +175,20 @@
       '</div>';
   }
 
+  /* 지면 안의 'AD · 스폰서 공시' 한 칸 (config.js ADS.slots.disclosure 로 켜고 끔) */
+  function sponsoredPaperHtml() {
+    var A = C.ADS;
+    if (!A || !A.enabled) return '';
+    var s = A.slots && A.slots.disclosure;
+    if (!s || !s.enabled) return '';
+    return '<div class="paper-sponsor">' +
+      '<div class="paper-k" style="border-bottom:0;padding-bottom:2px;margin-bottom:4px"><span>' + h(s.label || 'AD · 스폰서 공시') + '</span><span>' + h(s.sponsor || 'SPONSOR') + '</span></div>' +
+      '<div class="ps-title">' + h(s.title) + '</div>' +
+      '<div class="ps-body">' + h(s.body) + '</div>' +
+      (s.href ? '<a class="ps-link" href="' + h(s.href) + '" target="_blank" rel="noopener">' + h(s.cta || '자세히') + ' →</a>' : '') +
+      '</div>';
+  }
+
   /* ------------------------------------------------------------ toasts/modal */
   function showToast(text, kind) {
     var r = $('toasts');
@@ -1060,6 +1074,7 @@
           '<div class="ttl">' + h(n.title) + ' <span class="paper-tag' + (n.truth === '허위' ? ' hoax' : '') + '">' + (n.truth === '허위' ? '허위공시' : n.tag) + '</span></div>' +
           '<div class="bd">' + h(n.body) + '</div></div></div>';
       }).join('') : '<div class="paper-lead-sub">아직 오늘의 공시가 없습니다.</div>') +
+      sponsoredPaperHtml() +
       '<div class="paper-k" style="margin-top:12px"><span>지면 안내</span><span>NOTICE</span></div>' +
       '<div class="paper-lead-sub">급락 30회 누적 종목은 상장폐지되어 보유 주식이 소각됩니다. 대출은 4게임일 만기, 하루 늦으면 자동 상환됩니다. 부동산은 학습 후 매입할 수 있습니다.</div>' +
       '</div>' +

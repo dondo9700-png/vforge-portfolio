@@ -633,6 +633,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 .paper-headline .bd { font-size: 10px; color: #565143; line-height: 1.55; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .paper-tag { font-size: 8px; letter-spacing: .1em; border: 1px solid #B9AE93; padding: 0 4px; color: #6B5F3E; }
 .paper-tag.hoax { border-color: #B03A2E; color: #B03A2E; }
+.paper-sponsor { margin: 10px 0 4px; padding: 8px 0 9px; border-top: 1px dashed #B9AE93; border-bottom: 1px dashed #B9AE93; }
+.paper-sponsor .ps-title { font-size: 11.5px; font-weight: 700; line-height: 1.45; color: #3C3729; }
+.paper-sponsor .ps-body { font-size: 10px; color: #565143; line-height: 1.55; margin-top: 2px; }
+.paper-sponsor .ps-link { display: inline-block; margin-top: 5px; font-size: 9.5px; color: #6B5F3E; border-bottom: 1px dotted #A89770; letter-spacing: .04em; }
 .paper-ad { margin-top: 12px; border: 1px dashed #B9AE93; padding: 9px 11px; display: flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, .35); }
 .paper-ad .ad-label { border-color: #B9AE93; color: #7A7364; background: transparent; }
 .paper-ad .ad-title { color: var(--ink); }
