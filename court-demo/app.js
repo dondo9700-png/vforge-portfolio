@@ -1128,7 +1128,8 @@
   }
 
   /* --- 취소·환불 모달 --- */
-  function openCancelModal(id) {
+  function openCancelModal(id, by) {
+    const actor = by === 'admin' ? 'admin' : 'user';
     const r = reservationById(id);
     if (!r) return;
     if (r.status === 'held') {
@@ -1155,7 +1156,7 @@
       '<div class="price-line"><span>' + (q.total > 0 ? '환불 예정 금액 (' + Math.round(q.rate * 100) + '%)' : '환불 예정 금액 · 규정상 환불 불가') + '</span><strong>' + won(q.total) + '</strong></div>' +
       '<p class="step-note">적용 규정 · 이용 72시간 전 100% / 24시간 전 70% / 4시간 전 50% / 4시간 이내 0%. 관리자 콘솔에서는 재량으로 전액 환불 처리도 가능합니다.</p>' +
       '<div class="modal-actions"><button type="button" class="btn btn-ghost" data-act="modal-close">취소하지 않기</button>' +
-      '<button type="button" class="btn btn-primary" data-act="cancel-confirm" data-id="' + r.id + '" data-full="0">' +
+      '<button type="button" class="btn btn-primary" data-act="cancel-confirm" data-id="' + r.id + '" data-full="0" data-admin="' + (actor === 'admin' ? '1' : '0') + '">' +
       (q.total > 0 ? '취소하고 ' + won(q.total) + ' 환불' : '취소 (환불 없음)') + '</button></div>';
     openModal(body, { title: 'CANCEL & REFUND' });
   }
@@ -1475,7 +1476,7 @@
         break;
 
       case 'cancel-request':
-        openCancelModal(t.dataset.id);
+        openCancelModal(t.dataset.id, t.dataset.admin === '1' ? 'admin' : 'user');
         break;
 
       case 'cancel-confirm':
