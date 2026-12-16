@@ -16,7 +16,7 @@
 const CONFIG = {
   clanName: 'TOPGUN',
   clanTag: '[TOPG]',
-  version: '1.0.0',
+  version: '1.0.1',
   timezone: 'Asia/Seoul',
 
   admin: { pin: '1600' },

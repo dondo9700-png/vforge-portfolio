@@ -6,7 +6,7 @@
    ========================================================================== */
 'use strict';
 
-const VERSION = 'topgun-app-v1.0.1';
+const VERSION = 'topgun-app-v1.0.2';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 const SCOPE = self.registration ? self.registration.scope : self.location.href.replace(/sw\.js.*$/, '');
