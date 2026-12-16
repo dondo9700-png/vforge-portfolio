@@ -46,8 +46,14 @@ html, body {
   margin: 0;
   padding: 0;
   max-width: 100%;
-  overflow-x: hidden;
 }
+
+/* 가로 넘침 차단은 스크롤 컨테이너를 만들지 않는 overflow-x: clip 으로만 한다.
+   html·body 에 overflow-x: hidden 을 걸면 body 가 두 번째 세로 스크롤 컨테이너가
+   되어 모바일 브라우저/인앱 뷰에서 터치 세로 스크롤이 막힌다.
+   (body 에는 overflow-x 를 두지 않는다 — 구형 브라우저에서 hidden 으로 해석되어
+    같은 문제가 재발한다) */
+html { overflow-x: clip; }
 
 body {
   min-height: 100%;
@@ -61,7 +67,6 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
-  overscroll-behavior-y: none;
 }
 
 img { max-width: 100%; height: auto; display: block; }
@@ -83,6 +88,8 @@ ul, ol { padding: 0; list-style: none; }
   max-width: 520px;
   margin: 0 auto;
   position: relative;
+  /* .app 안쪽 가로 넘침만 잘라낸다 (세로 스크롤에는 영향 없음) */
+  overflow-x: clip;
 }
 
 /* --------------------------------------------------------------- 상단 바 */
