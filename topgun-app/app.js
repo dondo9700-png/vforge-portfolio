@@ -41,7 +41,7 @@ const CONFIG = {
   links: {
     overlay: 'https://github.com/dondo9700-png/160th-soar-overlay/releases/latest',
     overlayRepo: 'https://github.com/dondo9700-png/160th-soar-overlay',
-    clanPage: 'https://dondo9700-png.github.io/vforge-portfolio/topgun/', // 클랜페이지 배포 주소를 넣으면 바로가기가 열립니다
+    clanPage: 'https://topgun-clan.vercel.app/', // 클랜페이지 배포 주소를 넣으면 바로가기가 열립니다 (Vercel 무료 도메인)
     discord: ''        // 디스코드 초대 링크
   }
 };
