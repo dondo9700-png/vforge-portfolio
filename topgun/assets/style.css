@@ -239,7 +239,7 @@ h1{margin:0 0 22px}
 .sec-lede b{color:var(--gold-2)}
 
 /* ---------- squads ---------- */
-.squad-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.squad-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .squad{
   --sq:var(--gold);
   position:relative;display:flex;flex-direction:column;min-width:0;
@@ -297,6 +297,7 @@ h1{margin:0 0 22px}
 .op-row:hover{background:rgba(212,175,55,.035)}
 .op-row::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 2px 2px 0;background:var(--tc);opacity:.85}
 .op-row[data-team="하복"]{--tc:#E8C65A}
+.op-row[data-team="리틀버드"]{--tc:#F07A46}
 .op-row[data-team="수송"]{--tc:#74B9FF}
 .op-row[data-team="비버"]{--tc:#D9A566}
 .op-row[data-team="전투기"]{--tc:#98A2B3}
@@ -378,6 +379,7 @@ h1{margin:0 0 22px}
 }
 .pilot:hover{border-color:var(--line-2);transform:translateY(-2px)}
 .pilot[data-branch="하복"]{--bc:#E8C65A}
+.pilot[data-branch="리틀버드"]{--bc:#F07A46}
 .pilot[data-branch="수송"]{--bc:#74B9FF}
 .pilot[data-branch="비버"]{--bc:#D9A566}
 .pilot[data-branch="전투기"]{--bc:#98A2B3}

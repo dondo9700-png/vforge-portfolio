@@ -43,9 +43,10 @@ const CONFIG = {
 };
 
 /* ------------------------------------------------------------------ 상수 */
-const TEAMS = ['하복', '수송', '비버', '전투기'];
+const TEAMS = ['하복', '리틀버드', '수송', '비버', '전투기'];
 const POSITIONS = {
   하복: ['파일럿', '사수'],
+  리틀버드: ['미니건', '로켓'],
   수송: ['파일럿', '사수'],
   비버: ['건설', '보급'],
   전투기: ['파일럿']
@@ -64,6 +65,7 @@ const DEFAULT_SCHEDULES = [
   { weekday: 2, hour: 21, minute: 0, kind: 'op',     team: '수송', title: '야간 저고도 침투 훈련', note: '수송 편대 주관 · 전 병과 참관 가능' },
   { weekday: 3, hour: 21, minute: 0, kind: 'sortie', team: '하복', title: '하복 편대 주간 출격', note: '파일럿·사수 모집 — 디스코드 #편대-모집에서 참가' },
   { weekday: 4, hour: 21, minute: 0, kind: 'op',     team: '비버', title: 'FOB 건설·보급 작전', note: '전진기지 구축 및 물자 수송' },
+  { weekday: 5, hour: 21, minute: 0, kind: 'sortie', team: '리틀버드', title: '리틀버드 저고도 침투 출격', note: '미니건·로켓 파일럿 모집 — 파일럿 단독 운용' },
   { weekday: 6, hour: 20, minute: 0, kind: 'op',     team: '하복', title: '주말 연합 작전', note: '전 병과 합동 출격 · 디스코드 음성 참가' },
   { weekday: 0, hour: 21, minute: 0, kind: 'sortie', team: '수송', title: '자유 출격 — 수송 공수 지원', note: '자유 참여 · 초보 환영' }
 ];
@@ -178,6 +180,7 @@ function stripTag(name) {
 
 function roleLabel(branch, position) {
   if (branch === '비버') return position === '보급' ? '비버(보급)' : '비버(FOB건설)';
+  if (branch === '리틀버드') return '리틀버드 ' + position + '(파일럿)';
   return branch + '(' + position + ')';
 }
 
@@ -185,6 +188,7 @@ function mapBranch(raw) {
   const t = String(raw == null ? '' : raw).trim();
   if (TEAMS.includes(t)) return t;
   if (/하복|havoc/i.test(t)) return '하복';
+  if (/리틀버드|little\s*bird|littlebird/i.test(t)) return '리틀버드';
   if (/수송|transport/i.test(t)) return '수송';
   if (/비버|beaver/i.test(t)) return '비버';
   if (/전투기|fighter/i.test(t)) return '전투기';

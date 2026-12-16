@@ -16,7 +16,7 @@
 const CONFIG = {
   clanName: 'TOPGUN',
   clanTag: '[TOPG]',
-  version: '1.0.2',
+  version: '1.0.3',
   timezone: 'Asia/Seoul',
 
   admin: { pin: '1600' },
@@ -47,10 +47,19 @@ const CONFIG = {
 };
 
 /* ------------------------------------------------------------------ 상수 */
-const TEAMS = ['하복', '수송', '비버', '전투기'];
+const TEAMS = ['하복', '리틀버드', '수송', '비버', '전투기'];
+const POSITIONS = {
+  하복: ['파일럿', '사수'],
+  리틀버드: ['미니건', '로켓'],
+  수송: ['파일럿', '사수'],
+  비버: ['건설', '보급'],
+  전투기: ['파일럿']
+};
 const ROLES = [
   { id: 'havoc-pilot', branch: '하복', position: '파일럿', label: '하복(파일럿)' },
   { id: 'havoc-gunner', branch: '하복', position: '사수', label: '하복(사수)' },
+  { id: 'littlebird-minigun', branch: '리틀버드', position: '미니건', label: '리틀버드 미니건(파일럿)' },
+  { id: 'littlebird-rocket', branch: '리틀버드', position: '로켓', label: '리틀버드 로켓(파일럿)' },
   { id: 'transport-pilot', branch: '수송', position: '파일럿', label: '수송(파일럿)' },
   { id: 'transport-gunner', branch: '수송', position: '사수', label: '수송(사수)' },
   { id: 'beaver-fob', branch: '비버', position: '건설', label: '비버(FOB건설)' },
@@ -89,7 +98,9 @@ const DEMO_MEMBERS = [
   { id: 'm12', name: '스카이', branch: '전투기', position: '파일럿', rank: '정규팀원', note: '' },
   { id: 'm13', name: '랩터', branch: '하복', position: '파일럿', rank: '훈련생', note: '훈련 2주차' },
   { id: 'm14', name: '코브라', branch: '수송', position: '사수', rank: '훈련생', note: '' },
-  { id: 'm15', name: '노바', branch: '전투기', position: '파일럿', rank: '훈련생', note: '' }
+  { id: 'm15', name: '노바', branch: '전투기', position: '파일럿', rank: '훈련생', note: '' },
+  { id: 'm16', name: '제퍼', branch: '리틀버드', position: '미니건', rank: '정규팀원', note: '저고도 연사 지원' },
+  { id: 'm17', name: '스팅', branch: '리틀버드', position: '로켓', rank: '훈련생', note: '로켓 런 훈련' }
 ];
 
 /* 매주 반복되는 기본 편성 (KST). 다음 회차를 자동 계산합니다. */
@@ -99,13 +110,14 @@ const DEMO_TEMPLATES = [
   { id: 'def-3', weekday: 3, hour: 21, minute: 0, kind: 'sortie', team: '하복', title: '하복 편대 주간 출격', note: '파일럿·사수 모집 · 21시 브리핑 후 출격' },
   { id: 'def-4', weekday: 4, hour: 21, minute: 0, kind: 'op', team: '비버', title: 'FOB 건설 · 보급 작전', note: '전진기지 구축 및 물자 수송' },
   { id: 'def-5', weekday: 5, hour: 22, minute: 0, kind: 'op', team: '전투기', title: '고정익 제공권 훈련', note: '전투기 파일럿 전용 · 고도 유지 훈련' },
+  { id: 'def-8', weekday: 5, hour: 21, minute: 0, kind: 'sortie', team: '리틀버드', title: '리틀버드 저고도 침투 출격', note: '미니건·로켓 파일럿 모집 · 파일럿 단독 운용' },
   { id: 'def-6', weekday: 6, hour: 20, minute: 0, kind: 'op', team: '하복', title: '주말 연합 작전', note: '전 병과 합동 출격 · 디스코드 음성 필수' },
   { id: 'def-7', weekday: 0, hour: 21, minute: 0, kind: 'sortie', team: '수송', title: '자유 출격 — 수송 공수 지원', note: '자유 참여 · 초보 환영' }
 ];
 
 const DEMO_NOTICES = [
   { id: 'n1', title: '시즌 03 운영 규칙', body: '편대별 슬롯은 고정입니다. 출격 응답은 작전 1시간 전까지 마감하고, 미응답은 예비로 처리합니다.', pinned: true, date: '2026-12-15' },
-  { id: 'n2', title: '주말 연합 작전 20:00', body: '토요일 20시 전 병과 합동 출격. 디스코드 음성 필수이며 하복·수송·비버·전투기 전 편대가 참가합니다.', pinned: true, date: '2026-12-14' },
+  { id: 'n2', title: '주말 연합 작전 20:00', body: '토요일 20시 전 병과 합동 출격. 디스코드 음성 필수이며 하복·리틀버드·수송·비버·전투기 전 편대가 참가합니다.', pinned: true, date: '2026-12-14' },
   { id: 'n3', title: '오버레이 v1.2.0 배포', body: '워독스 오버레이 최신 버전이 올라왔습니다. F9~F11 단축키, 설치 후 게임을 재시작하세요.', pinned: false, date: '2026-12-16' },
   { id: 'n4', title: 'NVIDIA 드라이버 주의', body: '621.14 / 621.24 / 621.35 드라이버에서 프리징이 보고됩니다. 문제가 있으면 617.42로 롤백하세요.', pinned: false, date: '2026-11-24' }
 ];
@@ -286,12 +298,14 @@ function roleById(id) {
 }
 function roleLabel(branch, position) {
   if (branch === '비버') return position === '보급' ? '비버(보급)' : '비버(FOB건설)';
+  if (branch === '리틀버드') return '리틀버드 ' + position + '(파일럿)';
   return branch + '(' + position + ')';
 }
 function mapBranch(raw) {
   const t = String(raw == null ? '' : raw).trim();
   if (TEAMS.indexOf(t) >= 0) return t;
   if (/하복|havoc/i.test(t)) return '하복';
+  if (/리틀버드|little\s*bird|littlebird/i.test(t)) return '리틀버드';
   if (/수송|transport/i.test(t)) return '수송';
   if (/비버|beaver/i.test(t)) return '비버';
   if (/전투기|fighter|jet/i.test(t)) return '전투기';
@@ -303,7 +317,7 @@ function normalizeMember(raw) {
   const name = stripTag(raw.name != null ? raw.name : raw.ingame_name).slice(0, 20);
   const branch = mapBranch(raw.branch);
   if (!name || !branch) return null;
-  const allowed = branch === '비버' ? ['건설', '보급'] : ['파일럿', '사수'];
+  const allowed = POSITIONS[branch] || ['파일럿'];
   const position = allowed.indexOf(raw.position) >= 0 ? raw.position : allowed[0];
   const rank = RANKS.indexOf(raw.rank) >= 0 ? raw.rank : '훈련생';
   return {
@@ -424,9 +438,10 @@ function memberSource() {
 }
 
 function roleKeyOf(member) {
-  if (member.branch === '비버') return 'beaver-fob';
   const hit = ROLES.find((r) => r.branch === member.branch && r.position === member.position);
-  return hit ? hit.id : 'havoc-pilot';
+  if (hit) return hit.id;
+  if (member.branch === '비버') return 'beaver-fob';
+  return 'havoc-pilot';
 }
 
 function rsvpCountsFor(scheduleId) {

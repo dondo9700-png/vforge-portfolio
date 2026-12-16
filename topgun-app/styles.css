@@ -399,6 +399,7 @@ ul, ol { padding: 0; list-style: none; }
   min-width: 0;
 }
 .op[data-team="하복"] { border-left-color: #E4C063; }
+.op[data-team="리틀버드"] { border-left-color: #F07A46; }
 .op[data-team="수송"] { border-left-color: #5AA8E8; }
 .op[data-team="비버"] { border-left-color: #4ED08C; }
 .op[data-team="전투기"] { border-left-color: #B98CF0; }
@@ -814,7 +815,7 @@ ul, ol { padding: 0; list-style: none; }
 /* --------------------------------------------------------------- 편대 */
 .roster-summary {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
   margin-bottom: 10px;
 }
@@ -880,6 +881,7 @@ ul, ol { padding: 0; list-style: none; }
   min-width: 0;
 }
 .mate[data-branch="하복"] { border-left-color: #E4C063; }
+.mate[data-branch="리틀버드"] { border-left-color: #F07A46; }
 .mate[data-branch="수송"] { border-left-color: #5AA8E8; }
 .mate[data-branch="비버"] { border-left-color: #4ED08C; }
 .mate[data-branch="전투기"] { border-left-color: #B98CF0; }
