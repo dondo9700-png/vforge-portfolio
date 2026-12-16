@@ -16,7 +16,7 @@
 const CONFIG = {
   clanName: 'TOPGUN',
   clanTag: '[TOPG]',
-  version: '1.0.3',
+  version: '1.0.4',
   timezone: 'Asia/Seoul',
 
   admin: { pin: '1600' },
@@ -109,7 +109,7 @@ const DEMO_TEMPLATES = [
   { id: 'def-2', weekday: 2, hour: 21, minute: 0, kind: 'op', team: '수송', title: '야간 저고도 침투 훈련', note: '수송 편대 주관 · 전 병과 참관 가능' },
   { id: 'def-3', weekday: 3, hour: 21, minute: 0, kind: 'sortie', team: '하복', title: '하복 편대 주간 출격', note: '파일럿·사수 모집 · 21시 브리핑 후 출격' },
   { id: 'def-4', weekday: 4, hour: 21, minute: 0, kind: 'op', team: '비버', title: 'FOB 건설 · 보급 작전', note: '전진기지 구축 및 물자 수송' },
-  { id: 'def-5', weekday: 5, hour: 22, minute: 0, kind: 'op', team: '전투기', title: '고정익 제공권 훈련', note: '전투기 파일럿 전용 · 고도 유지 훈련' },
+  { id: 'def-5', weekday: 5, hour: 22, minute: 0, kind: 'op', team: '전투기', title: '전투기 제공권 훈련', note: '전투기 파일럿 전용 · 고도 유지 훈련' },
   { id: 'def-8', weekday: 5, hour: 21, minute: 0, kind: 'sortie', team: '리틀버드', title: '리틀버드 저고도 침투 출격', note: '미니건·로켓 파일럿 모집 · 파일럿 단독 운용' },
   { id: 'def-6', weekday: 6, hour: 20, minute: 0, kind: 'op', team: '하복', title: '주말 연합 작전', note: '전 병과 합동 출격 · 디스코드 음성 필수' },
   { id: 'def-7', weekday: 0, hour: 21, minute: 0, kind: 'sortie', team: '수송', title: '자유 출격 — 수송 공수 지원', note: '자유 참여 · 초보 환영' }
