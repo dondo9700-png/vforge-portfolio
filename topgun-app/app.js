@@ -16,7 +16,7 @@
 const CONFIG = {
   clanName: 'TOPGUN',
   clanTag: '[TOPG]',
-  version: '1.0.4',
+  version: '1.0.5',
   timezone: 'Asia/Seoul',
 
   admin: { pin: '1600' },
@@ -535,7 +535,7 @@ function buildOpCard(s, nextId) {
       ? el('a', { class: 'op-link', href: s.message_url, target: '_blank', rel: 'noopener noreferrer', text: '디스코드 모집 카드' })
       : el('span', { class: 'op-link', text: '' }),
     state.admin && s.origin !== 'server'
-      ? el('button', { type: 'button', class: 'op-del', text: '삭제', on: { click: () => deleteSchedule(s.id) } })
+      ? el('button', { type: 'button', class: 'op-del', text: '삭제', on: { click: (ev) => armDelete(ev.currentTarget, '삭제', () => deleteSchedule(s.id)) } })
       : null
   ]);
 
@@ -679,8 +679,35 @@ function handleRsvp(scheduleId, option) {
   }
 }
 
+/* ------------------------------------------------------------------ 삭제 확인 */
+/* 모바일 PWA·인앱 브라우저에서 window.confirm 이 막히는 경우가 있어
+   버튼을 인라인 2단 확인으로 씁니다:
+   첫 클릭 → 3초간 버튼이 '정말 삭제?' 로 바뀜 → 그 안에 다시 누르면 즉시 실행 */
+const DELETE_ARM_MS = 3000;
+let deleteArmTimer = null;
+
+function armDelete(btn, idleLabel, action) {
+  if (!btn) { action(); return; }
+  if (btn.getAttribute('data-armed') === '1') {
+    if (deleteArmTimer) { clearTimeout(deleteArmTimer); deleteArmTimer = null; }
+    btn.removeAttribute('data-armed');
+    btn.classList.remove('is-armed');
+    action();
+    return;
+  }
+  btn.setAttribute('data-armed', '1');
+  btn.classList.add('is-armed');
+  btn.textContent = '정말 삭제?';
+  if (deleteArmTimer) clearTimeout(deleteArmTimer);
+  deleteArmTimer = setTimeout(() => {
+    deleteArmTimer = null;
+    btn.removeAttribute('data-armed');
+    btn.classList.remove('is-armed');
+    if (btn.isConnected) btn.textContent = idleLabel;
+  }, DELETE_ARM_MS);
+}
+
 function deleteSchedule(id) {
-  if (!window.confirm('이 일정을 삭제할까요?')) return;
   const added = state.addedSchedules.filter((s) => s.id !== id);
   if (added.length !== state.addedSchedules.length) {
     saveAdded(added);
@@ -728,7 +755,7 @@ function renderNotices() {
         }),
         el('button', {
           type: 'button', class: 'mini-btn is-danger', text: '삭제',
-          on: { click: () => removeNotice(n.id) }
+          on: { click: (ev) => armDelete(ev.currentTarget, '삭제', () => removeNotice(n.id)) }
         })
       ]));
     }
@@ -749,7 +776,6 @@ function togglePin(id) {
 }
 
 function removeNotice(id) {
-  if (!window.confirm('이 공지를 삭제할까요?')) return;
   saveNotices(state.notices.filter((n) => n.id !== id));
   renderNotices();
   toast('공지를 삭제했습니다.');

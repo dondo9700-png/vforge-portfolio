@@ -147,7 +147,7 @@ steam: {
 | 데모 명단·주간 편성·공지 | `app.js`의 `DEMO_MEMBERS` · `DEMO_TEMPLATES` · `DEMO_NOTICES` |
 | 패치 요약 | `data/patches.json` |
 | 색·간격 | `styles.css` 상단 `:root` 변수 |
-| 앱 업데이트 배포 | `sw.js`의 `VERSION`을 올리기 (`topgun-app-v1.0.4` → `v1.0.5`) |
+| 앱 업데이트 배포 | `sw.js`의 `VERSION`을 올리기 (`topgun-app-v1.0.5` → `v1.0.6`) |
 
 데이터는 전부 `textContent`로만 그립니다(XSS 방지). 링크는 `https://`만 통과시킵니다.
 

@@ -179,7 +179,9 @@ ul, ol { padding: 0; list-style: none; }
 /* --------------------------------------------------------------- 본문 */
 .views {
   flex: 1 1 auto;
-  padding: 12px 14px calc(var(--tabbar-h) + var(--safe-bottom) + 22px);
+  /* 하단 고정 탭바 + 안전영역 + '앱으로 설치' 배너가 떠 있어도
+     마지막 카드의 삭제 버튼(op-foot)이 가려지지 않도록 여유를 크게 준다 */
+  padding: 12px 14px calc(var(--tabbar-h) + var(--safe-bottom) + 100px);
   min-width: 0;
 }
 
@@ -724,6 +726,15 @@ ul, ol { padding: 0; list-style: none; }
   cursor: pointer;
 }
 .mini-btn.is-danger { color: #F09A88; border-color: rgba(228, 87, 61, .3); }
+
+/* 인라인 2단 삭제 확인 — 첫 클릭 뒤 '정말 삭제?' 상태 */
+.op-del.is-armed,
+.mini-btn.is-armed {
+  color: #FFD9D2;
+  border-color: rgba(228, 87, 61, .85);
+  background: rgba(228, 87, 61, .32);
+  box-shadow: 0 0 0 1px rgba(228, 87, 61, .45) inset;
+}
 
 /* --------------------------------------------------------------- 패치 피드 */
 .feed-divider {
