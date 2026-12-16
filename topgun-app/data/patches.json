@@ -1,0 +1,131 @@
+{
+  "appid": "1867240",
+  "source": "Steam Community Announcements",
+  "source_url": "https://store.steampowered.com/news/app/1867240",
+  "fetched_at": "2026-12-16T09:45:00Z",
+  "items": [
+    {
+      "gid": "1851729137115677",
+      "title": "WARDOGS | What's Next in 2027?",
+      "title_kr": "2027년 로드맵 예고",
+      "date": "2026-12-10T18:06:49Z",
+      "tag": "공지",
+      "url": "https://store.steampowered.com/news/app/1867240/view/1851729137115677",
+      "summary": "연말 인사와 함께 2027년에 들어올 주요 기능을 미리 공개했습니다.",
+      "points": [
+        "야간 모드와 전용 무기·장비",
+        "무기·부착물·해금 콘텐츠 2배",
+        "제트기·치누크 등 신규 차량, 신규 맵 제작 중",
+        "파티 시스템 · 트러스트 스코어 · 새 성장 시스템",
+        "안티치트 지속 업데이트, 2027년 가격 인상 예정"
+      ]
+    },
+    {
+      "gid": "1851729137113863",
+      "title": "WARDOGS | Minor Patch 0.3.3",
+      "title_kr": "마이너 패치 0.3.3",
+      "date": "2026-12-10T10:00:14Z",
+      "tag": "패치노트",
+      "url": "https://store.steampowered.com/news/app/1867240/view/1851729137113863",
+      "summary": "연말 마이너 패치. DMR·양각대·궤도차량·맨티코어 위장 쪽을 손봤습니다.",
+      "points": [
+        "DMR 피해량을 시즌 1 수치로 복구",
+        "Evo-3 Ultra 반동 감소 — 더 가벼운 LMG 포지션",
+        "양각대 6종 반동 억제 강화 (SKS·SVD·M14·RFB·M249·Evo-3)",
+        "문은 소형 망치, 기관총 거점은 중형 망치로 이동",
+        "수류탄·MMGL이 궤도차량에 피해를 주지 않음 — 대전차 장비 필수",
+        "Z20 Lakota $15,000 → $12,000",
+        "핫존에서 스팟한 표적이 죽으면 XP 25% 추가",
+        "LMG 양각대 해금 레벨 인하 (PKM 15 · M249 20 · Evo-3 30)",
+        "맨티코어 기본 위장 시인성 상향 (승률 52% 조정)"
+      ]
+    },
+    {
+      "gid": "1849827110448090",
+      "title": "WARDOGS | Minor Patch 0.32",
+      "title_kr": "마이너 패치 0.32",
+      "date": "2026-11-24T22:41:40Z",
+      "tag": "패치노트",
+      "url": "https://store.steampowered.com/news/app/1867240/view/1849827110448090",
+      "summary": "사바툴로 로딩과 UI 표시 문제 위주의 소규모 수정입니다.",
+      "points": [
+        "사바툴로 로딩 시간 개선",
+        "커뮤니티 서버 보너스 라벨 가독성 개선",
+        "CQ-2X 프리즘 전투 조준기 조준선 갱신",
+        "가격 변경 중 접속한 플레이어의 골드 거래소 가격 표시 수정"
+      ]
+    },
+    {
+      "gid": "1849827110441874",
+      "title": "WARDOGS | NVIDIA GPU Drivers Issue",
+      "title_kr": "NVIDIA 드라이버 이슈 안내",
+      "date": "2026-11-23T14:25:17Z",
+      "tag": "공지",
+      "url": "https://store.steampowered.com/news/app/1867240/view/1849827110441874",
+      "summary": "RTX 40·50 시리즈 일부에서 프리징·셰이더 컴파일·스터터링이 보고됐습니다.",
+      "points": [
+        "문제 드라이버: 621.14 / 621.24 / 621.35(핫픽스)",
+        "마지막 안정 버전은 617.42 — 롤백 먼저 시도",
+        "워독스만의 문제가 아니라 여러 PC 타이틀 공통 증상"
+      ]
+    },
+    {
+      "gid": "1849827110428606",
+      "title": "WARDOGS | Minor Balance Patch 0.31 - Pricing Change",
+      "title_kr": "밸런스 패치 0.31 — 가격 변경",
+      "date": "2026-11-19T14:40:43Z",
+      "tag": "패치노트",
+      "url": "https://store.steampowered.com/news/app/1867240/view/1849827110428606",
+      "summary": "장비 가격과 전차 해금 레벨을 소폭 내렸습니다.",
+      "points": [
+        ".50 Cal $250 → $200 · 붕대 $200 → $180 · 구급키트 $800 → $750",
+        "화염병 $340 → $240 · M249 $3,200 → $2,800 · PKM $4,100 → $3,600 · Verba $800 → $600",
+        "전차 해금 레벨 인하: T-72B3 27 · SPH-2 32 · Gepard 35 · L2A6 45"
+      ]
+    },
+    {
+      "gid": "1849192144183254",
+      "title": "WARDOGS | SEASON 03 IS NOW LIVE",
+      "title_kr": "시즌 03 개시",
+      "date": "2026-11-12T15:00:35Z",
+      "tag": "공지",
+      "url": "https://store.steampowered.com/news/app/1867240/view/1849192144183254",
+      "summary": "0.3.0 업데이트와 함께 시즌 03이 열리고 서버가 정상화됐습니다.",
+      "points": [
+        "신규 맵 사바툴로",
+        "리미티드 모드",
+        "멀티 트랙 해금",
+        "캐치업 메커닉"
+      ]
+    },
+    {
+      "gid": "1849192144179736",
+      "title": "WARDOGS | Season 03 Patch Notes",
+      "title_kr": "시즌 03 패치노트",
+      "date": "2026-11-11T17:59:23Z",
+      "tag": "패치노트",
+      "url": "https://store.steampowered.com/news/app/1867240/view/1849192144179736",
+      "summary": "시즌 03의 큰 변경점을 정리한 본 패치노트입니다.",
+      "points": [
+        "사바툴로: 첫 도심 맵 — 병원·수영장·발전소·제방, 시가전과 고저차",
+        "리미티드 모드: HP·AP 탄, 3~4등급 방어구, 공격 차량 등 제한",
+        "멀티 트랙 해금: 방어구·배낭·전술조끼·낙하산을 모든 역할 트랙에서",
+        "캐치업: 주차별로 저레벨 XP 보너스와 벤더 할인 확대",
+        "시즌 길이를 약 3개월로 연장"
+      ]
+    },
+    {
+      "gid": "1849827110446785",
+      "title": "Nominate WARDOGS in The Steam Awards",
+      "title_kr": "2026 스팀 어워드 후보 지명",
+      "date": "2026-11-24T16:09:38Z",
+      "tag": "공지",
+      "url": "https://store.steampowered.com/news/app/1867240/view/1849827110446785",
+      "summary": "2026 스팀 어워드 후보 지명이 열렸다는 안내입니다.",
+      "points": [
+        "얼리 액세스 출시 두 달, 1.0까지의 로드맵 공유",
+        "DEVLOG · 프레스 컨퍼런스 · 팟캐스트 'The Hotzone' 운영"
+      ]
+    }
+  ]
+}

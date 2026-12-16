@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
+<title>TOPGUN [TOPG] 작전앱</title>
+<meta name="description" content="워독스 항공팀 클랜 TOPGUN [TOPG] 작전앱 — 출격 일정과 응답, 공지·패치노트, 편대 명단, 내 콜사인.">
+<meta name="theme-color" content="#0A0C0F">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TOPGUN">
+<meta name="format-detection" content="telephone=no">
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TOPGUN [TOPG]">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="TOPGUN [TOPG] 작전앱">
+<meta property="og:description" content="출격 일정·응답, 공지·패치노트, 편대 명단을 홈 화면에서 바로.">
+<meta property="og:image" content="assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- =========================================================== 상단 바 -->
+  <header class="appbar" id="appbar">
+    <div class="appbar-in">
+      <img class="brand-patch" src="assets/patch.png" alt="" width="34" height="34" decoding="async">
+      <div class="brand-txt">
+        <b>TOPGUN <em>[TOPG]</em></b>
+        <span id="brandSub">WARDOGS · 작전앱</span>
+      </div>
+      <button class="icon-btn" id="adminBtn" type="button" aria-pressed="false" aria-label="간부 모드 열기">
+        <span class="lock-ico" aria-hidden="true">🔒</span>
+        <span class="icon-label">간부</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================== 본문 -->
+  <main class="views" id="views">
+
+    <!-- ------------------------------------------------ 1. 작전 스케줄 -->
+    <section class="view is-active" id="view-schedule" role="tabpanel" aria-labelledby="tab-schedule" tabindex="-1">
+
+      <div class="countdown hud-card" id="countdownCard" aria-live="polite">
+        <div class="cd-top">
+          <span class="cd-label">다음 출격까지</span>
+          <span class="cd-team" id="cdTeam">—</span>
+        </div>
+        <div class="cd-time" id="cdTime">--:--:--</div>
+        <div class="cd-title" id="cdTitle">예정된 작전을 불러오는 중…</div>
+        <div class="cd-meta" id="cdMeta">&nbsp;</div>
+      </div>
+
+      <div class="row-head">
+        <h2 class="sec-title">작전 스케줄</h2>
+        <span class="src-badge" id="schedSrcBadge">LOCAL</span>
+      </div>
+
+      <div class="seg" id="periodSeg" role="group" aria-label="일정 기간">
+        <button type="button" class="seg-btn" data-period="today" aria-pressed="false">오늘</button>
+        <button type="button" class="seg-btn is-on" data-period="week" aria-pressed="true">이번 주</button>
+        <button type="button" class="seg-btn" data-period="all" aria-pressed="false">전체</button>
+      </div>
+
+      <div class="chips" id="teamChips" role="group" aria-label="편대 필터">
+        <button type="button" class="chip-btn is-on" data-team="all" aria-pressed="true">전체</button>
+        <button type="button" class="chip-btn" data-team="하복" aria-pressed="false">하복</button>
+        <button type="button" class="chip-btn" data-team="수송" aria-pressed="false">수송</button>
+        <button type="button" class="chip-btn" data-team="비버" aria-pressed="false">비버(FOB)</button>
+        <button type="button" class="chip-btn" data-team="전투기" aria-pressed="false">전투기</button>
+      </div>
+
+      <div class="admin-bar" id="adminScheduleBar" hidden>
+        <button type="button" class="btn btn-gold btn-sm" id="addScheduleToggle" aria-expanded="false" aria-controls="addScheduleForm">＋ 작전 일정 추가</button>
+        <span class="admin-hint">간부 모드</span>
+      </div>
+
+      <form class="admin-form hud-card" id="addScheduleForm" hidden autocomplete="off">
+        <div class="form-grid">
+          <label class="field">
+            <span>편대</span>
+            <select id="fTeam">
+              <option value="하복">하복</option>
+              <option value="수송">수송</option>
+              <option value="비버">비버</option>
+              <option value="전투기">전투기</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>종류</span>
+            <select id="fKind">
+              <option value="sortie">출격 모집</option>
+              <option value="op">작전 · 훈련</option>
+            </select>
+          </label>
+          <label class="field field-wide">
+            <span>작전명</span>
+            <input type="text" id="fTitle" maxlength="60" placeholder="예) 야간 저고도 침투 훈련" required>
+          </label>
+          <label class="field">
+            <span>날짜</span>
+            <input type="date" id="fDate" required>
+          </label>
+          <label class="field">
+            <span>시각 (KST)</span>
+            <input type="time" id="fTime" required>
+          </label>
+          <label class="field field-wide">
+            <span>메모 (선택)</span>
+            <input type="text" id="fNote" maxlength="80" placeholder="예) 전 병과 참관 가능 · 디스코드 음성 필수">
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-gold btn-sm">일정 등록</button>
+          <button type="button" class="btn ghost btn-sm" id="cancelSchedule">취소</button>
+        </div>
+      </form>
+
+      <ul class="op-list" id="opList"></ul>
+
+      <div class="empty" id="opEmpty" hidden>
+        <b>예정된 작전이 없습니다</b>
+        <span>다른 기간·편대 필터를 눌러 보세요.</span>
+      </div>
+
+      <p class="foot-note" id="schedFootNote">일정은 이 기기에 저장됩니다. Supabase를 연결하면 봇·클랜페이지와 같은 일정을 실시간으로 읽습니다.</p>
+    </section>
+
+    <!-- ------------------------------------------------ 2. 공지 · 패치 -->
+    <section class="view" id="view-feed" role="tabpanel" aria-labelledby="tab-feed" tabindex="-1">
+      <div class="row-head">
+        <h2 class="sec-title">공지 · 패치</h2>
+        <span class="src-badge" id="feedSrcBadge">STEAM 스냅샷</span>
+      </div>
+
+      <div class="notice-head">
+        <h3 class="sub-title">클랜 공지</h3>
+        <button type="button" class="btn ghost btn-xs" id="addNoticeToggle" hidden aria-expanded="false" aria-controls="addNoticeForm">＋ 공지</button>
+      </div>
+
+      <form class="admin-form hud-card" id="addNoticeForm" hidden autocomplete="off">
+        <div class="form-grid">
+          <label class="field field-wide">
+            <span>제목</span>
+            <input type="text" id="nTitle" maxlength="60" placeholder="예) 시즌 03 편대 슬롯 고정" required>
+          </label>
+          <label class="field field-wide">
+            <span>내용</span>
+            <textarea id="nBody" rows="3" maxlength="240" placeholder="간단히 적어 주세요." required></textarea>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="nPinned">
+            <span>상단 고정</span>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-gold btn-sm">공지 등록</button>
+          <button type="button" class="btn ghost btn-sm" id="cancelNotice">취소</button>
+        </div>
+      </form>
+
+      <ul class="notice-list" id="noticeList"></ul>
+      <div class="empty" id="noticeEmpty" hidden>
+        <b>등록된 공지가 없습니다</b>
+        <span>간부 모드에서 공지를 추가할 수 있습니다.</span>
+      </div>
+
+      <div class="feed-divider">
+        <h3 class="sub-title">워독스 패치노트</h3>
+        <div class="feed-actions">
+          <button type="button" class="btn ghost btn-xs" id="feedRefresh">새로고침</button>
+          <a class="btn ghost btn-xs" href="https://store.steampowered.com/news/app/1867240" target="_blank" rel="noopener noreferrer">Steam 전체</a>
+        </div>
+      </div>
+
+      <ul class="patch-list" id="patchList"></ul>
+      <div class="empty" id="patchEmpty" hidden>
+        <b>패치노트를 불러오지 못했습니다</b>
+        <span>Steam에서 직접 확인해 주세요.</span>
+      </div>
+
+      <p class="foot-note" id="feedFootNote">Steam App ID 1867240 공지 피드 스냅샷입니다. 최신 원문은 Steam에서 확인하세요.</p>
+    </section>
+
+    <!-- ------------------------------------------------ 3. 편대 현황 -->
+    <section class="view" id="view-roster" role="tabpanel" aria-labelledby="tab-roster" tabindex="-1">
+      <div class="row-head">
+        <h2 class="sec-title">편대 현황</h2>
+        <span class="src-badge" id="rosterSrcBadge">LOCAL</span>
+      </div>
+
+      <div class="roster-summary" id="rosterSummary"></div>
+
+      <div class="chips chips-role" id="roleChips" role="group" aria-label="병과 필터"></div>
+
+      <label class="search">
+        <span class="search-ico" aria-hidden="true">⌕</span>
+        <input type="search" id="rosterSearch" placeholder="콜사인 · 병과 검색" autocomplete="off" aria-label="편대 검색">
+      </label>
+
+      <ul class="roster-list" id="rosterList"></ul>
+      <div class="empty" id="rosterEmpty" hidden>
+        <b>조건에 맞는 팀원이 없습니다</b>
+        <span>병과 필터를 바꾸거나 검색어를 지워 보세요.</span>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------ 4. 내 정보 · 툴 -->
+    <section class="view" id="view-me" role="tabpanel" aria-labelledby="tab-me" tabindex="-1">
+      <h2 class="sec-title">내 정보</h2>
+
+      <div class="me-card hud-card">
+        <div class="me-ava" id="meAva" aria-hidden="true">?</div>
+        <div class="me-id">
+          <b id="meName">[TOPG] 콜사인</b>
+          <span id="meRole">하복(파일럿)</span>
+        </div>
+        <span class="me-tag" id="meTag">ME</span>
+      </div>
+
+      <form class="me-form hud-card" id="profileForm" autocomplete="off">
+        <label class="field">
+          <span>콜사인 <i>[TOPG] 자동 부착</i></span>
+          <input type="text" id="pCallsign" maxlength="16" placeholder="예) 매버릭" required>
+        </label>
+        <label class="field">
+          <span>주 병과</span>
+          <select id="pRole"></select>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-gold btn-sm">저장</button>
+          <span class="save-hint" id="saveHint">이 기기에만 저장됩니다</span>
+        </div>
+      </form>
+
+      <h3 class="sub-title">내 출격 응답</h3>
+      <ul class="my-rsvp" id="myRsvpList"></ul>
+
+      <h3 class="sub-title">툴 · 바로가기</h3>
+      <ul class="tool-list" id="toolList"></ul>
+
+      <h3 class="sub-title">설정</h3>
+      <div class="setting-list">
+        <button type="button" class="setting" id="pinChangeBtn">
+          <span class="set-ico" aria-hidden="true">🔑</span>
+          <span class="set-txt"><b>간부 PIN 변경</b><i>기본값 1600 · 이 기기에만 적용</i></span>
+          <span class="set-arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="setting" id="installGuideBtn">
+          <span class="set-ico" aria-hidden="true">📲</span>
+          <span class="set-txt"><b>홈 화면에 추가</b><i>아이폰·안드로이드 설치 안내</i></span>
+          <span class="set-arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="setting is-danger" id="resetBtn">
+          <span class="set-ico" aria-hidden="true">🧹</span>
+          <span class="set-txt"><b>이 기기 데이터 초기화</b><i>콜사인 · 응답 · 추가한 일정 삭제</i></span>
+          <span class="set-arrow" aria-hidden="true">›</span>
+        </button>
+      </div>
+
+      <div class="conn-card hud-card" id="connCard">
+        <div class="conn-row"><span>DB 모드</span><b id="connMode">LOCAL 데모</b></div>
+        <div class="conn-row"><span>마지막 동기화</span><b id="connSync">—</b></div>
+        <div class="conn-row"><span>앱 버전</span><b id="connVer">—</b></div>
+        <div class="conn-row"><span>설치 상태</span><b id="connInstall">브라우저</b></div>
+      </div>
+
+      <p class="foot-note">TOPGUN [TOPG] · WARDOGS 항공팀. 문의는 디스코드 운영진에게.</p>
+    </section>
+
+  </main>
+
+  <!-- =========================================================== 설치 배너 -->
+  <div class="install" id="installBanner" hidden>
+    <div class="install-txt">
+      <b id="installTitle">홈 화면에 추가</b>
+      <span id="installDesc">공유 → 홈 화면에 추가를 누르면 앱처럼 열립니다.</span>
+    </div>
+    <button type="button" class="btn btn-gold btn-xs" id="installAction">설치</button>
+    <button type="button" class="install-x" id="installClose" aria-label="설치 안내 닫기">✕</button>
+  </div>
+
+  <!-- =========================================================== 하단 탭 -->
+  <nav class="tabbar" id="tabbar" role="tablist" aria-label="주요 화면">
+    <button type="button" class="tab is-on" id="tab-schedule" role="tab" data-tab="schedule" aria-selected="true" aria-controls="view-schedule">
+      <span class="tab-ico" aria-hidden="true">📅</span>
+      <span class="tab-label">작전</span>
+    </button>
+    <button type="button" class="tab" id="tab-feed" role="tab" data-tab="feed" aria-selected="false" aria-controls="view-feed" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true">📢</span>
+      <span class="tab-label">공지</span>
+    </button>
+    <button type="button" class="tab" id="tab-roster" role="tab" data-tab="roster" aria-selected="false" aria-controls="view-roster" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true">🪖</span>
+      <span class="tab-label">편대</span>
+    </button>
+    <button type="button" class="tab" id="tab-me" role="tab" data-tab="me" aria-selected="false" aria-controls="view-me" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true">⚙️</span>
+      <span class="tab-label">내 정보</span>
+    </button>
+  </nav>
+
+  <!-- =========================================================== PIN 시트 -->
+  <div class="sheet-wrap" id="sheetWrap" hidden>
+    <div class="sheet-backdrop" id="sheetBackdrop"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <h2 class="sheet-title" id="sheetTitle">간부 PIN</h2>
+      <p class="sheet-desc" id="sheetDesc">간부 PIN을 입력하면 일정·공지를 편집할 수 있습니다.</p>
+      <form id="pinForm" autocomplete="off">
+        <input class="pin-input" id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="••••" aria-label="간부 PIN">
+        <p class="pin-error" id="pinError" hidden>PIN이 맞지 않습니다.</p>
+        <div class="sheet-actions">
+          <button type="submit" class="btn btn-gold">확인</button>
+          <button type="button" class="btn ghost" id="sheetCancel">취소</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="offline-strip" id="offlineStrip" hidden>오프라인 — 저장된 작전 정보를 보여 줍니다</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

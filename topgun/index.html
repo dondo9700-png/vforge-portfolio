@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0C0F">
+<title>[TOPG] TOPGUN · WARDOGS 항공팀 클랜</title>
+<meta name="description" content="WARDOGS 항공팀 클랜 TOPGUN [TOPG] — 하복 공격헬기, 수송, 비버 FOB 건설·보급, 고정익까지. 항공 병과·편대 소개, 작전·훈련 스케줄, 파일럿 로스터, 오버레이 툴, 입대 안내.">
+<meta name="robots" content="index,follow">
+
+<!-- 공유 카드(카카오톡·디스코드·X) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TOPGUN [TOPG]">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="TOPGUN [TOPG] · WARDOGS 항공팀 클랜">
+<meta property="og:description" content="하늘을 접수하는 항공팀. WARDOGS 항공전력을 하나로 묶은 클랜 [TOPG] — 공격헬기·수송·FOB·고정익 편대와 작전 스케줄, 파일럿 로스터.">
+<meta property="og:image" content="assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TOPGUN [TOPG] · WARDOGS 항공팀 클랜">
+<meta name="twitter:description" content="하늘을 접수하는 항공팀 — WARDOGS 항공팀 클랜 TOPGUN [TOPG].">
+<meta name="twitter:image" content="assets/og-image.png">
+
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- HUD 코너 프레임(장식) -->
+<div class="hud-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<!-- ============================================================ HEADER -->
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="TOPGUN [TOPG] 맨 위로">
+      <img class="brand-emblem" src="assets/topgun-emblem.png" alt="" width="46" height="46" decoding="async">
+      <span class="brand-txt">
+        <b>TOPGUN <em>[TOPG]</em></b>
+        <i>WARDOGS · AVIATION CLAN</i>
+      </span>
+    </a>
+
+    <nav id="nav" aria-label="주요 메뉴">
+      <a href="#squads" data-nav="squads">항공 병과</a>
+      <a href="#ops" data-nav="ops">작전 일정</a>
+      <a href="#roster" data-nav="roster">파일럿</a>
+      <a href="#utility" data-nav="utility">유틸리티</a>
+      <a href="#enlist" data-nav="enlist">입대 안내</a>
+      <a href="#enlist" class="nav-cta" data-join>디스코드 합류</a>
+    </nav>
+
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================================================ HERO -->
+  <section class="hero" id="hero" aria-label="클랜 소개">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="grid"></div>
+      <div class="glow"></div>
+      <div class="horizon"></div>
+    </div>
+
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span>WARDOGS · NIGHT STALKERS AIR WING</p>
+        <h1>
+          <span class="h1-kr">하늘을 접수하는</span>
+          <span class="h1-en">TOPGUN</span>
+        </h1>
+        <p class="lede">
+          하복 공격헬기부터 항공수송, FOB 건설·보급, 그리고 고정익까지 —
+          WARDOGS 항공전력을 하나로 묶은 클랜 <b>[TOPG]</b>.
+          <span class="kr-sub">역할이 맞는다면, 오늘 밤 바로 편대에 오르십시오.</span>
+        </p>
+
+        <ul class="badges" aria-label="클랜 특징">
+          <li class="key">[TOPG] 태그</li>
+          <li>4개 편대</li>
+          <li>WARDOGS</li>
+          <li>나이트 스토커스 모티프</li>
+        </ul>
+
+        <div class="cta-row">
+          <a class="btn" href="#enlist" data-join>
+            디스코드 합류
+            <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn ghost" href="#enlist">입대 안내 보기</a>
+        </div>
+
+        <dl class="stats">
+          <div><dd>04</dd><dt>항공 편대</dt></div>
+          <div><dd>06</dd><dt>세부 포지션</dt></div>
+          <div><dd>05</dd><dt>계급 체계</dt></div>
+        </dl>
+      </div>
+
+      <div class="hero-media" aria-hidden="false">
+        <div class="emblem-stage">
+          <div class="ring ring-a" aria-hidden="true"></div>
+          <div class="ring ring-b" aria-hidden="true"></div>
+          <div class="cross c1" aria-hidden="true"></div><div class="cross c2" aria-hidden="true"></div>
+          <div class="cross c3" aria-hidden="true"></div><div class="cross c4" aria-hidden="true"></div>
+          <span class="coord tl" aria-hidden="true">N 35°00′ · TAC-01</span>
+          <span class="coord br" aria-hidden="true">[TOPG] · NIGHT STALKERS</span>
+          <img class="hero-emblem" src="assets/topgun-emblem.png" alt="TOPGUN [TOPG] 클랜 엠블럼 — 블랙·골드 원형 패치" width="1024" height="1024" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>NIGHT STALKERS</span><span>★</span><span>WARDOGS AIR WING</span><span>★</span><span>[TOPG]</span><span>★</span><span>HAVOC · TRANSPORT · BEAVER FOB · FIGHTER</span><span>★</span><span>DEATH FROM ABOVE</span><span>★</span>
+      <span>NIGHT STALKERS</span><span>★</span><span>WARDOGS AIR WING</span><span>★</span><span>[TOPG]</span><span>★</span><span>HAVOC · TRANSPORT · BEAVER FOB · FIGHTER</span><span>★</span><span>DEATH FROM ABOVE</span><span>★</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ SQUADS -->
+  <section class="sec" id="squads" aria-labelledby="squads-h">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="sec-kicker"><span>01</span> SQUADS &amp; BRANCHES</p>
+        <h2 id="squads-h">항공 병과 · <em>편대</em></h2>
+        <p class="sec-lede">네 개의 편대, 여섯 개의 자리. 각 편대는 독립적으로 굴러가고, 작전에서는 하나의 항공전력으로 합류합니다.</p>
+      </header>
+
+      <div class="squad-grid">
+        <!-- 01 HAVOC -->
+        <article class="squad reveal" data-branch="하복" style="--sq:#E8C65A">
+          <div class="squad-top">
+            <span class="squad-no">01</span>
+            <span class="squad-state on">운영 중</span>
+          </div>
+          <div class="squad-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 11h40"/><path d="M24 11v6"/>
+              <path d="M12 23c0-3 2.5-5 5.5-5h9c4 0 7 2.5 7 6v2c0 3-2.4 5-5.5 5H17c-3 0-5-2.2-5-5Z"/>
+              <path d="M33.5 23.5 41 22v7l-7.5-1.5"/>
+              <path d="M17 31l-2 6h20l-2-6"/>
+              <circle cx="18" cy="23" r="2"/>
+            </svg>
+          </div>
+          <h3>공격헬기 <span>HAVOC</span></h3>
+          <p class="squad-desc">하복 공격헬기로 전장을 여는 선봉. 기동·회피와 화력 운용으로 지상전의 판을 뒤집습니다.</p>
+          <ul class="role-list">
+            <li>하복(파일럿)</li>
+            <li>하복(사수)</li>
+          </ul>
+          <footer class="squad-foot"><b>2</b> 포지션 <span>PILOT · GUNNER</span></footer>
+        </article>
+
+        <!-- 02 TRANSPORT -->
+        <article class="squad reveal" data-branch="수송" style="--sq:#74B9FF">
+          <div class="squad-top">
+            <span class="squad-no">02</span>
+            <span class="squad-state on">운영 중</span>
+          </div>
+          <div class="squad-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 8h40"/><path d="M24 8v5"/>
+              <path d="M12 20c0-3 2.5-5 5.5-5h9c4 0 7 2.5 7 6v2c0 3-2.4 5-5.5 5H17c-3 0-5-2.2-5-5Z"/>
+              <path d="M33.5 20.5 41 19v7l-7.5-1.5"/>
+              <path d="M24 29v4"/>
+              <rect x="15" y="33" width="18" height="10" rx="1.6"/>
+            </svg>
+          </div>
+          <h3>항공수송 <span>TRANSPORT</span></h3>
+          <p class="squad-desc">병력과 보급을 전선으로 실어 나릅니다. 도어건 사수가 착륙 지점을 엄호하고, 수송로를 지켜냅니다.</p>
+          <ul class="role-list">
+            <li>수송(파일럿)</li>
+            <li>수송(사수)</li>
+          </ul>
+          <footer class="squad-foot"><b>2</b> 포지션 <span>PILOT · DOOR GUNNER</span></footer>
+        </article>
+
+        <!-- 03 BEAVER -->
+        <article class="squad reveal" data-branch="비버" style="--sq:#D9A566">
+          <div class="squad-top">
+            <span class="squad-no">03</span>
+            <span class="squad-state on">운영 중</span>
+          </div>
+          <div class="squad-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 5 41 14v18L24 42 7 32V14Z"/>
+              <path d="M7 14l17 9 17-9M24 23v19"/>
+              <path d="M24 15v6M21 18h6"/>
+            </svg>
+          </div>
+          <h3>건설·보급 <span>BEAVER FOB</span></h3>
+          <p class="squad-desc">비버로 전진작전기지(FOB)를 세우고 물자를 수송합니다. 전선이 유지되는 이유는 이 편대가 있습니다.</p>
+          <ul class="role-list">
+            <li>비버(FOB건설)</li>
+          </ul>
+          <footer class="squad-foot"><b>1</b> 포지션 <span>FOB BUILD · SUPPLY</span></footer>
+        </article>
+
+        <!-- 04 FIGHTER -->
+        <article class="squad is-upcoming reveal" data-branch="전투기" style="--sq:#98A2B3">
+          <div class="squad-top">
+            <span class="squad-no">04</span>
+            <span class="squad-state soon">예정</span>
+          </div>
+          <div class="squad-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="currentColor" stroke="none">
+              <path d="M24 4l2.6 11.2L41 24v3.4l-14.4-2.8v8.2l4 3.2V39L24 37.2 17.4 39v-3l4-3.2v-8.2L7 27.4V24l14.4-8.8z"/>
+            </svg>
+          </div>
+          <h3>고정익 <span>FIGHTER · 예정</span></h3>
+          <p class="squad-desc">근접항공지원(CAS)과 제공권 장악을 맡을 고정익 편대. 편성 준비 중이며, 파일럿 자리를 먼저 열어 두었습니다.</p>
+          <ul class="role-list">
+            <li>전투기(파일럿)</li>
+          </ul>
+          <footer class="squad-foot"><b>1</b> 포지션 <span>CAS · AIR SUPERIORITY</span></footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ OPS BOARD -->
+  <section class="sec sec-alt" id="ops" aria-labelledby="ops-h">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="sec-kicker"><span>02</span> OPERATIONS BOARD</p>
+        <h2 id="ops-h">작전 · 훈련 <em>스케줄</em></h2>
+        <p class="sec-lede">이번 주 편대 출격과 훈련 계획입니다. 디스코드 봇 <code>#작전-일정</code>과 같은 일정을 씁니다.</p>
+      </header>
+
+      <div class="board reveal" aria-live="polite">
+        <div class="board-bar">
+          <div class="board-title">
+            <span class="live-dot" aria-hidden="true"></span>
+            <b>OPS_BOARD</b>
+            <span class="board-mode" id="schedBadge" title="">LOCAL 기본 일정</span>
+          </div>
+          <div class="board-tools">
+            <button class="icon-btn" id="schedRefresh" type="button" hidden aria-label="일정 새로고침" title="새로고침">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v2.6h-2.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="chips" id="schedFilters" role="group" aria-label="편대별 일정 필터">
+              <button type="button" class="chip is-on" data-team="all">전체</button>
+              <button type="button" class="chip" data-team="하복">하복</button>
+              <button type="button" class="chip" data-team="수송">수송</button>
+              <button type="button" class="chip" data-team="비버">비버</button>
+              <button type="button" class="chip" data-team="전투기">전투기</button>
+            </div>
+          </div>
+        </div>
+
+        <ul class="op-list" id="schedList"></ul>
+
+        <div class="empty" id="schedEmpty" hidden>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="10" width="34" height="30" rx="3"/><path d="M7 18h34M15 6v8M33 6v8"/><path d="M17 27h14M17 33h9"/></svg>
+          <b>예정된 작전이 없습니다</b>
+          <span>새 일정이 등록되면 이곳에 표시됩니다.</span>
+        </div>
+
+        <!-- 관리자 전용: 일정 추가·초기화 (로컬 모드) -->
+        <div class="admin-panel" id="schedAdmin" data-admin-only hidden>
+          <form class="admin-form" id="schedAddForm" autocomplete="off">
+            <h3>일정 추가 <span>LOCAL</span></h3>
+            <div class="form-grid">
+              <label>구분
+                <select id="sKind" required>
+                  <option value="sortie">출격 모집 (sortie)</option>
+                  <option value="op">작전·훈련 (op)</option>
+                </select>
+              </label>
+              <label>편대
+                <select id="sTeam" required>
+                  <option value="하복">하복</option>
+                  <option value="수송">수송</option>
+                  <option value="비버">비버</option>
+                  <option value="전투기">전투기</option>
+                </select>
+              </label>
+              <label class="span2">작전명
+                <input id="sTitle" type="text" maxlength="40" required placeholder="예: 하복 편대 주간 출격">
+              </label>
+              <label class="span2">시작 시각 <small>(한국 시간)</small>
+                <input id="sStarts" type="datetime-local" required>
+              </label>
+              <label class="span2">메모 <small>(선택)</small>
+                <input id="sNote" type="text" maxlength="80" placeholder="예: 파일럿·사수 모집">
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn sm">일정 등록</button>
+              <button type="button" class="btn sm ghost" id="schedResetBtn">기본 일정으로 되돌리기</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <p class="board-footnote" id="schedSourceNote">기본 일정은 매주 반복되는 주간 편성입니다. Supabase를 연결하면 봇·앱과 같은 실시간 일정으로 바뀝니다.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ ROSTER -->
+  <section class="sec" id="roster" aria-labelledby="roster-h">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="sec-kicker"><span>03</span> PILOT ROSTER</p>
+        <h2 id="roster-h">파일럿 <em>로스터</em></h2>
+        <p class="sec-lede">모든 클랜원은 인게임 닉네임 앞에 <b>[TOPG]</b> 태그를 달고 활동합니다. 병과별로 편대를 골라 보세요.</p>
+      </header>
+
+      <div class="roster-tools reveal">
+        <div class="chips" id="rosterFilters" role="group" aria-label="병과별 필터">
+          <button type="button" class="chip is-on" data-branch="all">전체 <i data-count="all">0</i></button>
+          <button type="button" class="chip" data-branch="하복">하복 <i data-count="하복">0</i></button>
+          <button type="button" class="chip" data-branch="수송">수송 <i data-count="수송">0</i></button>
+          <button type="button" class="chip" data-branch="비버">비버 <i data-count="비버">0</i></button>
+          <button type="button" class="chip" data-branch="전투기">전투기 <i data-count="전투기">0</i></button>
+        </div>
+        <div class="roster-tools-right">
+          <label class="search">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.6"/><path d="m10.6 10.6 3.2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input id="rosterSearch" type="search" placeholder="닉네임 · 포지션 검색" aria-label="클랜원 검색" maxlength="30">
+          </label>
+          <button type="button" class="btn sm ghost" id="adminBtn" aria-pressed="false">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.4" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" stroke="currentColor" stroke-width="1.5"/></svg>
+            관리자 모드
+          </button>
+        </div>
+      </div>
+
+      <p class="server-note" id="serverReadonlyNote" hidden>SUPABASE 실시간 모드 — 명단과 일정은 읽기 전용입니다. 추가·수정은 디스코드 봇 또는 관리자 DB에서 진행하세요.</p>
+
+      <div class="roster-grid" id="rosterList" aria-live="polite"></div>
+
+      <div class="empty" id="rosterEmpty" hidden>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="24" cy="17" r="7.5"/><path d="M9 42c1.6-8.2 7.6-13 15-13s13.4 4.8 15 13"/></svg>
+        <b id="rosterEmptyTitle">아직 등록된 파일럿이 없습니다</b>
+        <span id="rosterEmptySub">관리자 모드(PIN)에서 클랜원을 추가하면 이곳에 표시됩니다.</span>
+      </div>
+
+      <!-- 관리자 전용: 클랜원 추가·백업 (로컬 모드) -->
+      <div class="admin-panel" id="adminPanel" data-admin-only hidden>
+        <form class="admin-form" id="memberForm" autocomplete="off">
+          <h3>클랜원 추가 <span>[TOPG] 접두사 자동 부착</span></h3>
+          <div class="form-grid">
+            <label class="span2">인게임 닉네임
+              <input id="mName" type="text" maxlength="20" required placeholder="예: 매버릭 (태그 제외)">
+            </label>
+            <label>병과
+              <select id="mBranch" required>
+                <option value="하복">하복</option>
+                <option value="수송">수송</option>
+                <option value="비버">비버</option>
+                <option value="전투기">전투기</option>
+              </select>
+            </label>
+            <label>포지션
+              <select id="mPosition" required></select>
+            </label>
+            <label>계급
+              <select id="mRank" required>
+                <option value="훈련생">훈련생</option>
+                <option value="정규팀원">정규팀원</option>
+                <option value="교관">교관</option>
+                <option value="클랜장">클랜장</option>
+                <option value="게스트">게스트</option>
+              </select>
+            </label>
+            <label class="span3">한 줄 소개 <small>(선택)</small>
+              <input id="mNote" type="text" maxlength="40" placeholder="예: 주말 야간 위주">
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn sm">명단에 추가</button>
+            <button type="button" class="btn sm ghost" id="memberExport">JSON 내보내기</button>
+            <button type="button" class="btn sm ghost" id="memberImport">JSON 가져오기</button>
+            <input type="file" id="memberImportFile" accept="application/json,.json" hidden>
+          </div>
+        </form>
+
+        <form class="admin-form pin-form" id="pinChangeForm" autocomplete="off">
+          <h3>관리자 PIN 변경 <span>이 브라우저에만 저장</span></h3>
+          <div class="inline-row">
+            <input id="pinNew" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" required placeholder="새 PIN (숫자 4~8자리)" aria-label="새 관리자 PIN">
+            <button type="submit" class="btn sm ghost">PIN 변경</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ UTILITY -->
+  <section class="sec sec-alt" id="utility" aria-labelledby="utility-h">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="sec-kicker"><span>04</span> AIRCREW UTILITIES</p>
+        <h2 id="utility-h">항공팀 <em>유틸리티</em></h2>
+        <p class="sec-lede">비행 전에 챙겨 두면 좋은 오버레이와 최적화 툴. GitHub Releases에서 항상 최신 버전을 받을 수 있습니다.</p>
+      </header>
+
+      <div class="util-grid">
+        <article class="util-main reveal">
+          <div class="util-info">
+            <div class="util-tags">
+              <span class="pill gold" id="overlayVersion">v1.2.0</span>
+              <span class="pill">Windows</span>
+              <span class="pill">무료</span>
+            </div>
+            <h3>160th SOAR <em>Overlay</em></h3>
+            <p class="util-desc">워독스 조준선 오버레이와 최적화 툴을 한 번에 설치하는 통합 패키지. 기울기 연동 HUD까지 포함된 최신 릴리즈를 내려받으세요.</p>
+            <ul class="feat-list">
+              <li>조준선 · HUD 오버레이</li>
+              <li>기울기 연동 PFD (v1.2)</li>
+              <li>WARDOGS 최적화 툴</li>
+              <li>통합 설치 파일 (.exe)</li>
+            </ul>
+            <div class="cta-row">
+              <a class="btn" id="overlayDownload" href="https://github.com/dondo9700-png/160th-soar-overlay/releases/latest" target="_blank" rel="noopener noreferrer">
+                최신 버전 다운로드
+                <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v8M4.6 7.4 8 10.8l3.4-3.4M3 13.2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="btn ghost" id="overlayRepo" href="https://github.com/dondo9700-png/160th-soar-overlay" target="_blank" rel="noopener noreferrer">저장소 보기</a>
+            </div>
+            <p class="util-meta"><span>GITHUB RELEASES</span><i>·</i><span>dondo9700-png/160th-soar-overlay</span></p>
+          </div>
+
+          <div class="hud-preview" aria-hidden="true">
+            <div class="hud-scope">
+              <div class="scope-ring r1"></div><div class="scope-ring r2"></div>
+              <div class="scope-line h"></div><div class="scope-line v"></div>
+              <div class="scope-dot"></div>
+              <span class="scope-txt t1">V 214 KT</span>
+              <span class="scope-txt t2">ALT 0420</span>
+              <span class="scope-txt t3">RNG 1.2KM</span>
+              <span class="scope-txt t4">[TOPG] HUD</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="util-side">
+          <article class="util-card reveal">
+            <div class="util-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20c0-4.4 3.6-8 8-8s8 3.6 8 8v4c3 1.4 5 4 5 7.5 0 1.4-1.1 2.5-2.5 2.5H30l-2.4 1.6a6 6 0 0 1-7.2 0L18 34h-4.5C12.1 34 11 32.9 11 31.5 11 28 13 25.4 16 24Z"/><circle cx="20" cy="20" r="1.6" fill="currentColor"/><circle cx="28" cy="20" r="1.6" fill="currentColor"/></svg>
+            </div>
+            <h3>TOPGUN 디스코드 봇</h3>
+            <p>서버 세팅, 이모지 역할, 출격 모집 15분 전 알림, 워독스 패치노트 자동 알림, <code>[TOPG]</code> 닉네임 태그 정리까지.</p>
+            <button type="button" class="link-btn" data-join>디스코드 서버에서 사용해 보기 <span aria-hidden="true">→</span></button>
+          </article>
+
+          <article class="util-card reveal">
+            <div class="util-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="34" height="32" rx="3"/><path d="M7 18h34M15 28h18M15 34h11M15 8v10M33 8v10"/></svg>
+            </div>
+            <h3>봇 · 페이지 공용 데이터</h3>
+            <p>작전 일정과 파일럿 명단은 디스코드 봇과 같은 테이블(<code>topgun_schedules</code> · <code>topgun_members</code>)을 씁니다. Supabase를 연결하면 이 페이지도 실시간으로 따라갑니다.</p>
+            <a class="link-btn" href="#ops"><span>작전 스케줄 보기</span> <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ ENLIST -->
+  <section class="sec sec-enlist" id="enlist" aria-labelledby="enlist-h">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="sec-kicker"><span>05</span> ENLISTMENT</p>
+        <h2 id="enlist-h">입대 <em>안내</em></h2>
+        <p class="sec-lede">항공에 발을 들였다면 누구든 환영합니다. 디스코드에서 네 단계면 편대에 오를 수 있습니다.</p>
+      </header>
+
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-no">01</span>
+          <h3>디스코드 합류</h3>
+          <p>클랜 디스코드 서버에 들어가 공지와 채널 구성을 먼저 확인합니다.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-no">02</span>
+          <h3>입대 신청</h3>
+          <p><code>#입대신청</code> 채널에서 인게임 닉네임과 희망 병과·포지션, 플레이 시간대를 적어 제출합니다.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-no">03</span>
+          <h3>승인 · [TOPG] 태그</h3>
+          <p>운영진 승인 후 <code>[TOPG]</code> 태그가 붙은 닉네임과 병과 역할이 지급됩니다.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-no">04</span>
+          <h3>편대 참여</h3>
+          <p>작전 일정을 보고 편대 모집에 참가합니다. 오버레이 툴을 미리 설치해 두면 좋습니다.</p>
+        </li>
+      </ol>
+
+      <div class="enlist-grid">
+        <div class="rules reveal">
+          <h3 class="mini-h">클랜 수칙</h3>
+          <ul>
+            <li><b>팀워크 우선</b><span>개인 킬보다 편대의 목표. 이기고 지는 것보다 같이 웃고 뜨는 게 먼저입니다.</span></li>
+            <li><b>소통</b><span>작전 중에는 음성·채팅으로 역할을 먼저 맞춥니다.</span></li>
+            <li><b>병과 존중</b><span>하복·수송·비버·고정익 모두 한 팀. 편대 간 우열을 가리지 않습니다.</span></li>
+            <li><b>비매너 · 핵 금지</b><span>버그 악용, 타 클랜 테러, 비하 발언은 클랜 밖으로 나갑니다.</span></li>
+            <li><b>초보 환영</b><span>처음 조종하는 분께는 짧고 친절하게 알려 줍니다.</span></li>
+          </ul>
+        </div>
+
+        <aside class="enlist-cta reveal" aria-label="합류 안내">
+          <p class="enlist-kicker">READY FOR TAKEOFF</p>
+          <h3>편대에 오를<br>준비가 되셨습니까?</h3>
+          <p class="enlist-note" id="inviteNote">초대 링크는 클랜 운영진이 연결합니다. 디스코드 서버에서 <b>#입대신청</b>을 찾아 주세요.</p>
+          <a class="btn block" href="#enlist" data-join>
+            디스코드 합류
+            <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn ghost block" href="#squads">병과 · 편대 둘러보기</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================================ FOOTER -->
+<footer class="foot" id="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <img src="assets/topgun-emblem.png" alt="" width="56" height="56" loading="lazy" decoding="async">
+      <div>
+        <b>TOPGUN <em>[TOPG]</em></b>
+        <p>WARDOGS 항공팀 클랜 — Night Stalkers 모티프 블랙·골드.</p>
+      </div>
+    </div>
+    <nav class="foot-nav" aria-label="바닥글 메뉴">
+      <a href="#squads">항공 병과</a>
+      <a href="#ops">작전 일정</a>
+      <a href="#roster">파일럿</a>
+      <a href="#utility">유틸리티</a>
+      <a href="#enlist">입대 안내</a>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="year">2026</span> TOPGUN [TOPG]. WARDOGS 항공팀 클랜.</span>
+    <span class="foot-disc">비공식 팬메이드 클랜 페이지 · BULKHEAD / Team17과 무관합니다.</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로" hidden>
+  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M4 6.6 8 2.6l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<!-- ============================================================ MODAL -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <span class="modal-label" id="modalLabel">SYSTEM</span>
+      <button type="button" class="modal-x" id="modalClose" aria-label="닫기">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <h2 class="modal-title" id="modalTitle">제목</h2>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<noscript>
+  <div class="noscript">이 페이지의 작전 일정·파일럿 로스터·관리자 기능은 JavaScript가 필요합니다.</div>
+</noscript>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
