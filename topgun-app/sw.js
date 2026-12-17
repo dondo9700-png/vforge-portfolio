@@ -6,7 +6,7 @@
    ========================================================================== */
 'use strict';
 
-const VERSION = 'topgun-app-v1.0.10';
+const VERSION = 'topgun-app-v1.0.11';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 const SCOPE = self.registration ? self.registration.scope : self.location.href.replace(/sw\.js.*$/, '');
@@ -29,15 +29,27 @@ const SHELL = [
 
 const abs = (path) => new URL(path, SCOPE).href;
 
+/* 앱 셸 미리 받기 한도 시간 — 한 파일이 응답 없이 매달리면 설치가 영영 끝나지 않아
+   옛 캐시가 계속 쓰이게 됩니다. 그 경우만 건너뛰고 설치는 반드시 완료시킵니다. */
+const SHELL_FETCH_TIMEOUT_MS = 10000;
+
+function fetchShell(path) {
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, SHELL_FETCH_TIMEOUT_MS);
+  const init = { cache: 'reload' };
+  if (ctrl) init.signal = ctrl.signal;
+  return fetch(new Request(abs(path), init)).finally(() => clearTimeout(timer));
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL_CACHE);
     await Promise.all(SHELL.map(async (path) => {
       try {
-        const res = await fetch(new Request(abs(path), { cache: 'reload' }));
+        const res = await fetchShell(path);
         if (res && (res.ok || res.type === 'opaque')) await cache.put(abs(path), res);
       } catch (e) {
-        /* 한 파일이 실패해도 설치는 계속 */
+        /* 한 파일이 실패·시간 초과해도 설치는 계속 */
       }
     }));
     await self.skipWaiting();

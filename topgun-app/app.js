@@ -16,7 +16,7 @@
 const CONFIG = {
   clanName: 'TOPGUN',
   clanTag: '[TOPG]',
-  version: '1.0.9',
+  version: '1.0.10',
   timezone: 'Asia/Seoul',
 
   admin: { pin: '1600' },
@@ -1538,7 +1538,9 @@ async function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
   try {
-    await navigator.serviceWorker.register('sw.js', { scope: './' });
+    /* updateViaCache: 'none' — sw.js 는 항상 네트워크에서 새로 받아 새 버전이 바로 적용되게 합니다. */
+    const reg = await navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' });
+    if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
   } catch (e) {
     /* 등록 실패는 앱 동작에 영향 없음 */
   }
