@@ -16,7 +16,7 @@
 const CONFIG = {
   clanName: 'TOPGUN',
   clanTag: '[TOPG]',
-  version: '1.0.6',
+  version: '1.0.7',
   timezone: 'Asia/Seoul',
 
   admin: { pin: '1600' },
@@ -433,7 +433,8 @@ function scheduleSource() {
 }
 
 function memberSource() {
-  if (state.serverMode && state.serverMembers.length) return state.serverMembers;
+  // 서버 모드에서는 DB에 있는 명단만 표시합니다(빈 DB에 예시 인원을 실제처럼 보이지 않게).
+  if (state.serverMode) return state.serverMembers;
   return DEMO_MEMBERS.map(normalizeMember).filter(Boolean);
 }
 
@@ -565,7 +566,9 @@ function renderSchedules() {
         : (state.team !== 'all' ? '이 편대의 예정된 작전이 없습니다' : '예정된 작전이 없습니다');
       emptyEl.querySelector('span').textContent = state.admin
         ? '위의 "작전 일정 추가"로 새 일정을 등록할 수 있습니다.'
-        : '다른 기간·편대 필터를 눌러 보세요.';
+        : (state.serverMode && scheduleSource().length === 0
+          ? '디스코드 봇에서 새 일정이 등록되면 이곳에 표시됩니다.'
+          : '다른 기간·편대 필터를 눌러 보세요.');
     }
   }
 
@@ -1002,7 +1005,20 @@ function renderRoster() {
     ]));
   });
   listEl.replaceChildren(frag);
-  if (emptyEl) emptyEl.hidden = items.length > 0;
+  if (emptyEl) {
+    emptyEl.hidden = items.length > 0;
+    if (items.length === 0) {
+      const emptyTitle = emptyEl.querySelector('b');
+      const emptySub = emptyEl.querySelector('span');
+      if (state.serverMode && all.length === 0) {
+        if (emptyTitle) emptyTitle.textContent = '아직 등록된 클랜원이 없습니다';
+        if (emptySub) emptySub.textContent = '디스코드 봇에서 입대 승인된 클랜원이 이곳에 표시됩니다.';
+      } else {
+        if (emptyTitle) emptyTitle.textContent = '조건에 맞는 팀원이 없습니다';
+        if (emptySub) emptySub.textContent = '병과 필터를 바꾸거나 검색어를 지워 보세요.';
+      }
+    }
+  }
 
   const badge = $('#rosterSrcBadge');
   if (badge) {
