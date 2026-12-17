@@ -16,14 +16,14 @@
 const CONFIG = {
   clanName: 'TOPGUN',
   clanTag: '[TOPG]',
-  version: '1.0.5',
+  version: '1.0.6',
   timezone: 'Asia/Seoul',
 
   admin: { pin: '1600' },
 
   supabase: {
-    url: '',          // 예) 'https://xxxx.supabase.co'
-    anonKey: '',      // anon(publishable) 키 — 읽기 전용
+    url: 'https://ymnwgrhuhdujvsqjsopt.supabase.co',   // 예) 'https://xxxx.supabase.co'
+    anonKey: 'sb_publishable_wZS8V4N0KXcyOKyOryxJVQ_Khb9g_4j',      // anon(publishable) 키 — 읽기 전용
     membersTable: 'topgun_members',
     schedulesTable: 'topgun_schedules',
     rsvpsTable: 'topgun_rsvps',

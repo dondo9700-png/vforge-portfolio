@@ -31,8 +31,8 @@ const CONFIG = {
      봇의 supabase_schema.sql 을 실행한 프로젝트의 URL 과 anon(publishable) 키를 넣습니다.
      anon 키는 읽기 전용이며, 명단·일정 수정은 디스코드 봇(service_role)에서 합니다. */
   supabase: {
-    url: '',
-    anonKey: '',
+    url: 'https://ymnwgrhuhdujvsqjsopt.supabase.co',
+    anonKey: 'sb_publishable_wZS8V4N0KXcyOKyOryxJVQ_Khb9g_4j',
     schedulesTable: 'topgun_schedules',
     membersTable: 'topgun_members',
     rsvpsTable: 'topgun_rsvps',
