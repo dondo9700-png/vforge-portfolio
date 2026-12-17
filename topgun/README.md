@@ -4,7 +4,7 @@
 빌드 도구 없이 `index.html` + `assets/` 만으로 동작하는 정적 사이트라서
 GitHub Pages · Netlify · Vercel 어디에나 그대로 올릴 수 있습니다.
 
-- 테마: 160th SOAR Night Stalkers 블랙·골드 (`#0A0C0F` · `#D4AF37` · `#141820`) · 택티컬 HUD
+- 테마: ELITE PILOTS 블랙·골드 (`#0A0C0F` · `#D4AF37` · `#141820`) · 택티컬 HUD
 - 클랜 마크: `assets/topgun-emblem.png` (1024×1024 투명 PNG) → 히어로 · 네비게이션 · 파비콘 · 공유 카드
 - 디스코드 봇 패키지(`../topgun-discord-bot/`)와 같은 DB 스키마(`supabase_schema.sql`)를 공유합니다.
 
