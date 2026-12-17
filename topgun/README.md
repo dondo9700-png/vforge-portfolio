@@ -45,9 +45,8 @@ const CONFIG = {
   admin: { pin: '1600' },         // 관리자 기본 PIN (숫자 4~8자리)
 
   overlay: {
-    releaseUrl: 'https://github.com/dondo9700-png/160th-soar-overlay/releases/latest',
-    repoUrl: 'https://github.com/dondo9700-png/160th-soar-overlay',
-    version: 'v1.2.0'
+    version: 'v1.2.0',            // 프로그램 자체는 클랜원 전용 — 입대 승인 후 디스코드 #오버레이-자료(/툴)에서 배포
+    channel: '#오버레이-자료'
   },
 
   supabase: {                     // 비우면 로컬(브라우저) 모드
@@ -110,8 +109,8 @@ const CONFIG = {
 
 ## 5. 항공팀 유틸리티 / 오버레이
 
-- `160th SOAR Overlay v1.2.0` + 워독스 최적화 툴 → `https://github.com/dondo9700-png/160th-soar-overlay/releases/latest`
-- 저장소 링크 · 버전 배지 · 기능 목록 · HUD 스코프 미리보기(장식)
+- `160th SOAR Overlay v1.2.0` + 워독스 최적화 툴 — **클랜원 전용**(공개 다운로드 링크 없음). 입대 신청 승인 후 디스코드 `#오버레이-자료` 채널(`/툴`)에서 내려받습니다.
+- 버전 배지 · 기능 목록 · HUD 스코프 미리보기(장식) · `디스코드에서 입대 신청하기`(`CONFIG.discordInvite`) 버튼
 - 디스코드 봇 / 공용 DB 안내 카드
 
 ## 6. 입대 안내

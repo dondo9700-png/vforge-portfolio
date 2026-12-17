@@ -6,7 +6,7 @@
      - discordInvite  : 디스코드 초대 링크 (현재 TOPGUN 서버 초대 주소가 들어 있습니다)
      - admin.pin      : 관리자 기본 PIN (화면에서 바꾼 값이 이 브라우저에 우선 저장)
      - supabase       : url·anonKey 를 넣으면 봇/스케줄 앱과 같은 테이블을 읽기 전용 실시간 연동
-     - overlay        : 오버레이 릴리즈 링크·버전 표시
+     - overlay        : 오버레이 버전 표시 (프로그램은 클랜원 전용 · 디스코드 #오버레이-자료 배포)
    ========================================================================== */
 'use strict';
 
@@ -20,11 +20,11 @@ const CONFIG = {
   /* 관리자 기본 PIN (숫자 4~8자리). 화면에서 바꾼 PIN은 이 브라우저에만 저장됩니다. */
   admin: { pin: '1600' },
 
-  /* 항공팀 유틸리티 / 오버레이 */
+  /* 항공팀 유틸리티 / 오버레이 — 프로그램은 클랜원 전용입니다.
+     공개 다운로드 링크를 두지 않고, 입대 승인 후 디스코드 #오버레이-자료(/툴)에서 배포합니다. */
   overlay: {
-    releaseUrl: 'https://github.com/dondo9700-png/160th-soar-overlay/releases/latest',
-    repoUrl: 'https://github.com/dondo9700-png/160th-soar-overlay',
-    version: 'v1.2.0'
+    version: 'v1.2.0',
+    channel: '#오버레이-자료'
   },
 
   /* Supabase — 비워 두면 로컬(브라우저) 모드.
@@ -938,11 +938,7 @@ function initStatic() {
   if (year) year.textContent = String(new Date().getFullYear());
 
   const ov = CONFIG.overlay || {};
-  const dl = $('#overlayDownload');
-  const repo = $('#overlayRepo');
   const ver = $('#overlayVersion');
-  if (dl && ov.releaseUrl) dl.href = ov.releaseUrl;
-  if (repo && ov.repoUrl) repo.href = ov.repoUrl;
   if (ver && ov.version) ver.textContent = ov.version;
 
   $$('[data-join]').forEach((n) => n.addEventListener('click', onJoinClick));

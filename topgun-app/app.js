@@ -16,7 +16,7 @@
 const CONFIG = {
   clanName: 'TOPGUN',
   clanTag: '[TOPG]',
-  version: '1.0.10',
+  version: '1.0.11',
   timezone: 'Asia/Seoul',
 
   admin: { pin: '1600' },
@@ -39,10 +39,11 @@ const CONFIG = {
   },
 
   links: {
-    overlay: 'https://github.com/dondo9700-png/160th-soar-overlay/releases/latest',
-    overlayRepo: 'https://github.com/dondo9700-png/160th-soar-overlay',
     clanPage: 'https://topgun-clan.vercel.app/', // 클랜페이지 배포 주소를 넣으면 바로가기가 열립니다 (Vercel 무료 도메인)
-    discord: 'https://discord.gg/yWkQj83Gy'   // 디스코드 초대 링크
+    discord: 'https://discord.gg/yWkQj83Gy',  // 디스코드 초대 링크
+    /* 오버레이·최적화 툴은 클랜원 전용입니다. 공개 다운로드 링크를 두지 않고,
+       입대 승인 후 디스코드 #오버레이-자료 채널의 /툴 명령으로 받습니다. */
+    overlayChannel: '#오버레이-자료'
   }
 };
 
@@ -118,7 +119,7 @@ const DEMO_TEMPLATES = [
 const DEMO_NOTICES = [
   { id: 'n1', title: '시즌 03 운영 규칙', body: '편대별 슬롯은 고정입니다. 출격 응답은 작전 1시간 전까지 마감하고, 미응답은 예비로 처리합니다.', pinned: true, date: '2026-12-15' },
   { id: 'n2', title: '주말 연합 작전 20:00', body: '토요일 20시 전 병과 합동 출격. 디스코드 음성 필수이며 하복·리틀버드·수송·비버·전투기 전 편대가 참가합니다.', pinned: true, date: '2026-12-14' },
-  { id: 'n3', title: '오버레이 v1.2.0 배포', body: '워독스 오버레이 최신 버전이 올라왔습니다. F9~F11 단축키, 설치 후 게임을 재시작하세요.', pinned: false, date: '2026-12-16' },
+  { id: 'n3', title: '오버레이 v1.2.0 배포', body: '워독스 오버레이 최신 버전이 올라왔습니다. 클랜원 전용이라 디스코드 #오버레이-자료에서 /툴 로 받을 수 있습니다. F9~F11 단축키, 설치 후 게임을 재시작하세요.', pinned: false, date: '2026-12-16' },
   { id: 'n4', title: 'NVIDIA 드라이버 주의', body: '621.14 / 621.24 / 621.35 드라이버에서 프리징이 보고됩니다. 문제가 있으면 617.42로 롤백하세요.', pinned: false, date: '2026-11-24' }
 ];
 
@@ -1080,8 +1081,7 @@ function renderTools() {
   const box = $('#toolList');
   if (!box) return;
   const tools = [
-    { icon: '🎯', title: '워독스 오버레이 최신 버전', desc: 'GitHub Releases · 설치 파일 다운로드', url: CONFIG.links.overlay },
-    { icon: '📦', title: '오버레이 저장소 · 사용법', desc: 'dondo9700-png/160th-soar-overlay', url: CONFIG.links.overlayRepo },
+    { icon: '🎯', title: '워독스 오버레이 · 최적화 툴', desc: '클랜원 전용 · 디스코드 ' + CONFIG.links.overlayChannel + '(/툴)', url: CONFIG.links.discord },
     { icon: '🛩️', title: '클랜 페이지', desc: CONFIG.links.clanPage ? '병과 소개 · 입대 안내' : '배포 주소 미설정', url: CONFIG.links.clanPage },
     { icon: '💬', title: '디스코드', desc: CONFIG.links.discord ? '편대 모집 · 음성방' : '초대 링크 미설정', url: CONFIG.links.discord },
     { icon: '📰', title: '워독스 패치노트', desc: 'Steam 공지 전체 보기', url: CONFIG.steam.newsUrl },
