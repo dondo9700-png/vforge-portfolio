@@ -3,7 +3,7 @@
    정적 사이트 스크립트. 프레임워크 없음.
 
    ▶ 수정할 곳은 아래 CONFIG 하나입니다.
-     - discordInvite  : 디스코드 초대 링크 (비워 두면 합류 버튼이 안내 창을 띄웁니다)
+     - discordInvite  : 디스코드 초대 링크 (현재 TOPGUN 서버 초대 주소가 들어 있습니다)
      - admin.pin      : 관리자 기본 PIN (화면에서 바꾼 값이 이 브라우저에 우선 저장)
      - supabase       : url·anonKey 를 넣으면 봇/스케줄 앱과 같은 테이블을 읽기 전용 실시간 연동
      - overlay        : 오버레이 릴리즈 링크·버전 표시
@@ -14,8 +14,8 @@ const CONFIG = {
   clanName: 'TOPGUN',
   clanTag: '[TOPG]',
 
-  /* 디스코드 서버 초대 링크. 예: 'https://discord.gg/abcd1234' */
-  discordInvite: '',
+  /* 디스코드 서버 초대 링크. 비우면 합류 버튼이 '준비 중' 안내 창을 띄웁니다. */
+  discordInvite: 'https://discord.gg/yWkQj83Gy',
 
   /* 관리자 기본 PIN (숫자 4~8자리). 화면에서 바꾼 PIN은 이 브라우저에만 저장됩니다. */
   admin: { pin: '1600' },

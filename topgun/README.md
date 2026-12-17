@@ -40,7 +40,7 @@ const CONFIG = {
   clanName: 'TOPGUN',
   clanTag: '[TOPG]',
 
-  discordInvite: '',              // 예: 'https://discord.gg/abcd1234'  (비우면 합류 버튼이 안내 창)
+  discordInvite: 'https://discord.gg/yWkQj83Gy',  // 비우면 합류 버튼이 '준비 중' 안내 창
 
   admin: { pin: '1600' },         // 관리자 기본 PIN (숫자 4~8자리)
 

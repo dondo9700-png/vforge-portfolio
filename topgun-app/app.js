@@ -16,7 +16,7 @@
 const CONFIG = {
   clanName: 'TOPGUN',
   clanTag: '[TOPG]',
-  version: '1.0.8',
+  version: '1.0.9',
   timezone: 'Asia/Seoul',
 
   admin: { pin: '1600' },
@@ -42,7 +42,7 @@ const CONFIG = {
     overlay: 'https://github.com/dondo9700-png/160th-soar-overlay/releases/latest',
     overlayRepo: 'https://github.com/dondo9700-png/160th-soar-overlay',
     clanPage: 'https://topgun-clan.vercel.app/', // 클랜페이지 배포 주소를 넣으면 바로가기가 열립니다 (Vercel 무료 도메인)
-    discord: ''        // 디스코드 초대 링크
+    discord: 'https://discord.gg/yWkQj83Gy'   // 디스코드 초대 링크
   }
 };
 
