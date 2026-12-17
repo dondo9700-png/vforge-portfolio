@@ -16,7 +16,7 @@
 const CONFIG = {
   clanName: 'TOPGUN',
   clanTag: '[TOPG]',
-  version: '1.0.11',
+  version: '1.0.12',
   timezone: 'Asia/Seoul',
 
   admin: { pin: '1600' },
@@ -313,21 +313,66 @@ function mapBranch(raw) {
   return '';
 }
 
+/* 다중 역할 — DB roles 컬럼(쉼표 구분)을 역할 목록으로 파싱합니다.
+   예) "하복(파일럿), 수송(파일럿), 비버(FOB건설)"
+   표기가 조금 달라도(리틀버드 미니건, 비버 보급 등) 병과·포지션을 추론합니다. */
+function roleEntryFromToken(tok) {
+  const t = String(tok == null ? '' : tok).trim();
+  if (!t) return null;
+  const branch = mapBranch(t);
+  if (!branch) return null;
+  let position = '';
+  if (branch === '비버') position = /보급/.test(t) ? '보급' : '건설';
+  else if (branch === '리틀버드') position = /로켓/.test(t) ? '로켓' : '미니건';
+  else position = /사수|gunner/i.test(t) ? '사수' : '파일럿';
+  return { branch, position, label: roleLabel(branch, position) };
+}
+
+function parseRoles(raw) {
+  const tokens = Array.isArray(raw) ? raw : String(raw == null ? '' : raw).split(/[,;/|\n]+/);
+  const out = [];
+  tokens.forEach((tok) => {
+    const entry = roleEntryFromToken(tok);
+    if (entry && !out.some((r) => r.label === entry.label)) out.push(entry);
+  });
+  return out;
+}
+
+function roleBranchesOf(roles) {
+  const out = [];
+  roles.forEach((r) => { if (out.indexOf(r.branch) < 0) out.push(r.branch); });
+  return out;
+}
+
 function normalizeMember(raw) {
   if (!raw || typeof raw !== 'object') return null;
   const name = stripTag(raw.name != null ? raw.name : raw.ingame_name).slice(0, 20);
-  const branch = mapBranch(raw.branch);
+  const legacyBranch = mapBranch(raw.branch);
+  const parsed = parseRoles(raw.roles);
+  const branch = legacyBranch || (parsed.length ? parsed[0].branch : '');
   if (!name || !branch) return null;
+
   const allowed = POSITIONS[branch] || ['파일럿'];
-  const position = allowed.indexOf(raw.position) >= 0 ? raw.position : allowed[0];
-  const rank = RANKS.indexOf(raw.rank) >= 0 ? raw.rank : '훈련생';
+  let position;
+  if (allowed.indexOf(raw.position) >= 0) position = raw.position;
+  else {
+    const sameBranch = parsed.filter((r) => r.branch === branch)[0];
+    position = sameBranch ? sameBranch.position : allowed[0];
+  }
+
+  const roles = parsed.length ? parsed : [{ branch, position, label: roleLabel(branch, position) }];
+  const rankSrc = RANKS.indexOf(raw.rank) >= 0 ? raw.rank : raw.rank_role;
+  const rank = RANKS.indexOf(rankSrc) >= 0 ? rankSrc : '훈련생';
   return {
-    id: String(raw.id || name),
+    id: String(raw.id || raw.user_id || name),
     name,
-    branch,
-    position,
+    branch: roles[0].branch,
+    position: roles[0].position,
     rank,
-    note: String(raw.note == null ? '' : raw.note).trim().slice(0, 40)
+    note: String(raw.note == null ? '' : raw.note).trim().slice(0, 40),
+    roles: roles.map((r) => r.label).join(', '),
+    rolesList: roles.map((r) => r.label),
+    branches: roleBranchesOf(roles)
   };
 }
 
@@ -444,6 +489,31 @@ function roleKeyOf(member) {
   if (hit) return hit.id;
   if (member.branch === '비버') return 'beaver-fob';
   return 'havoc-pilot';
+}
+
+/* 클랜원이 가진 모든 역할의 칩 id 목록 (중복 병과 지원) */
+function roleIdsOf(member) {
+  const list = (member && Array.isArray(member.rolesList) && member.rolesList.length)
+    ? member.rolesList
+    : [roleLabel(member.branch, member.position)];
+  const ids = [];
+  list.forEach((label) => {
+    const entry = roleEntryFromToken(label) || { branch: member.branch, position: member.position };
+    const id = roleKeyOf({ branch: entry.branch, position: entry.position });
+    if (ids.indexOf(id) < 0) ids.push(id);
+  });
+  if (!ids.length) ids.push(roleKeyOf(member));
+  return ids;
+}
+
+function roleListOf(member) {
+  if (member && Array.isArray(member.rolesList) && member.rolesList.length) return member.rolesList;
+  return [roleLabel(member.branch, member.position)];
+}
+
+function memberBranchesOf(member) {
+  if (member && Array.isArray(member.branches) && member.branches.length) return member.branches;
+  return [member.branch];
 }
 
 function rsvpCountsFor(scheduleId) {
@@ -935,7 +1005,7 @@ function renderRoleChips() {
   if (!box) return;
   const all = memberSource();
   const counts = {};
-  all.forEach((m) => { const k = roleKeyOf(m); counts[k] = (counts[k] || 0) + 1; });
+  all.forEach((m) => { roleIdsOf(m).forEach((k) => { counts[k] = (counts[k] || 0) + 1; }); });
 
   const frag = document.createDocumentFragment();
   frag.append(chip('all', '전체', all.length));
@@ -963,7 +1033,7 @@ function renderRoster() {
   if (sumEl) {
     const frag = document.createDocumentFragment();
     TEAMS.forEach((t) => {
-      const n = all.filter((m) => m.branch === t).length;
+      const n = all.filter((m) => memberBranchesOf(m).indexOf(t) >= 0).length;
       frag.append(el('div', { class: 'rs-item' }, [
         el('b', { text: String(n) }),
         el('span', { text: t === '비버' ? '비버 FOB' : t })
@@ -974,9 +1044,9 @@ function renderRoster() {
 
   const q = state.query.trim().toLowerCase();
   let items = all.filter((m) => {
-    if (state.roleFilter !== 'all' && roleKeyOf(m) !== state.roleFilter) return false;
+    if (state.roleFilter !== 'all' && roleIdsOf(m).indexOf(state.roleFilter) < 0) return false;
     if (!q) return true;
-    return (m.name + ' ' + roleLabel(m.branch, m.position) + ' ' + m.rank + ' ' + (m.note || '')).toLowerCase().indexOf(q) >= 0;
+    return (m.name + ' ' + roleListOf(m).join(' ') + ' ' + memberBranchesOf(m).join(' ') + ' ' + m.rank + ' ' + (m.note || '')).toLowerCase().indexOf(q) >= 0;
   });
   items.sort((a, b) => {
     const r = RANKS.indexOf(a.rank) - RANKS.indexOf(b.rank);
@@ -988,6 +1058,10 @@ function renderRoster() {
   const frag = document.createDocumentFragment();
   items.forEach((m) => {
     const initials = /[a-zA-Z]/.test(m.name.charAt(0)) ? m.name.slice(0, 2).toUpperCase() : m.name.slice(0, 1);
+    const roles = roleListOf(m);
+    const roleNode = roles.length > 1
+      ? el('span', { class: 'mate-roles' }, roles.map((r) => el('span', { class: 'role-badge', text: r })))
+      : el('span', { text: roles[0] });
     const nameLine = el('div', { class: 'mate-name' }, [
       el('em', { text: CONFIG.clanTag }),
       el('span', { class: 'name-txt', text: m.name }),
@@ -999,7 +1073,7 @@ function renderRoster() {
         nameLine,
         el('div', { class: 'mate-sub' }, [
           el('span', { class: 'rank', dataset: { rank: m.rank }, text: m.rank }),
-          el('span', { text: roleLabel(m.branch, m.position) }),
+          roleNode,
           m.note ? el('span', { text: '· ' + m.note }) : null
         ])
       ])

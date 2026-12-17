@@ -87,7 +87,8 @@ supabase: {
 
 읽는 컬럼 구조는 `projects/topgun-discord-bot/supabase_schema.sql`과 같습니다.
 
-- 명단: `user_id · ingame_name · branch · position · rank_role · status`
+- 명단: `user_id · ingame_name · branch · position · rank_role · status · roles`
+  - `roles`는 쉼표 구분 문자열(예: `하복(파일럿), 수송(파일럿), 비버(FOB건설)`)로, 한 클랜원이 여러 병과 역할을 함께 가질 때 씁니다. 비어 있으면 `branch`·`position` 단일 역할로 표시하고, 값이 있으면 역할 배지가 모두 표시되며 역할 칩·인원 요약·검색이 역할 전체를 기준으로 동작합니다.
 - 일정: `id · kind · team · title · starts_at · note · status · message_url`
 - 참가: `schedule_id · user_id · display_name · slot` (앱은 `rsvp_status`가 있으면 우선 사용, 없으면 `slot='예비'`를 예비로 해석)
 - 소식: `gid · title · url · published_at · is_patch` → 패치 탭에 봇이 기록한 소식으로 합쳐 표시

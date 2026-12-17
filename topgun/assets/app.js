@@ -195,15 +195,77 @@ function mapBranch(raw) {
   return '';
 }
 
+/* 다중 역할 — DB roles 컬럼(쉼표 구분 문자열)을 정규화된 역할 목록으로 파싱합니다.
+   예) "하복(파일럿), 수송(파일럿), 비버(FOB건설)" → [{branch:'하복',position:'파일럿',label:'하복(파일럿)'}, …]
+   형식이 조금 달라도(리틀버드 미니건, 비버 보급, havoc pilot …) 병과·포지션을 추론합니다. */
+function roleEntryFromToken(tok) {
+  const t = String(tok == null ? '' : tok).trim();
+  if (!t) return null;
+  const branch = mapBranch(t);
+  if (!branch) return null;
+  let position = '';
+  if (branch === '비버') position = /보급/.test(t) ? '보급' : '건설';
+  else if (branch === '리틀버드') position = /로켓/.test(t) ? '로켓' : '미니건';
+  else position = /사수|gunner/i.test(t) ? '사수' : '파일럿';
+  return { branch, position, label: roleLabel(branch, position) };
+}
+
+function parseRoles(raw) {
+  const tokens = Array.isArray(raw) ? raw : String(raw == null ? '' : raw).split(/[,;/|\n]+/);
+  const out = [];
+  tokens.forEach((tok) => {
+    const entry = roleEntryFromToken(tok);
+    if (entry && !out.some((r) => r.label === entry.label)) out.push(entry);
+  });
+  return out;
+}
+
+function roleBranchesOf(roles) {
+  const out = [];
+  roles.forEach((r) => { if (out.indexOf(r.branch) < 0) out.push(r.branch); });
+  return out;
+}
+
+function roleListOf(m) {
+  if (m && Array.isArray(m.rolesList) && m.rolesList.length) return m.rolesList;
+  return [roleLabel(m.branch, m.position)];
+}
+
+function memberBranchesOf(m) {
+  if (m && Array.isArray(m.branches) && m.branches.length) return m.branches;
+  return [m.branch];
+}
+
 function normalizeMember(m) {
   if (!m || typeof m !== 'object') return null;
   const name = stripTag(m.name != null ? m.name : m.ingame_name).slice(0, 20);
-  const branch = mapBranch(m.branch);
+  const legacyBranch = mapBranch(m.branch);
+  const parsed = parseRoles(m.roles);
+  const branch = legacyBranch || (parsed.length ? parsed[0].branch : '');
   if (!name || !branch) return null;
-  const position = POSITIONS[branch].includes(m.position) ? m.position : POSITIONS[branch][0];
-  const rank = RANKS.includes(m.rank) ? m.rank : '훈련생';
+
+  let position;
+  if (POSITIONS[branch].indexOf(m.position) >= 0) position = m.position;
+  else {
+    const sameBranch = parsed.filter((r) => r.branch === branch)[0];
+    position = sameBranch ? sameBranch.position : POSITIONS[branch][0];
+  }
+
+  /* roles 가 비어 있으면 기존 branch·position 단일 역할로 폴백 */
+  const roles = parsed.length ? parsed : [{ branch, position, label: roleLabel(branch, position) }];
+  const rank = RANKS.indexOf(m.rank) >= 0 ? m.rank : '훈련생';
   const note = String(m.note == null ? '' : m.note).trim().slice(0, 40);
-  return { id: String(m.id || ('m-' + Math.random().toString(36).slice(2, 9))), name, branch, position, rank, note };
+  return {
+    id: String(m.id || ('m-' + Math.random().toString(36).slice(2, 9))),
+    name,
+    branch: roles[0].branch,
+    position: roles[0].position,
+    rank,
+    note,
+    roles: roles.map((r) => r.label).join(', '),
+    rolesList: roles.map((r) => r.label),
+    branches: roleBranchesOf(roles)
+  };
 }
 
 function normalizeServerMember(row) {
@@ -213,7 +275,8 @@ function normalizeServerMember(row) {
     branch: row.branch,
     position: row.position,
     rank: row.rank_role,
-    note: row.note || ''
+    note: row.note || '',
+    roles: row.roles
   });
 }
 
@@ -393,13 +456,14 @@ function buildPilotCard(m) {
   const name = el('h3', { class: 'pilot-name' }, [
     el('em', { text: CONFIG.clanTag }), ' ', m.name
   ]);
-  const main = el('div', { class: 'pilot-main' }, [
-    top, name,
-    el('p', { class: 'pilot-role', text: roleLabel(m.branch, m.position) })
-  ]);
+  const roles = roleListOf(m);
+  const roleNode = roles.length > 1
+    ? el('p', { class: 'pilot-role pilot-roles' }, roles.map((r) => el('span', { class: 'role-badge', text: r })))
+    : el('p', { class: 'pilot-role', text: roles[0] });
+  const main = el('div', { class: 'pilot-main' }, [top, name, roleNode]);
   if (m.note) main.append(el('p', { class: 'pilot-note', text: m.note }));
 
-  const card = el('article', { class: 'pilot', dataset: { branch: m.branch } }, [av, main]);
+  const card = el('article', { class: 'pilot', dataset: { branch: m.branch, branches: memberBranchesOf(m).join(',') } }, [av, main]);
   if (state.adminOn && !state.serverMode) {
     card.append(el('button', { type: 'button', class: 'pilot-del', dataset: { delMember: m.id }, 'aria-label': stripTag(m.name) + ' 삭제', text: '삭제' }));
   }
@@ -413,14 +477,15 @@ function renderRoster() {
 
   const all = rosterSource().slice();
   const counts = { all: all.length };
-  TEAMS.forEach((t) => { counts[t] = all.filter((m) => m.branch === t).length; });
+  /* 중복 역할을 가진 클랜원은 해당 병과 탭 모두에 포함해 셉니다(전체는 인원 수). */
+  TEAMS.forEach((t) => { counts[t] = all.filter((m) => memberBranchesOf(m).indexOf(t) >= 0).length; });
   $$('#rosterFilters [data-count]').forEach((n) => { n.textContent = String(counts[n.dataset.count] || 0); });
 
   const q = state.rosterQuery.trim().toLowerCase();
   let items = all.filter((m) => {
-    if (state.rosterBranch !== 'all' && m.branch !== state.rosterBranch) return false;
+    if (state.rosterBranch !== 'all' && memberBranchesOf(m).indexOf(state.rosterBranch) < 0) return false;
     if (!q) return true;
-    return (m.name + ' ' + roleLabel(m.branch, m.position) + ' ' + m.rank + ' ' + (m.note || '')).toLowerCase().includes(q);
+    return (m.name + ' ' + roleListOf(m).join(' ') + ' ' + memberBranchesOf(m).join(' ') + ' ' + m.rank + ' ' + (m.note || '')).toLowerCase().includes(q);
   });
   items.sort((a, b) => {
     const r = rankOrder(a.rank) - rankOrder(b.rank);
@@ -792,7 +857,7 @@ async function deleteMember(id) {
   const ok = await confirmDialog({
     label: 'DELETE PILOT',
     title: '명단에서 삭제할까요?',
-    message: CONFIG.clanTag + ' ' + target.name + ' (' + roleLabel(target.branch, target.position) + ') — 삭제하면 되돌릴 수 없습니다.',
+    message: CONFIG.clanTag + ' ' + target.name + ' (' + roleListOf(target).join(', ') + ') — 삭제하면 되돌릴 수 없습니다.',
     okLabel: '삭제'
   });
   if (!ok) return;
@@ -812,7 +877,7 @@ function exportMembers() {
   const payload = {
     exportedAt: new Date().toISOString(),
     clan: CONFIG.clanName + ' ' + CONFIG.clanTag,
-    members: list.map((m) => ({ name: m.name, branch: m.branch, position: m.position, rank: m.rank, note: m.note }))
+    members: list.map((m) => ({ name: m.name, branch: m.branch, position: m.position, rank: m.rank, note: m.note, roles: roleListOf(m).join(', ') }))
   };
   try {
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
