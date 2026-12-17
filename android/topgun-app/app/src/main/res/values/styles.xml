@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 작전앱 웹(PWA)과 같은 다크 HUD 톤: 상태바·내비게이션바까지 #0A0C0F -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/app_bg</item>
+        <item name="android:colorPrimary">@color/app_bg</item>
+        <item name="android:colorPrimaryDark">@color/app_bg</item>
+        <item name="android:colorAccent">@color/app_gold</item>
+        <item name="android:statusBarColor">@color/app_bg</item>
+        <item name="android:navigationBarColor">@color/app_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>
